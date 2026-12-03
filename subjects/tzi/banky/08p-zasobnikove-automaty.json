@@ -1,0 +1,304 @@
+{
+  "title": "Zásobníkové automaty (PDA), situace, L(M) vs. N(M) a DPDA",
+  "lecture": 8,
+  "date": "2026-11-19",
+  "questions": [
+    {
+      "type": "choice",
+      "text": "Jakou uspořádanou n-ticí je podle Chytila (Def. 4.4.1) a přednášky definován zásobníkový automat M?",
+      "options": {
+        "A": "Pěticí M = (Q, Σ, δ, q₀, F)",
+        "B": "Sedmicí M = (Q, Σ, Γ, δ, q₀, Z₀, F)",
+        "C": "Šesticí M = (Q, Σ, Γ, δ, q₀, F)",
+        "D": "Čtveřicí M = (Π, Σ, S, P)"
+      },
+      "correct": ["B"],
+      "explanation": "Zásobníkový automat je sedmice M = (Q, Σ, Γ, δ, q₀, Z₀, F): stavy Q, vstupní abeceda Σ, zásobníková abeceda Γ, přechodová funkce δ, počáteční stav q₀, počáteční symbol zásobníku Z₀ a množina koncových stavů F.",
+      "number": 1,
+      "id": "8p-1"
+    },
+    {
+      "type": "choice",
+      "text": "Jaký je definiční obor a obor hodnot přechodové funkce δ obecného (nedeterministického) zásobníkového automatu?",
+      "options": {
+        "A": "δ : Q × Σ → Q",
+        "B": "δ : (Q − F) × Σ ⇀ Q × Σ × {−1, +1}",
+        "C": "δ : Q × (Σ ∪ {ε}) × Γ → P_fin(Q × Γ*)",
+        "D": "δ : Q × Γ → Q × Σ*"
+      },
+      "correct": ["C"],
+      "explanation": "Přechodová funkce zásobníkového automatu bere stav q ∈ Q, vstupní symbol nebo prázdné slovo a ∈ Σ ∪ {ε} a symbol na vrcholu zásobníku X ∈ Γ, a vrací konečnou množinu dvojic (q', γ) ∈ Q × Γ*.",
+      "number": 2,
+      "id": "8p-2"
+    },
+    {
+      "type": "choice",
+      "text": "Co dělá zásobníkový automat při ε-kroku δ(q, ε, X)?",
+      "options": {
+        "A": "Přečte jeden znak ze vstupu, ale zásobník nechá beze změny.",
+        "B": "Přepíše vrchol zásobníku X (a případně změní stav), aniž by přečetl symbol ze vstupní pásky.",
+        "C": "Vyprázdní celou vstupní pásku a přejde do koncového stavu.",
+        "D": "Posune čtecí hlavu o jedno pole doleva."
+      },
+      "correct": ["B"],
+      "explanation": "Při ε-kroku zůstává čtecí hlava na místě (vstupní slovo w se nezkracuje), ale automat může změnit stav a nahradit vrchol zásobníku X řetězcem γ ∈ Γ*.",
+      "number": 3,
+      "id": "8p-3"
+    },
+    {
+      "type": "choice",
+      "text": "Co znamená, když pro určitou trojici platí δ(q, a, X) = ∅?",
+      "options": {
+        "A": "Automat automaticky přijme vstupní slovo.",
+        "B": "Automat odstraní X z vrcholu zásobníku a pokračuje dál.",
+        "C": "Automat se vrátí do počátečního stavu q₀.",
+        "D": "V této situaci neexistuje žádný povolený krok a daná větev výpočtu nemůže pokračovat (zasekne se)."
+      },
+      "correct": ["D"],
+      "explanation": "Prázdná množina možností δ(q, a, X) = ∅ znamená, že přechod není definován a tato větev výpočtu se zastaví. (U nedeterministického automatu může slovo stále přijmout jiná větev.)",
+      "number": 4,
+      "id": "8p-4"
+    },
+    {
+      "type": "choice",
+      "text": "Co popisuje trojice (q, w, η) — tzv. situace zásobníkového automatu?",
+      "options": {
+        "A": "Stav q, dosud nepřečtenou část vstupu w a obsah zásobníku η (první symbol η je vrchol).",
+        "B": "Stav q, již přečtený prefix vstupu w a obsah zásobníku η (poslední symbol η je vrchol).",
+        "C": "Počáteční stav q, celé vstupní slovo w a množinu koncových stavů η.",
+        "D": "Stav q, aktuální délku slova w a počet provedených kroků η."
+      },
+      "correct": ["A"],
+      "explanation": "Situace (q, w, η) ∈ Q × Σ* × Γ* udává vnitřní stav q, zbývající nepřečtený vstup w a obsah zásobníku η, kde nejlevější (první) symbol řetězce η stojí na vrcholu zásobníku.",
+      "number": 5,
+      "id": "8p-5"
+    },
+    {
+      "type": "choice",
+      "text": "Který symbol je na vrcholu zásobníku v situaci (q₀, abba, A B Z₀) podle konvence přednášky (Chytil)?",
+      "options": {
+        "A": "Z₀ (nejpravější symbol)",
+        "B": "B (prostřední symbol)",
+        "C": "A (první / nejlevější symbol)",
+        "D": "a (první symbol vstupu)"
+      },
+      "correct": ["C"],
+      "explanation": "V Chytilově i Barillově zápisu situace (q, aw, Xη) stojí na vrcholu zásobníku vždy první (nejlevější) symbol řetězce zásobníku — zde A.",
+      "number": 6,
+      "id": "8p-6"
+    },
+    {
+      "type": "choice",
+      "text": "Jak vypadá bezprostřední přechod ⊢_M ze situace (q, aw, Xη), pokud (q', γ) ∈ δ(q, a, X)?",
+      "options": {
+        "A": "(q, aw, Xη) ⊢_M (q', aw, γXη)",
+        "B": "(q, aw, Xη) ⊢_M (q', w, γη)",
+        "C": "(q, aw, Xη) ⊢_M (q', w, ηγ)",
+        "D": "(q, aw, Xη) ⊢_M (q', w, Xγη)"
+      },
+      "correct": ["B"],
+      "explanation": "Ze vstupu se přečte první symbol a (zbude w), stav se změní na q' a vrchol zásobníku X se nahradí řetězcem γ (z Xη vznikne γη). Pro γ = ε jde o odebrání (pop).",
+      "number": 7,
+      "id": "8p-7"
+    },
+    {
+      "type": "choice",
+      "text": "Co platí pro situaci zásobníkového automatu (q, w, ε), ve které je zásobník prázdný?",
+      "options": {
+        "A": "Automat může číst další symboly vstupu a ukládat je na prázdný zásobník.",
+        "B": "Automat se automaticky přepne na symbol Z₀ a pokračuje.",
+        "C": "Situace s prázdným zásobníkem už nevede k žádné další situaci, protože na vrcholu není žádný symbol X ∈ Γ.",
+        "D": "Slovo je vždy přijato bez ohledu na zbývající vstup w."
+      },
+      "correct": ["C"],
+      "explanation": "Klíčová poznámka z tabule: δ(q, a, X) vyžaduje na vrcholu zásobníku symbol X ∈ Γ. Při prázdném zásobníku žádný vrchol neexistuje, takže automat nemůže provést žádný další přechod.",
+      "number": 8,
+      "id": "8p-8"
+    },
+    {
+      "type": "choice",
+      "text": "Jak je definován jazyk L(M) rozpoznávaný zásobníkovým automatem M koncovým stavem?",
+      "options": {
+        "A": "L(M) = {w ∈ Σ* | (q₀, w, Z₀) ⊢* (q, ε, η) pro nějaké q ∈ F a libovolné η ∈ Γ*}",
+        "B": "L(M) = {w ∈ Σ* | (q₀, w, Z₀) ⊢* (q, ε, ε) pro nějaké q ∈ Q}",
+        "C": "L(M) = {w ∈ Σ* | (q₀, w, Z₀) ⊢* (q, w', Z₀) pro q ∈ F a libovolné w'}",
+        "D": "L(M) = {w ∈ Σ* | (q₀, w, ε) ⊢* (q, ε, Z₀) pro q ∈ F}"
+      },
+      "correct": ["A"],
+      "explanation": "Při rozpoznávání koncovým stavem L(M) musí být vstupní slovo celé přečteno (zbývá ε) a automat musí skončit v některém stavu q ∈ F; výsledný obsah zásobníku η ∈ Γ* může být libovolný.",
+      "number": 9,
+      "id": "8p-9"
+    },
+    {
+      "type": "choice",
+      "text": "Jakou roli hraje množina koncových stavů F při rozpoznávání prázdným zásobníkem N(M)?",
+      "options": {
+        "A": "Musí obsahovat všechny stavy Q.",
+        "B": "Musí obsahovat právě počáteční stav q₀.",
+        "C": "Nehraje žádnou roli — v definici se bere F = ∅.",
+        "D": "Určuje, které symboly smí zůstat na dně zásobníku."
+      },
+      "correct": ["C"],
+      "explanation": "Jazyk N(M) = {w ∈ Σ* | (q₀, w, Z₀) ⊢* (q, ε, ε), q ∈ Q} vyžaduje přečtení celého vstupu a vyprázdnění zásobníku v libovolném stavu q ∈ Q; množina F je nepodstatná a klade se F = ∅.",
+      "number": 10,
+      "id": "8p-10"
+    },
+    {
+      "type": "choice",
+      "text": "Které DVA požadavky přesně definují deterministický zásobníkový automat (DPDA, Chytil Def. 4.4.7)?",
+      "options": {
+        "A": "1) Žádné ε-přechody neexistují; 2) |δ(q, a, Z)| = 1 pro všechna q, a, Z.",
+        "B": "1) Je-li δ(q, ε, Z) ≠ ∅, pak δ(q, a, Z) = ∅ pro všechna a ∈ Σ; 2) |δ(q, a, Z)| ≤ 1 pro všechna q ∈ Q, a ∈ Σ ∪ {ε}, Z ∈ Γ.",
+        "C": "1) F = ∅; 2) |Q| = 1.",
+        "D": "1) Zásobník smí obsahovat nejvýše dva symboly; 2) δ je úplná funkce."
+      },
+      "correct": ["B"],
+      "explanation": "DPDA smí mít ε-přechod, ale nikdy nesmí mít zároveň možnost číst vstup ze stejné dvojice (q, Z). Navíc pro každou trojici (q, a, Z) vrací δ nejvýše jednu dvojici (prázdná ∅ je povolena).",
+      "number": 11,
+      "id": "8p-11"
+    },
+    {
+      "type": "choice",
+      "text": "Co tvrdí Chytilovo Lemma 4.4.6 o vztahu L(M) a N(M) pro obecné (nedeterministické) zásobníkové automaty?",
+      "options": {
+        "A": "Jazyky N(M) tvoří vlastní podmnožinu jazyků L(M).",
+        "B": "Jazyky L(M) tvoří vlastní podmnožinu jazyků N(M).",
+        "C": "Oba způsoby jsou ekvivalentní: jazyk je rozpoznatelný NPDA prázdným zásobníkem právě tehdy, když je rozpoznatelný NPDA koncovým stavem.",
+        "D": "Ekvivalence platí pouze pro konečné jazyky."
+      },
+      "correct": ["C"],
+      "explanation": "Lemma 4.4.6 dokazuje ekvivalenci pro NPDA: zavedením nového dna zásobníku R a startovního stavu p (plus vyprazdňovacího stavu q_ε pro L → N, resp. koncového stavu q_f při odkrytí R pro N → L) lze převést oba směry.",
+      "number": 12,
+      "id": "8p-12"
+    },
+    {
+      "type": "choice",
+      "text": "Co tvrdí Chytilovo Lemma 4.4.8 o vztahu N(M) a L(M) u deterministických zásobníkových automatů (DPDA)?",
+      "options": {
+        "A": "Pro každý DPDA M₁ existuje DPDA M₂ s N(M₁) = L(M₂), ale opačně to NEPLATÍ — existuje i regulární jazyk, který žádný DPDA nerozpozná prázdným zásobníkem.",
+        "B": "Pro DPDA jsou N(M) a L(M) plně ekvivalentní stejně jako pro NPDA.",
+        "C": "Pro DPDA platí L(M) ⊂ N(M), tedy prázdný zásobník je silnější.",
+        "D": "Žádný DPDA nemůže rozpoznávat nekonečný jazyk prázdným zásobníkem."
+      },
+      "correct": ["A"],
+      "explanation": "Lemma 4.4.8: každé N(M₁) pro DPDA lze převést na L(M₂) pro DPDA, ale obráceně ne — jazyk rozpoznávaný DPDA prázdným zásobníkem musí být bezprefixový!",
+      "number": 13,
+      "id": "8p-13"
+    },
+    {
+      "type": "choice",
+      "text": "Který jednoduchý jazyk z přednášky slouží jako protipříklad v Lemmatu 4.4.8 (nelze ho rozpoznat žádným DPDA prázdným zásobníkem)?",
+      "options": {
+        "A": "L = {0ⁿ1ⁿ; n ≥ 1}",
+        "B": "L = {a, aa}",
+        "C": "L = {aba}",
+        "D": "L = {wcwᴿ; w ∈ {a, b}*}"
+      },
+      "correct": ["B"],
+      "explanation": "Jazyk {a, aa} není bezprefixový (slovo 'a' je vlastním prefixem slova 'aa'). Protože DPDA má jediný deterministický výpočet, po přijetí 'a' vyprázdní zásobník a nemůže už pokračovat ve čtení druhého 'a' pro 'aa'.",
+      "number": 14,
+      "id": "8p-14"
+    },
+    {
+      "type": "choice",
+      "text": "Jakou vlastnost musí splňovat každý jazyk L = N(M) rozpoznávaný deterministickým zásobníkovým automatem prázdným zásobníkem?",
+      "options": {
+        "A": "Musí obsahovat prázdné slovo ε.",
+        "B": "Musí být konečný.",
+        "C": "Musí být bezprefixový (žádné slovo jazyka nesmí být vlastním prefixem jiného slova téhož jazyka).",
+        "D": "Všechna jeho slova musí mít sudou délku."
+      },
+      "correct": ["C"],
+      "explanation": "Bezprefixovost (prefix-free): jakmile DPDA po přečtení slova v vyprázdní zásobník, výpočet se zastaví a nemůže pokračovat čtením zbytku slova vw (w ≠ ε).",
+      "number": 15,
+      "id": "8p-15"
+    },
+    {
+      "type": "choice",
+      "text": "V DPDA ze cvičení 9 pro L = {0ⁿ1ⁿ; n ≥ 1} (pravidla: δ(q₀,0,Z₀)=(q₀,AZ₀), δ(q₀,0,A)=(q₀,AA), δ(q₀,1,A)=(q₁,ε), δ(q₁,1,A)=(q₁,ε), δ(q₁,ε,Z₀)=(q₁,ε)) — proč je slovo 0101 zamítnuto?",
+      "options": {
+        "A": "Po první jedničce je automat ve stavu q₁, ve kterém neexistuje žádné pravidlo pro čtení symbolu 0.",
+        "B": "Automat se zasekne už na první nule, protože v q₀ není pravidlo pro Z₀.",
+        "C": "Slovo 0101 je přijato, protože má stejný počet nul a jedniček.",
+        "D": "V q₁ se zásobník přepíše na nekonečný řetězec nul."
+      },
+      "correct": ["A"],
+      "explanation": "Výpočet: (q₀, 0101, Z₀) ⊢ (q₀, 101, AZ₀) ⊢ (q₁, 01, Z₀) ⊢ (q₁, 01, ε) a pro zbývající vstup 01 už při prázdném zásobníku nelze pokračovat (a ve q₁ ani není pravidlo pro 0).",
+      "number": 16,
+      "id": "8p-16"
+    },
+    {
+      "type": "input",
+      "text": "Kolik složek tvoří formální definice zásobníkového automatu M = (Q, Σ, Γ, δ, q₀, Z₀, F)?",
+      "hint": "číslo",
+      "answer": "7",
+      "solution": "Zásobníkový automat je uspořádaná sedmice (7 složek): Q, Σ, Γ, δ, q₀, Z₀, F.",
+      "number": 17,
+      "id": "8p-17"
+    },
+    {
+      "type": "input",
+      "text": "Jaká je počáteční situace zásobníkového automatu M pro vstupní slovo w? (Zapiš bez mezer, např. (q0,w,Z0))",
+      "hint": "trojice ve tvaru (q0,w,Z0)",
+      "answer": "(q0,w,Z0)",
+      "accept": ["(q0,w,Z0)", "(q₀,w,Z₀)", "(q_0,w,Z_0)"],
+      "solution": "Počáteční situace je (q₀, w, Z₀): počáteční stav q₀, celé nepřečtené slovo w a na zásobníku počáteční symbol Z₀.",
+      "number": 18,
+      "id": "8p-18"
+    },
+    {
+      "type": "input",
+      "text": "Máme situaci (q₀, ab, AZ₀) a přechod (q₁, BA) ∈ δ(q₀, a, A). Jaký řetězec bude v zásobníku po jednom kroku?",
+      "hint": "řetězec z B, A, Z0 (vrchol vlevo)",
+      "answer": "BAZ0",
+      "accept": ["BAZ0", "BAZ₀", "BAZ_0"],
+      "solution": "Vrchol zásobníku A v řetězci AZ₀ se nahradí slovem BA, zbytek Z₀ zůstane pod ním: výsledný zásobník je BAZ₀ (situace (q₁, b, BAZ₀)).",
+      "number": 19,
+      "id": "8p-19"
+    },
+    {
+      "type": "input",
+      "text": "V DPDA ze cvičení 9 pro L = {0ⁿ1ⁿ; n ≥ 1} (5 pravidel, příjem prázdným zásobníkem): kolik kroků ⊢ potřebuje automat k přijetí slova 000111?",
+      "hint": "číslo (včetně závěrečného ε-kroku na Z₀)",
+      "answer": "7",
+      "solution": "(q₀,000111,Z₀) ⊢ (q₀,00111,AZ₀) ⊢ (q₀,0111,AAZ₀) ⊢ (q₀,111,AAAZ₀) ⊢ (q₁,11,AAZ₀) ⊢ (q₁,1,AZ₀) ⊢ (q₁,ε,Z₀) ⊢ (q₁,ε,ε). Celkem 6 čtecích kroků + 1 ε-krok = 7 kroků.",
+      "number": 20,
+      "id": "8p-20"
+    },
+    {
+      "type": "input",
+      "text": "V témže DPDA pro {0ⁿ1ⁿ; n ≥ 1}: jaký je obsah zásobníku ihned po přečtení slova 001 (před případným dalším krokem)?",
+      "hint": "řetězec ze symbolů A a Z0 (vrchol vlevo)",
+      "answer": "AZ0",
+      "accept": ["AZ0", "AZ₀", "AZ_0"],
+      "solution": "Po dvou nulách je v zásobníku AAZ₀, jedna jednička odebere jedno A a automat skončí v situaci (q₁, ε, AZ₀). Zásobník není prázdný a v q₁ pro (ε, A) není pravidlo, takže 001 ∉ N(M).",
+      "number": 21,
+      "id": "8p-21"
+    },
+    {
+      "type": "input",
+      "text": "Patří prázdné slovo ε do jazyka N(M) rozpoznávaného DPDA ze cvičení 9 pro {0ⁿ1ⁿ; n ≥ 1}?",
+      "hint": "ano nebo ne",
+      "answer": "ne",
+      "solution": "Ne. V počáteční situaci (q₀, ε, Z₀) není ve stavu q₀ žádné ε-pravidlo pro Z₀ (pravidlo 5 platí jen ve stavu q₁), takže Z₀ zůstane v zásobníku a ε ∉ N(M).",
+      "number": 22,
+      "id": "8p-22"
+    },
+    {
+      "type": "input",
+      "reveal": true,
+      "text": "Vysvětli (podle Chytilova Lemmatu 4.4.8), proč regulární jazyk L = {a, aa} nelze rozpoznat žádným deterministickým zásobníkovým automatem (DPDA) prázdným zásobníkem, a uveď, jaký název má vlastnost jazyků N(M) pro DPDA.",
+      "solution": "1. Jazyk N(M) rozpoznávaný DPDA prázdným zásobníkem musí být **bezprefixový** (žádné slovo jazyka není vlastním prefixem jiného slova jazyka).\n2. V jazyce L = {a, aa} je slovo 'a' vlastním prefixem slova 'aa'.\n3. Pokud by DPDA M rozpoznával L prázdným zásobníkem, musel by po přečtení 'a' přejít jedinou deterministickou cestou do situace (q, ε, ε). Protože situace s prázdným zásobníkem už nevede k žádné další situaci, na vstupu 'aa' by se automat po prvním 'a' zasekl v (q, a, ε) a nemohl by přečíst druhé 'a' — tedy aa ∉ N(M), spor.\n4. Naproti tomu koncovým stavem L(M) lze {a, aa} deterministicky rozpoznat snadno (každý KA je speciální případ DPDA).",
+      "number": 23,
+      "id": "8p-23"
+    },
+    {
+      "type": "input",
+      "reveal": true,
+      "text": "Napiš konstrukci z Chytilova Lemmatu 4.4.6, jak z obecného (nedeterministického) zásobníkového automatu M₁ převést rozpoznávání L(M₁) na N(M₂) a obráceně N(M₁) na L(M₂).",
+      "solution": "Společný začátek obou směrů: přidáme nové dno zásobníku R ∉ Γ a nový počáteční stav p ∉ Q s ε-přechodem δ'(p, ε, R) = {(q₀, Z₀R)}, aby původní automat nemohl omylem vyprázdnit zásobník předčasně.\n• Převod L(M₁) → N(M₂): přidáme vyprazdňovací stav q_ε; z každého q ∈ F a pro každý symbol X ∈ Γ ∪ {R} přidáme (q_ε, ε) ∈ δ'(q, ε, X) a v q_ε smažeme zbytek zásobníku δ'(q_ε, ε, X) = {(q_ε, ε)}.\n• Převod N(M₁) → L(M₂): přidáme jediný koncový stav q_f (F' = {q_f}); jakmile původní automat vyprázdní svůj zásobník a odkryje nové dno R, z libovolného q ∈ Q provedeme δ'(q, ε, R) = {(q_f, ε)}.",
+      "number": 24,
+      "id": "8p-24"
+    }
+  ]
+}

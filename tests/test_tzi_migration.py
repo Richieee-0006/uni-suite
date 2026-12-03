@@ -44,9 +44,19 @@ def test_tzi_meta_schema_v2() -> None:
         "repo": "zdenax/TZI-TIN-APP",
     }
     assert meta["engines"] == ["choice", "input_exact", "recall", "composite_tool"]
-    assert meta["tools"] == ["glossary", "automata"]
+    assert meta["tools"] == ["glossary", "formulas", "automata", "grammar"]
     assert meta["gamification"] == {"xp": True, "daily_goal": True}
     assert meta["exam_config"] == {"count": 15, "minutes": 30, "pass_pct": 60}
+    assert meta.get("annotation")
+    assert meta.get("requirements")
+    assert len(meta.get("syllabus") or []) >= 10
+    assert len(meta.get("literature") or []) >= 4
+    lit_joined = " ".join(str(item.get("citation") or "") for item in meta["literature"])
+    assert "CHYTIL" in lit_joined
+    assert "BARILLA" in lit_joined
+    assert "KOPKA" in lit_joined
+    assert "KUŘIL" not in lit_joined.upper()
+    assert "informatiky II" not in lit_joined
 
 
 def test_tzi_subject_tree_valid_and_clean() -> None:
@@ -55,33 +65,150 @@ def test_tzi_subject_tree_valid_and_clean() -> None:
 
     bank_files = sorted((TZI_DIR / "banky").glob("*.json"))
     recall_files = sorted((TZI_DIR / "banky" / "doplnovacka").glob("*.json"))
-    assert len(bank_files) >= 11
-    assert len(recall_files) >= 1
+    assert len(bank_files) >= 15
+    assert len(recall_files) >= 2
+    assert (TZI_DIR / "theory.json").is_file()
     assert (TZI_DIR / "glosar" / "glosar.json").is_file()
     assert (TZI_DIR / "glosar" / "doplnky.json").is_file()
 
-    # Every JSON file in subjects/tzi must parse cleanly and contain zero path leaks
+    # Every JSON file in subjects/tzi must parse cleanly, have zero path leaks, and zero TZI-2 bloat
+    tzi2_forbidden = (
+        "teorie grafů",
+        "kruskal",
+        "jarník",
+        "dijkstra",
+        "np-úplný",
+        "np-těžký",
+        "kuřil",
+        "teoretické základy informatiky ii",
+        "rozklad na prvočísla",
+    )
     all_json = sorted(TZI_DIR.rglob("*.json"))
     for path in all_json:
         raw = path.read_text(encoding="utf-8")
         json.loads(raw)
         assert scan_personal_path_leaks(raw, str(path.name)) == []
+        lowered = raw.lower()
+        assert "obsidian" not in lowered, f"Leaked 'obsidian' in {path.name}"
+        for bad in tzi2_forbidden:
+            assert bad not in lowered, f"Leaked TZI-2 term {bad!r} in {path.name}"
 
 
 def test_tzi_formulas_quick_reference() -> None:
     raw = (TZI_DIR / "formulas.json").read_text(encoding="utf-8")
     payload = json.loads(raw)
     sections = payload["sections"]
-    assert len(sections) >= 5
+    assert len(sections) == 11
 
     # Verify webapp/subjects.py formula scanner parses it cleanly
     scanned = subjects_mod._scan_formulas(TZI_DIR)
-    assert len(scanned) >= 15
+    assert len(scanned) >= 45
     joined = " ".join(item["latex"] + " " + item["name"] for item in scanned)
     assert "M = (Q, \\Sigma, \\delta, q_0, F)" in joined
     assert "\\binom{n}{k}" in joined
     assert "\\Sigma^*" in joined
     assert "\\mathcal{P}(A)" in joined
+    assert "\\mathbb{D}" in joined
+    assert "R^{-1}" in joined
+    assert "(a \\circ b)^{-1}" in joined
+    assert "Q - F" in joined
+    assert "N(M)" in joined
+    assert "::=" in joined
+    assert "R_{ij}^{k+1}" in joined
+
+
+def test_tzi_theory_and_new_banks_verifier_roundtrip() -> None:
+    import re
+
+    from webapp.tools import get_glossary_tool_data, get_theory_tool_data
+    from webapp.verifiers import default_verifier_registry
+
+    subjects_root = REPO_ROOT / "subjects"
+    theory = get_theory_tool_data("tzi", subjects_dir=subjects_root)
+    assert theory["total"] == 11
+    bank_stems = {p.stem for p in (TZI_DIR / "banky").glob("*.json")}
+    rich_re = re.compile(
+        r"(`[^`]+?`|\$\$[\s\S]+?\$\$|\$(?:\\.|[^$\n])+?\$|\*\*[^*]+?\*\*|\n)"
+    )
+    for chapter in theory["chapters"]:
+        assert chapter["topic_id"] in bank_stems, (
+            f"Chapter {chapter['id']} topic_id {chapter['topic_id']!r} not in banky/"
+        )
+        assert chapter["concepts"], f"Chapter {chapter['id']} missing concepts"
+        assert chapter["pitfalls"], f"Chapter {chapter['id']} missing pitfalls"
+        # Ensure balanced inline math delimiters & no broken ** across all chapter prose strings
+        texts: list[str] = [chapter["summary"]]
+        texts.extend(c["body"] for c in chapter["concepts"])
+        texts.extend(f["note"] for f in chapter["formulas"])
+        texts.extend(chapter["pitfalls"])
+        if chapter["example"]:
+            texts.extend(chapter["example"]["steps"])
+        for txt in texts:
+            assert txt.count("$") % 2 == 0, f"Unbalanced $ in {chapter['id']}: {txt!r}"
+            assert "**" not in rich_re.sub("", txt), (
+                f"Broken ** around math in {chapter['id']}: {txt!r}"
+            )
+
+    glossary = get_glossary_tool_data("tzi", subjects_dir=subjects_root)
+    for bucket in (
+        "04g-definice-obory-grupa",
+        "08p-zasobnikove-automaty",
+        "09-2026-11-26",
+        "10-2026-12-03",
+    ):
+        assert bucket in glossary["banks"]
+        assert len(glossary["banks"][bucket]) >= 6
+
+    # Round-trip verify every question in the new ki-tzi / TZI-1 aligned banks
+    new_banks = (
+        TZI_DIR / "banky" / "04g-definice-obory-grupa.json",
+        TZI_DIR / "banky" / "08p-zasobnikove-automaty.json",
+        TZI_DIR / "banky" / "09-2026-11-26.json",
+        TZI_DIR / "banky" / "10-2026-12-03.json",
+        TZI_DIR / "banky" / "doplnovacka" / "09r-doplnovacka.json",
+    )
+    total_checked = 0
+    for bank_path in new_banks:
+        payload = json.loads(bank_path.read_text(encoding="utf-8"))
+        for q in payload["questions"]:
+            total_checked += 1
+            qtype = q["type"]
+            if qtype == "choice":
+                res_ok = default_verifier_registry.verify(q, q["correct"])
+                assert res_ok["correct"] is True, f"Failed choice {q['id']}"
+                wrong = [k for k in q["options"] if k not in q["correct"]][:1]
+                assert default_verifier_registry.verify(q, wrong)["correct"] is False
+            elif qtype == "input":
+                if q.get("reveal") is True:
+                    assert (
+                        default_verifier_registry.verify(q, {"self_correct": True})[
+                            "correct"
+                        ]
+                        is True
+                    )
+                else:
+                    assert (
+                        default_verifier_registry.verify(q, q["answer"])["correct"]
+                        is True
+                    ), f"Failed input {q['id']}"
+                    assert (
+                        default_verifier_registry.verify(q, "__nespravna_odpoved_999__")[
+                            "correct"
+                        ]
+                        is False
+                    )
+            elif qtype == "recall":
+                assert (
+                    default_verifier_registry.verify(q, q["accept"][0])["correct"]
+                    is True
+                ), f"Failed recall {q['id']}"
+                assert (
+                    default_verifier_registry.verify(q, "zcela_spatna_hodnota_xyz")[
+                        "correct"
+                    ]
+                    is False
+                )
+    assert total_checked >= 130
 
 
 def test_sync_tzi_upstream_validation_and_dry_run(tmp_path: Path) -> None:

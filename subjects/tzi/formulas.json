@@ -4,14 +4,14 @@
       "title": "1. Číselné soustavy a reprezentace čísel",
       "items": [
         {
-          "name": "Číselné obory",
-          "latex": "\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R} \\subset \\mathbb{C}",
-          "note": "Přirozená, celá, racionální (zlomky), reálná a komplexní čísla."
+          "name": "Hierarchie číselných oborů",
+          "latex": "\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{D} \\subset \\mathbb{Q} \\subset \\mathbb{R} \\subset \\mathbb{C}, \\qquad \\mathbb{I} = \\mathbb{R} \\setminus \\mathbb{Q}",
+          "note": "Desetinná čísla $\\mathbb{D} = \\{k / 10^m \\mid k \\in \\mathbb{Z}, m \\in \\mathbb{N}_0\\}$ mají konečný rozvoj (jmenovatel $2^a 5^b$); $\\mathbb{Q}$ konečný či periodický; iracionální $\\mathbb{I}$ nekonečný neperiodický (neuzavřená na $+$ ani $\\cdot$)."
         },
         {
           "name": "Rozvoj v poziční soustavě o základu Z",
           "latex": "(a_n \\dots a_1 a_0, a_{-1} \\dots a_{-k})_Z = \\sum_{i=-k}^{n} a_i \\cdot Z^i, \\qquad 0 \\le a_i < Z",
-          "note": "Základ Z > 1 udává maximální počet číslic v soustavě; hodnota číslice závisí na její pozici."
+          "note": "Základ $Z > 1$ udává maximální počet číslic v soustavě; hodnota číslice závisí na její pozici."
         },
         {
           "name": "Převody mezi základy 2, 8 a 16",
@@ -36,17 +36,17 @@
         {
           "name": "Implikace a obměna (kontrapozice)",
           "latex": "p \\Rightarrow q \\equiv \\neg p \\lor q \\equiv \\neg q \\Rightarrow \\neg p",
-          "note": "Negace implikace: $\\neg(p \\Rightarrow q) \\equiv p \\land \\neg q$. Základ nepřímého důkazu."
+          "note": "Negace implikace: $\\neg(p \\Rightarrow q) \\equiv p \\land \\neg q$. Základ nepřímého důkazu. Pozor: obrácení $q \\Rightarrow p$ ani inverze $\\neg p \\Rightarrow \\neg q$ nejsou obecně ekvivalentní."
         },
         {
-          "name": "Negace kvantifikátorů",
+          "name": "Negace kvantifikátorů a stavba věty",
           "latex": "\\neg(\\forall x\\, P(x)) \\equiv \\exists x\\, \\neg P(x), \\qquad \\neg(\\exists x\\, P(x)) \\equiv \\forall x\\, \\neg P(x)",
-          "note": "Pro vyvrácení obecného tvrzení stačí jediný protipříklad."
+          "note": "Matematická věta: $(Kx)(x \\in D_x \\Rightarrow (P(x) \\Rightarrow Z(x)))$. Pro vyvrácení obecného tvrzení stačí jediný protipříklad splňující $P(x) \\land \\neg Z(x)$."
         },
         {
           "name": "Matematická indukce",
           "latex": "\\bigl(P(n_0) \\land \\forall k \\ge n_0\\,(P(k) \\Rightarrow P(k+1))\\bigr) \\implies \\forall n \\ge n_0\\, P(n)",
-          "note": "1. Základní krok $P(n_0)$, 2. Indukční předpoklad $P(k)$, 3. Indukční krok $P(k+1)$."
+          "note": "1. Základní krok $P(n_0)$, 2. Indukční předpoklad $P(k)$, 3. Indukční krok $P(k+1)$, 4. Závěr. Silná indukce předpokládá $P(j)$ pro všechna $n_0 \\le j \\le k$."
         }
       ]
     },
@@ -54,9 +54,9 @@
       "title": "3. Množiny, relace a zobrazení",
       "items": [
         {
-          "name": "Množinové operace a mohutnost",
-          "latex": "|\\mathcal{P}(A)| = 2^{|A|}, \\qquad |A \\times B| = |A| \\cdot |B|",
-          "note": "Potenční množina $\\mathcal{P}(A)$ je množina všech podmnožin $A$ včetně $\\emptyset$ a $A$."
+          "name": "Množinové operace, Kuratowského dvojice a mohutnost",
+          "latex": "|\\mathcal{P}(A)| = 2^{|A|}, \\qquad |A \\times B| = |A| \\cdot |B|, \\qquad [a, b] = \\{\\{a\\}, \\{a, b\\}\\}",
+          "note": "Potenční množina $\\mathcal{P}(A)$ obsahuje všechny podmnožiny $A$ včetně $\\emptyset$ a $A$. Počet binárních relací na $A \\times B$ je $2^{|A| \\cdot |B|}$."
         },
         {
           "name": "Princip inkluze a exkluze",
@@ -66,27 +66,57 @@
         {
           "name": "Vlastnosti binární relace",
           "latex": "\\text{Refl.: } (a,a)\\in R, \\quad \\text{Sym.: } aRb \\Rightarrow bRa, \\quad \\text{Antisym.: } aRb \\land bRa \\Rightarrow a=b, \\quad \\text{Tranz.: } aRb \\land bRc \\Rightarrow aRc",
-          "note": "Ekvivalence = R + S + T (rozklad na třídy); částečné uspořádání = R + A + T (Hasseův diagram)."
+          "note": "Ekvivalence = R + S + T (rozklad na třídy, faktorová množina $M/E$); neostré částečné uspořádání = R + slabě A + T (Hasseův diagram); ostré = antirefl. + silně A + T."
+        },
+        {
+          "name": "Inverzní a složená binární relace",
+          "latex": "R^{-1} = \\{(y, x) \\mid (x, y) \\in R\\}, \\qquad R \\circ S = \\{(a, c) \\mid \\exists b:\\; (a, b) \\in R \\land (b, c) \\in S\\}",
+          "note": "Inverzní relace otáčí orientované hrany (transpozice matice); u zobrazení $f$ je $f^{-1}$ zobrazení právě tehdy, když je $f$ prosté."
         },
         {
           "name": "Prosté, na a bijektivní zobrazení",
           "latex": "\\text{Injekce: } f(x_1)=f(x_2) \\Rightarrow x_1=x_2, \\qquad \\text{Surjekce: } \\forall y\\in B\\,\\exists x\\in A\\, f(x)=y",
-          "note": "Bijekce = injekce + surjekce; mezi konečnými množinami existuje bijekce právě když $|A| = |B|$."
+          "note": "Bijekce = injekce + surjekce; ekvivalence množin $A \\sim B \\iff$ existuje bijekce $A \\to B$."
+        },
+        {
+          "name": "Cantorova věta a mohutnosti nekonečných množin",
+          "latex": "|A| < |\\mathcal{P}(A)|, \\qquad |\\mathbb{N}| = |\\mathbb{Z}| = |\\mathbb{D}| = |\\mathbb{Q}| = \\aleph_0 < \\mathfrak{c} = 2^{\\aleph_0} = |\\mathbb{R}|",
+          "note": "Důkaz diagonální množinou $D = \\{a \\in A \\mid a \\notin f(a)\\}$. Cantor–Bernstein: injekce oběma směry $\\implies A \\sim B$."
         }
       ]
     },
     {
-      "title": "4. Kombinatorika",
+      "title": "4. Binární operace a grupa",
+      "items": [
+        {
+          "name": "Hierarchie algebraických struktur (M, ∘)",
+          "latex": "\\text{Grupoid} \\supset \\text{Pologrupa (asoc.)} \\supset \\text{Monoid (+ } e \\text{)} \\supset \\text{Grupa (+ } a^{-1} \\text{)} \\supset \\text{Abelova grupa (+ kom.)}",
+          "note": "Binární operace $\\circ: M \\times M \\to M$ vyžaduje uzavřenost. Klíčový monoid v TIN: $(\\Sigma^*, \\cdot, \\varepsilon)$."
+        },
+        {
+          "name": "Základní věty o grupách",
+          "latex": "(a^{-1})^{-1} = a, \\qquad (a \\circ b)^{-1} = b^{-1} \\circ a^{-1}, \\qquad a \\circ x = b \\iff x = a^{-1} \\circ b",
+          "note": "Neutrální prvek $e$ i inverzní prvek $a^{-1}$ jsou v grupě jednoznačné; platí levý i pravý zákon krácení."
+        },
+        {
+          "name": "Kritérium podgrupy",
+          "latex": "H \\le G \\iff H \\neq \\emptyset \\land \\forall a, b \\in H:\\; a \\circ b^{-1} \\in H",
+          "note": "Neprázdná podmnožina $H \\subseteq G$ uzavřená na operaci $\\circ$ a tvorbu inverzních prvků."
+        }
+      ]
+    },
+    {
+      "title": "5. Kombinatorika",
       "items": [
         {
           "name": "Permutace bez opakování a s opakováním",
           "latex": "P(n) = n!, \\qquad P'(k_1, \\dots, k_m) = \\frac{n!}{k_1!\\, k_2! \\cdots k_m!}",
-          "note": "Záleží na pořadí, vybíráme všech $n$ prvků ($k_1 + \\dots + k_m = n$)."
+          "note": "Záleží na pořadí, vybíráme všech $n$ prvků ($k_1 + \\dots + k_m = n$, $0! = 1$)."
         },
         {
           "name": "Variace bez opakování a s opakováním",
           "latex": "V(k, n) = \\frac{n!}{(n-k)!}, \\qquad V'(k, n) = n^k",
-          "note": "Záleží na pořadí, vybíráme $k$-tici z $n$ prvků."
+          "note": "Záleží na pořadí, vybíráme $k$-tici z $n$ prvků (někdy psáno $V(n, k)$)."
         },
         {
           "name": "Kombinace bez opakování a s opakováním",
@@ -96,7 +126,7 @@
         {
           "name": "Binomická věta a Pascalova identita",
           "latex": "(a + b)^n = \\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} b^k, \\qquad \\binom{n}{k} = \\binom{n-1}{k-1} + \\binom{n-1}{k}",
-          "note": "Součet řádku Pascalova trojúhelníku: $\\sum_{k=0}^{n} \\binom{n}{k} = 2^n$."
+          "note": "Symetrie $\\binom{n}{k} = \\binom{n}{n-k}$, $\\binom{n}{0} = \\binom{n}{n} = 1$, součet řádku $\\sum_{k=0}^{n} \\binom{n}{k} = 2^n$."
         },
         {
           "name": "Dirichletův (holubníkový) princip",
@@ -106,17 +136,17 @@
       ]
     },
     {
-      "title": "5. Formální jazyky a regulární výrazy",
+      "title": "6. Formální jazyky a regulární výrazy",
       "items": [
         {
           "name": "Abeceda, slova a Kleeneho iterace",
           "latex": "\\Sigma^* = \\bigcup_{n=0}^{\\infty} \\Sigma^n = \\{\\varepsilon\\} \\cup \\Sigma^+, \\qquad |uv| = |u| + |v|",
-          "note": "Prázdné slovo $\\varepsilon$ má délku $|\\varepsilon| = 0$; $\\Sigma^+$ jsou neprázdná slova."
+          "note": "Prázdné slovo $\\varepsilon$ (na přednáškách i $e$) má délku $|\\varepsilon| = 0$; $\\Sigma^+$ jsou neprázdná slova. Pozor: $\\emptyset \\neq \\{\\varepsilon\\}$."
         },
         {
           "name": "Operace nad regulárními jazyky",
           "latex": "L_1 \\cup L_2, \\qquad L_1 \\cdot L_2 = \\{uv \\mid u \\in L_1,\\; v \\in L_2\\}, \\qquad L^* = \\bigcup_{i=0}^{\\infty} L^i",
-          "note": "Regulární jazyky jsou uzavřeny na sjednocení, zřetězení, iteraci, průnik, doplněk i reverzi."
+          "note": "Regulární jazyky ($\\mathcal{F} = \\mathcal{L}_3$) jsou uzavřeny na sjednocení, zřetězení, iteraci, průnik, doplněk i reverzi."
         },
         {
           "name": "Algebraické identity regulárních výrazů",
@@ -126,32 +156,147 @@
         {
           "name": "Chomského hierarchie jazyků",
           "latex": "\\mathcal{L}_3\\;(\\text{REG}) \\subset \\mathcal{L}_2\\;(\\text{CF}) \\subset \\mathcal{L}_1\\;(\\text{CS}) \\subset \\mathcal{L}_0\\;(\\text{RE})",
-          "note": "REG = konečný automat, CF = zásobníkový automat, CS = lineárně ohraničený TS, RE = Turingův stroj."
+          "note": "REG = konečný automat, CF = nedeterministický zásobníkový automat, CS = lineárně ohraničený TS, RE = Turingův stroj."
         }
       ]
     },
     {
-      "title": "6. Konečné automaty (DKA a NKA)",
+      "title": "7. Konečné automaty (DKA a NKA)",
       "items": [
         {
           "name": "Definice konečného automatu (pětice)",
           "latex": "M = (Q, \\Sigma, \\delta, q_0, F)",
-          "note": "$Q$ konečná množina stavů, $\\Sigma$ vstupní abeceda, $\\delta$ přechodová funkce, $q_0 \\in Q$ počáteční stav, $F \\subseteq Q$ přijímající stavy."
+          "note": "V přednáškách doc. Barilly / Chytila (Def. 1.1.4) značeno též $A = (Q, \\Sigma, \\delta, q_0, F)$: $Q$ konečná množina stavů, $\\Sigma$ abeceda, $\\delta$ přechodová funkce, $q_0 \\in Q$ iniciální stav, $F \\subseteq Q$ cílové stavy."
         },
         {
           "name": "Přechodová funkce DKA vs. NKA",
           "latex": "\\delta_{\\text{DKA}} : Q \\times \\Sigma \\to Q, \\qquad \\delta_{\\text{NKA}} : Q \\times (\\Sigma \\cup \\{\\varepsilon\\}) \\to \\mathcal{P}(Q)",
-          "note": "DKA má pro každý stav a symbol právě jeden přechod; NKA může mít 0, 1 i více přechodů (i $\\varepsilon$-přechody)."
+          "note": "Zobecněná přechodová funkce (Chytil): $\\delta^*(q, \\varepsilon) = q$ a $\\delta^*(q, wa) = \\delta(\\delta^*(q, w), a)$."
         },
         {
           "name": "Jazyk přijímaný automatem",
           "latex": "L(M) = \\{\\, w \\in \\Sigma^* \\mid \\hat{\\delta}(q_0, w) \\in F \\,\\}",
-          "note": "Pro NKA platí $w \\in L(M) \\iff \\hat{\\delta}(q_0, w) \\cap F \\neq \\emptyset$."
+          "note": "V Chytilově notaci $L(A) = \\{w \\in \\Sigma^* \\mid \\delta^*(q_0, w) \\in F\\}$; prázdné slovo $\\varepsilon \\in L(A) \\iff q_0 \\in F$. Pro NKA: $\\hat{\\delta}(q_0, w) \\cap F \\neq \\emptyset$."
         },
         {
           "name": "Podmnožinová konstrukce a Pumping lemma",
           "latex": "|Q_{\\text{DKA}}| \\le 2^{|Q_{\\text{NKA}}|}, \\qquad w = xyz,\\; |xy| \\le p,\\; |y| \\ge 1,\\; \\forall i \\ge 0:\\; xy^i z \\in L",
-          "note": "Každý NKA lze převést na ekvivalentní DKA; Pumping lemma slouží k důkazu, že jazyk není regulární (např. $a^n b^n$)."
+          "note": "Každý NKA lze převést na ekvivalentní DKA; Pumping lemma (vedle Nerodovy věty) slouží k důkazu, že jazyk není regulární (např. $\\{0^n 1^n; n \\ge 1\\}$)."
+        }
+      ]
+    },
+    {
+      "title": "8. Přepisovací systémy, gramatiky, Nerode a Kleene",
+      "items": [
+        {
+          "name": "Přepisovací systém a derivace",
+          "latex": "\\mathcal{R} = (V, P), \\qquad u \\Rightarrow z \\iff u = vxw \\land z = vyw \\land (x \\to y) \\in P",
+          "note": "Reflexivně-tranzitivní uzávěr $\\Rightarrow^*$ značí odvození o 0 či více kroků. Lemma 3.1.4: ke každému odvození existuje minimální odvození bez opakovaných slov."
+        },
+        {
+          "name": "Generativní vs. analytická gramatika (Chytil / Barilla)",
+          "latex": "G = (\\Pi, \\Sigma, S, P), \\qquad L_{\\text{gen}}(G) = \\{w \\in \\Sigma^* \\mid S \\Rightarrow^* w\\}, \\qquad L_{\\text{anal}}(G) = \\{w \\in \\Sigma^* \\mid w \\Rightarrow^* S\\}",
+          "note": "$\\Pi$ = neterminály, $\\Sigma$ = terminály ($\\Pi \\cap \\Sigma = \\emptyset$), $S \\in \\Pi$. Generativní pravidlo vyžaduje neterminál vlevo; analytická vpravo (redukce k $S$)."
+        },
+        {
+          "name": "Tvary pravidel Chomského hierarchie (L₀–L₃)",
+          "latex": "L_1:\\; \\alpha X \\beta \\to \\alpha \\gamma \\beta\\;(\\gamma \\neq \\varepsilon), \\qquad L_2:\\; X \\to \\gamma, \\qquad L_3:\\; X \\to wY \\mid w\\;(w \\in \\Sigma^*)",
+          "note": "Výjimka u $L_1$: pravidlo $S \\to \\varepsilon$ je povoleno jen tehdy, když se $S$ nevyskytuje na pravé straně žádného pravidla (zajišťuje $\\mathcal{L}_2 \\subseteq \\mathcal{L}_1$)."
+        },
+        {
+          "name": "Nerodova věta (Chytil 1.3.3)",
+          "latex": "u \\sim v \\implies \\forall w \\in \\Sigma^*:\\; uw \\sim vw, \\qquad L \\in \\mathcal{F} \\iff |\\Sigma^* / {\\sim}| < \\infty \\text{ a } L = \\bigcup [u]",
+          "note": "Pravá kongruence konečného indexu: stavy kanonického KA jsou třídy $[w]$, $q_0 = [\\varepsilon]$, $\\delta([w], a) = [wa]$. Umožňuje sporový důkaz $\\{0^n 1^n\\} \\notin \\mathcal{F}$."
+        },
+        {
+          "name": "Převod KA na regulární gramatiku (Věta 3.3.1)",
+          "latex": "\\Pi = Q, \\quad S = q_0, \\quad P = \\{q \\to aq' \\mid \\delta(q, a) = q'\\} \\cup \\{q \\to \\varepsilon \\mid q \\in F\\}",
+          "note": "Opačně (Věta 3.3.5): z $L_3$ v normálním tvaru ($X \\to aY$, $X \\to Y$, $X \\to \\varepsilon$) vznikne NKA s $\\varepsilon$-přechody a následně DKA."
+        },
+        {
+          "name": "Kleeneho věta — eliminace stavů (Věta 2.3.7)",
+          "latex": "R_{ij}^{k+1} = R_{ij}^{k} \\cup R_{i,k+1}^{k} \\bigl(R_{k+1,k+1}^{k}\\bigr)^* R_{k+1,j}^{k}",
+          "note": "Induktivní konstrukce regulárního výrazu pro jazyk rozpoznávaný KA mezi stavy $q_i$ a $q_j$ přes mezistavy $\\le k$."
+        }
+      ]
+    },
+    {
+      "title": "9. Zásobníkové automaty (PDA)",
+      "items": [
+        {
+          "name": "Definice zásobníkového automatu (sedmice, Chytil 4.4.1)",
+          "latex": "M = (Q, \\Sigma, \\Gamma, \\delta, q_0, Z_0, F), \\qquad \\delta : Q \\times (\\Sigma \\cup \\{\\varepsilon\\}) \\times \\Gamma \\to \\mathcal{P}_{\\text{fin}}(Q \\times \\Gamma^*)",
+          "note": "$\\Gamma$ zásobníková abeceda, $Z_0 \\in \\Gamma$ počáteční symbol zásobníku. $\\varepsilon$-krok přepíše vrchol zásobníku bez čtení vstupu; $\\delta = \\emptyset$ zastaví danou větev."
+        },
+        {
+          "name": "Situace a bezprostřední přechod",
+          "latex": "(q, aw, X\\eta) \\vdash_M (q', w, \\gamma\\eta) \\iff (q', \\gamma) \\in \\delta(q, a, X)",
+          "note": "Situace je trojice $(q, w, \\eta)$; vrchol zásobníku je první (nejlevější) symbol $X$. Situace s prázdným zásobníkem už nevede k žádné další situaci."
+        },
+        {
+          "name": "Rozpoznávání koncovým stavem vs. prázdným zásobníkem",
+          "latex": "L(M) = \\{w \\mid (q_0, w, Z_0) \\vdash_M^* (q, \\varepsilon, \\eta),\\; q \\in F\\}, \\qquad N(M) = \\{w \\mid (q_0, w, Z_0) \\vdash_M^* (q, \\varepsilon, \\varepsilon)\\}",
+          "note": "U $N(M)$ se bere $F = \\emptyset$. Pro NPDA jsou oba způsoby ekvivalentní (Lemma 4.4.6); pro DPDA platí jen $N(M_1) \\Rightarrow L(M_2)$, opačně nikoli (Lemma 4.4.8, protipříklad $\\{a, aa\\}$)."
+        },
+        {
+          "name": "Podmínky deterministického PDA (DPDA, Def. 4.4.7)",
+          "latex": "|\\delta(q, a, Z)| \\le 1 \\quad \\land \\quad \\bigl(\\delta(q, \\varepsilon, Z) \\neq \\emptyset \\implies \\forall a \\in \\Sigma:\\; \\delta(q, a, Z) = \\emptyset\\bigr)",
+          "note": "Jazyk $N(M)$ rozpoznávaný DPDA prázdným zásobníkem musí být bezprefixový (žádné slovo není vlastním prefixem jiného)."
+        },
+        {
+          "name": "Převod BKG na 1-stavový NPDA (Věta 4.5.1)",
+          "latex": "M = (\\{q\\}, \\Sigma, \\Pi \\cup \\Sigma, \\delta, q, S, \\emptyset), \\quad \\delta(q, \\varepsilon, D) = \\{(q, \\eta) \\mid D \\to \\eta \\in P\\}, \\quad \\delta(q, a, a) = \\{(q, \\varepsilon)\\}",
+          "note": "Automat simuluje levou derivaci v zásobníku a přijímá prázdným zásobníkem $N(M) = L(G)$. Spolu s Větou 4.5.3 platí $\\mathcal{L}(\\text{NPDA}) = \\mathcal{L}_2$."
+        }
+      ]
+    },
+    {
+      "title": "10. Turingovy stroje (Barilla / Chytil)",
+      "items": [
+        {
+          "name": "Definice Turingova stroje (pětice, Chytil 6.1.1)",
+          "latex": "M = (Q, \\Sigma, \\delta, q_0, F), \\qquad \\delta : (Q - F) \\times \\Sigma \\rightharpoonup Q \\times \\Sigma \\times \\{-1, +1\\}",
+          "note": "$\\delta$ je parciální a definovaná jen na $Q - F$, protože koncové stavy $F$ jsou zastavovací (z nich už nevede přechod). Prázdné políčko $\\Lambda \\in \\Sigma$ (v Chytilovi $b$)."
+        },
+        {
+          "name": "Konfigurace a krajní ztotožnění",
+          "latex": "K = uqv \\quad (u, v \\in \\Sigma^*,\\; q \\in Q), \\qquad qv \\equiv \\Lambda qv, \\qquad uq \\equiv uq\\Lambda",
+          "note": "Na pásce je zřetězení $uv$ obklopené prázdnými políčky $\\Lambda$; hlava stojí na prvním symbolu $v$ (pro $v = \\varepsilon$ stojí na $\\Lambda$)."
+        },
+        {
+          "name": "Bezprostřední přechod: posun doprava (+1) a doleva (−1)",
+          "latex": "uyqxv \\vdash_M uyx'q'v \\iff \\delta(q, x) = (q', x', +1), \\qquad uyqxv \\vdash_M uq'yx'v \\iff \\delta(q, x) = (q', x', -1)",
+          "note": "Zkoušková úloha: vlevo najdi stav $q$ a znak $x$ hned za ním; vpravo přečti nový stav $q'$, přepsaný znak $x'$ a směr posunu stavu."
+        },
+        {
+          "name": "Přijímaný jazyk TS a ekvivalence s L₀ (Chytil 6.1.10)",
+          "latex": "L(M) = \\{\\, w \\in (\\Sigma - \\{\\Lambda\\})^* \\mid q_0 w \\vdash_M^* uqv,\\; q \\in F \\,\\}, \\qquad \\mathcal{L}(\\text{TS}) = \\mathcal{L}_0",
+          "note": "Slovo $w$ není přijato, pokud se TS zasekne (chybí hodnota parciální $\\delta$ v $q \\notin F$) nebo se zacyklí. TS rozpoznávají právě jazyky typu 0."
+        }
+      ]
+    },
+    {
+      "title": "11. Syntaktická analýza (BNF, EBNF, LL, LR)",
+      "items": [
+        {
+          "name": "Backusova–Naurova forma (BNF)",
+          "latex": "\\langle X \\rangle ::= \\alpha_1 \\mid \\alpha_2 \\mid \\dots \\mid \\alpha_m, \\qquad X \\in \\Pi,\\; \\alpha_i \\in (\\Pi \\cup \\Sigma)^*",
+          "note": "Zkrácený zápis pravidel bezkontextové gramatiky se stejnou levou stranou: neterminály ve špičatých závorkách, $::=$ místo $\\to$."
+        },
+        {
+          "name": "Rozšířená BNF (EBNF)",
+          "latex": "\\{\\alpha\\} \\equiv \\alpha^*, \\qquad \\{\\alpha\\}_n^m \\equiv \\alpha^n \\mid \\dots \\mid \\alpha^m, \\qquad [\\alpha] \\equiv \\{\\alpha\\}_0^1",
+          "note": "EBNF nepřidává výpočetní sílu, je to jen zkratka: $\\{\\alpha\\} \\leftrightarrow X \\to \\alpha X \\mid \\varepsilon$, $[\\alpha] \\leftrightarrow X \\to \\alpha \\mid \\varepsilon$."
+        },
+        {
+          "name": "Kanonické derivace a levý vs. pravý rozbor",
+          "latex": "\\text{Levá derivace: } (i_1, \\dots, i_n) \\Rightarrow \\text{levý rozbor } i_1,\\dots,i_n; \\qquad \\text{Pravá derivace: } (j_1, \\dots, j_n) \\Rightarrow \\text{pravý rozbor } j_n,\\dots,j_1",
+          "note": "Pozor: pravý rozbor je posloupnost čísel pravidel pravé derivace pozpátku (odpovídá pořadí redukcí při analýze zdola)."
+        },
+        {
+          "name": "Jednoduchá LL(1) gramatika a LR(0) položka",
+          "latex": "\\text{LL(1)}: X \\to a\\alpha \\land (X \\to a\\alpha,\\; X \\to b\\beta \\Rightarrow a \\neq b); \\qquad \\text{LR(0) položka: } X \\to \\alpha . \\beta",
+          "note": "Jednoduchá LL(1) nesmí mít levou rekurzi a každá pravá strana začíná jednoznačným terminálem. Úplná LR(0) položka $X \\to \\gamma.$ znamená redukci."
         }
       ]
     }

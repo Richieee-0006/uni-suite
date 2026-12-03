@@ -1,0 +1,323 @@
+{
+  "title": "CFG → 1-stavový NPDA, gramatika L₀ a Turingovy stroje",
+  "lecture": 9,
+  "date": "2026-11-26",
+  "questions": [
+    {
+      "type": "choice",
+      "text": "Co tvrdí Věta 4.5.1 z 9. přednášky (Chytil) o převodu bezkontextového jazyka L₂ na zásobníkový automat?",
+      "options": {
+        "A": "Ke každému L₂ existuje deterministický zásobníkový automat se dvěma stavy.",
+        "B": "Ke každému L₂ existuje nedeterministický zásobníkový automat M s jediným stavem takový, že L₂ = N(M).",
+        "C": "Ke každému L₂ existuje konečný automat, pokud gramatika neobsahuje ε-pravidla.",
+        "D": "Ke každému L₂ existuje zásobníkový automat bez ε-kroků."
+      },
+      "correct": ["B"],
+      "explanation": "Věta 4.5.1: ∀L₂ ∃M (1-stavový NPDA): L₂ = N(M). Automat M = ({q}, Σ, Π ∪ Σ, δ, q, S, ∅) ukládá na zásobník terminály i neterminály a simuluje levou derivaci.",
+      "number": 1,
+      "id": "9-1"
+    },
+    {
+      "type": "choice",
+      "text": "Jak vypadají dva typy pravidel přechodové funkce δ v 1-stavovém NPDA z Věty 4.5.1 sestrojeném z BKG G = (Π, Σ, S, P)?",
+      "options": {
+        "A": "1) δ(q, ε, D) = {(q, η) | D → η ∈ P} pro D ∈ Π; 2) δ(q, a, a) = {(q, ε)} pro a ∈ Σ.",
+        "B": "1) δ(q, a, D) = {(q, η) | D → η ∈ P}; 2) δ(q, ε, a) = {(q, a)}.",
+        "C": "1) δ(q, ε, S) = {(q, ε)}; 2) δ(q, a, Z₀) = {(q, aZ₀)}.",
+        "D": "1) δ(q, ε, η) = {(q, D)}; 2) δ(q, a, ε) = {(q, a)}."
+      },
+      "correct": ["A"],
+      "explanation": "Neterminál D na vrcholu zásobníku se bez čtení vstupu nahradí pravou stranou některého pravidla D → η; terminál a na vrcholu se porovná s přečteným vstupním symbolem a a odstraní se.",
+      "number": 2,
+      "id": "9-2"
+    },
+    {
+      "type": "choice",
+      "text": "Jakou derivaci gramatiky G simuluje 1-stavový NPDA z Věty 4.5.1 v zásobníku?",
+      "options": {
+        "A": "Pravou derivaci",
+        "B": "Pravou derivaci pozpátku",
+        "C": "Levou derivaci",
+        "D": "Derivaci analytické gramatiky zdola"
+      },
+      "correct": ["C"],
+      "explanation": "Na vrcholu (vlevo) zásobníku stojí vždy nejlevější dosud nezpracovaný symbol větné formy — neterminál se rozvine pravidlem a hotové terminály vlevo se ihned porovnají se vstupem (přesně analýza shora).",
+      "number": 3,
+      "id": "9-3"
+    },
+    {
+      "type": "choice",
+      "text": "Jaký jazyk generuje gramatika z příkladu 9. přednášky (Chytil 4.5.2): A → aAc | B, B → bBc | ε?",
+      "options": {
+        "A": "{aⁿ bⁿ cⁿ; n ≥ 0}",
+        "B": "{aᵐ bⁿ cᵐ⁺ⁿ; m, n ≥ 0}",
+        "C": "{aᵐ bⁿ cᵐ; m, n ≥ 1}",
+        "D": "{(ab)ⁿ cⁿ; n ≥ 0}"
+      },
+      "correct": ["B"],
+      "explanation": "Každé použití A → aAc přidá jedno a vlevo a jedno c vpravo (celkem m krát), pak A → B přejde k B, každé B → bBc přidá b a c (n krát) a B → ε skončí. Celkový počet c je tedy m + n.",
+      "number": 4,
+      "id": "9-4"
+    },
+    {
+      "type": "choice",
+      "text": "K čemu slouží Chytilova Věta 4.5.3 (kódování stavů do trojic ⟨q, B, q'⟩ na zásobníku)?",
+      "options": {
+        "A": "Převádí každý Turingův stroj na konečný automat.",
+        "B": "Dokazuje, že ke každému zásobníkovému automatu M existuje ekvivalentní 1-stavový PDA M' s N(M) = N(M'), což spolu s Větou 4.5.1 dává L(NPDA) = L₂.",
+        "C": "Odstraňuje nedeterminismus z každého PDA.",
+        "D": "Dokazuje, že {aⁿbⁿcⁿ} je bezkontextový jazyk."
+      },
+      "correct": ["B"],
+      "explanation": "Věta 4.5.3 převádí libovolný PDA na 1-stavový PDA (a ten odpovídá bezkontextové gramatice). Společně s Větou 4.5.1 tak platí, že nedeterministické zásobníkové automaty rozpoznávají právě bezkontextové jazyky L₂.",
+      "number": 5,
+      "id": "9-5"
+    },
+    {
+      "type": "choice",
+      "text": "V gramatice typu 0 ze cvičení 8–9 pro jazyk {w ∈ {a, b, c}⁺ | |w|_a = |w|_b = |w|_c} (libovolné pořadí) — k čemu slouží pravidla AB → BA, BA → AB, BC → CB, CB → BC, AC → CA, CA → AC?",
+      "options": {
+        "A": "Generují nová písmena a, b, c.",
+        "B": "Umožňují libovolně prohazovat sousední neterminály A, B, C a přeuspořádat tak vygenerované trojice ABC do libovolné permutace před přepisem na terminály.",
+        "C": "Odstraňují prázdné slovo z jazyka.",
+        "D": "Zajišťují, aby gramatika byla typu 2 (bezkontextová)."
+      },
+      "correct": ["B"],
+      "explanation": "Pravidla S → SABC | ABC vygenerují stejný počet neterminálů A, B, C; prohazovací pravidla (typu 0/1, nikoli bezkontextová!) dovolí dostat libovolnou permutaci a teprve A → a, B → b, C → c převedou výsledek na terminály.",
+      "number": 6,
+      "id": "9-6"
+    },
+    {
+      "type": "choice",
+      "text": "Jakou n-ticí je podle doc. Barilly a M. Chytila (Def. 6.1.1, s. 261) definován Turingův stroj M?",
+      "options": {
+        "A": "Pěticí M = (Q, Σ, δ, q₀, F), kde Λ ∈ Σ a δ : (Q − F) × Σ ⇀ Q × Σ × {−1, +1}.",
+        "B": "Sedmicí M = (Q, Σ, Γ, δ, q₀, Z₀, F).",
+        "C": "Čtveřicí M = (Q, Σ, δ, q₀) bez koncových stavů.",
+        "D": "Pěticí M = (Q, Σ, δ, q₀, F) s úplnou funkcí δ : Q × Σ → Q."
+      },
+      "correct": ["A"],
+      "explanation": "Na rozdíl od učebnic se 7-ticí definují Chytil a doc. Barilla Turingův stroj jako pětici M = (Q, Σ, δ, q₀, F) s prázdným políčkem Λ ∈ Σ (u Chytila b) a parciální funkcí δ na (Q − F) × Σ se směry {−1, +1}.",
+      "number": 7,
+      "id": "9-7"
+    },
+    {
+      "type": "choice",
+      "text": "Zkoušková otázka doc. Barilly: Proč je v definici přechodové funkce Turingova stroje δ : (Q − F) × Σ ⇀ Q × Σ × {−1, +1} uveden definiční obor (Q − F) místo celého Q?",
+      "options": {
+        "A": "Protože stavy z F nemají přístup k čtecí hlavě.",
+        "B": "Protože koncové stavy F jsou zastavovací — TS se pohybuje oběma směry a pásku přepisuje, takže nemá konec vstupu jako KA; z koncového stavu se už nepřechází a stroj se v něm zastaví.",
+        "C": "Protože množina F je vždy prázdná stejně jako u N(M).",
+        "D": "Aby přechodová funkce mohla být nedeterministická."
+      },
+      "correct": ["B"],
+      "explanation": "Koncové stavy jsou u Turingova stroje zastavovací. Kdyby byla δ definovaná i na F, stroj by z koncového stavu mohl pokračovat dál a vstup do F by neznamenal konec výpočtu.",
+      "number": 8,
+      "id": "9-8"
+    },
+    {
+      "type": "choice",
+      "text": "Jaká je důležitá vlastnost přechodové funkce δ Turingova stroje v Chytilově definici?",
+      "options": {
+        "A": "Je parciální — nemusí být definovaná pro každou dvojici (q, x) ∈ (Q − F) × Σ.",
+        "B": "Je vždy totální (úplná) na Q × Σ.",
+        "C": "Je nedeterministická (vrací množinu trojic).",
+        "D": "Nemůže měnit symbol na pásce, pouze čte."
+      },
+      "correct": ["A"],
+      "explanation": "Přechodová funkce deterministického TS je parciální: chybí-li hodnota δ(q, x) v nekoncovém stavu q ∈ Q − F, stroj se zasekne a slovo nepřijme.",
+      "number": 9,
+      "id": "9-9"
+    },
+    {
+      "type": "choice",
+      "text": "Co popisuje konfigurace Turingova stroje u q v (kde u, v ∈ Σ*, q ∈ Q)?",
+      "options": {
+        "A": "Na pásce je slovo uv obklopené prázdnými políčky Λ, stroj je ve stavu q a hlava stojí na prvním (nejlevějším) symbolu slova v.",
+        "B": "Na pásce je slovo uv, stroj je ve stavu q a hlava stojí na posledním symbolu slova u.",
+        "C": "Na pásce je zapsán pouze stav q, vlevo jsou stavy u a vpravo zásobník v.",
+        "D": "Stroj přečetl slovo u a zbývá mu jen pevně daný konec pásky v bez prázdných políček."
+      },
+      "correct": ["A"],
+      "explanation": "V konfiguraci uqv je u vše nalevo od hlavy, q je vnitřní stav a hlava ukazuje na první znak slova v (při v = ε stojí hlava na Λ, tedy uq ≡ uqΛ).",
+      "number": 10,
+      "id": "9-10"
+    },
+    {
+      "type": "choice",
+      "text": "Jak jsou podle Chytila (6.1.3 / 6.1.5) ztotožněny krajní konfigurace Turingova stroje s prázdným políčkem Λ?",
+      "options": {
+        "A": "qv ≡ qvΛ a uq ≡ Λuq",
+        "B": "qv ≡ Λqv a uq ≡ uqΛ",
+        "C": "Λ se v konfiguraci nikdy nesmí objevit.",
+        "D": "uqv ≡ vqu"
+      },
+      "correct": ["B"],
+      "explanation": "Kolem zapsaného obsahu pásky jsou na obou stranách nekonečné řady prázdných políček Λ: vlevo od hlavy lze dopsat Λ (qv ≡ Λqv) a vpravo při vyjetí za konec slova hlava stojí na Λ (uq ≡ uqΛ).",
+      "number": 11,
+      "id": "9-11"
+    },
+    {
+      "type": "choice",
+      "text": "Který přepis přechodové funkce δ odpovídá bezprostřednímu přechodu konfigurací u y q x v ⊢_M u y x' q' v?",
+      "options": {
+        "A": "δ(q, x) = (q', x', +1)",
+        "B": "δ(q, x) = (q', x', −1)",
+        "C": "δ(q, y) = (q', x', +1)",
+        "D": "δ(q', x') = (q, x, +1)"
+      },
+      "correct": ["A"],
+      "explanation": "Vlevo stojí stav q před symbolem x (vstup je (q, x)). Vpravo je x přepsáno na x' a nový stav q' stojí za x' — hlava se posunula o jedno pole doprava (+1).",
+      "number": 12,
+      "id": "9-12"
+    },
+    {
+      "type": "choice",
+      "text": "Který přepis přechodové funkce δ odpovídá bezprostřednímu přechodu konfigurací u y q x v ⊢_M u q' y x' v?",
+      "options": {
+        "A": "δ(q, x) = (q', x', +1)",
+        "B": "δ(q, y) = (q', x', −1)",
+        "C": "δ(q, x) = (q', x', −1)",
+        "D": "δ(q, x) = (q', y, −1)"
+      },
+      "correct": ["C"],
+      "explanation": "Ve stavu q hlava četla symbol x (hned za q), přepsala ho na x', přešla do stavu q' a posunula se doleva (−1) před symbol y.",
+      "number": 13,
+      "id": "9-13"
+    },
+    {
+      "type": "choice",
+      "text": "Které DVA případy mohou nastat, když Turingův stroj M vstupní slovo w NEPŘIJME?",
+      "options": {
+        "A": "Buď se zasekne v nekoncovém stavu (parciální δ není pro (q, x) definována), nebo výpočet běží donekonečna (zacyklí se).",
+        "B": "Buď dojde do stavu z F s neprázdnou páskou, nebo mu dojde konečná paměť pásky.",
+        "C": "Buď vyprázdní pásku, nebo přečte symbol Λ.",
+        "D": "Turingův stroj se vždy zastaví, takže nepřijetí nastane pouze při dosažení stavu q₀."
+      },
+      "correct": ["A"],
+      "explanation": "U TS slovo w ∈ L(M) ⇔ q₀w ⊢* uqv pro q ∈ F. Pokud se stroj do F nedostane, buď narazí na nedefinovaný přechod v Q − F, nebo se výpočet nikdy nezastaví.",
+      "number": 14,
+      "id": "9-14"
+    },
+    {
+      "type": "choice",
+      "text": "Jakou třídu jazyků v Chomského hierarchii rozpoznávají Turingovy stroje (Chytil Důsledek 6.1.10)?",
+      "options": {
+        "A": "Pouze kontextové jazyky L₁",
+        "B": "Pouze bezkontextové jazyky L₂",
+        "C": "Právě jazyky typu 0 (L₀ — rekurzivně spočetné jazyky)",
+        "D": "Pouze regulární jazyky L₃"
+      },
+      "correct": ["C"],
+      "explanation": "Podle Chytilových vět 6.1.7 a 6.1.9 (Důsledek 6.1.10) je jazyk typu 0 (generovaný obecnou gramatikou L₀) právě tehdy, když je rozpoznatelný Turingovým strojem.",
+      "number": 15,
+      "id": "9-15"
+    },
+    {
+      "type": "choice",
+      "text": "Jaká je počáteční konfigurace Turingova stroje M pro vstupní slovo w ∈ (Σ − {Λ})*?",
+      "options": {
+        "A": "w q₀",
+        "B": "q₀ w",
+        "C": "(q₀, w, Z₀)",
+        "D": "Λ w q₀ Λ"
+      },
+      "correct": ["B"],
+      "explanation": "Počáteční konfigurace je q₀ w: stroj je ve stavu q₀ a hlava stojí na prvním symbolu slova w (nalevo od hlavy nic není, u = ε). Slovo w nesmí obsahovat prázdné políčko Λ.",
+      "number": 16,
+      "id": "9-16"
+    },
+    {
+      "type": "input",
+      "text": "Kolik stavů má nedeterministický zásobníkový automat sestrojený z libovolné bezkontextové gramatiky podle Věty 4.5.1?",
+      "hint": "číslo",
+      "answer": "1",
+      "solution": "Věta 4.5.1 konstruuje automat s jediným stavem Q = {q}. Veškerou informaci o průběhu levé derivace uchovává zásobník.",
+      "number": 17,
+      "id": "9-17"
+    },
+    {
+      "type": "input",
+      "text": "V 1-stavovém NPDA z 9. přednášky (G: A → aAc | B, B → bBc | ε): kolik kroků ⊢ potřebuje automat k přijetí slova bbcc prázdným zásobníkem?",
+      "hint": "číslo (4 ε-kroky + 4 čtení terminálů)",
+      "answer": "8",
+      "solution": "(q,bbcc,A) ⊢ (q,bbcc,B) ⊢ (q,bbcc,bBc) ⊢ (q,bcc,Bc) ⊢ (q,bcc,bBcc) ⊢ (q,cc,Bcc) ⊢ (q,cc,cc) ⊢ (q,c,c) ⊢ (q,ε,ε) — celkem 8 kroků.",
+      "number": 18,
+      "id": "9-18"
+    },
+    {
+      "type": "input",
+      "text": "Je dán přechod Turingova stroje: ab q₁ c d ⊢ ab x q₂ d. Jaký směr d ∈ {−1, +1} má odpovídající pravidlo δ(q₁, c)?",
+      "hint": "+1 nebo -1",
+      "answer": "+1",
+      "accept": ["+1", "1", "doprava"],
+      "solution": "Symbol c byl přepsán na x a stav q₂ stojí za symbolem x — hlava se posunula doprava, tedy δ(q₁, c) = (q₂, x, +1).",
+      "number": 19,
+      "id": "9-19"
+    },
+    {
+      "type": "input",
+      "text": "Je dán přechod Turingova stroje: 01 q₀ a 1 ⊢ 0 q₃ 1 b 1. Jaký směr d ∈ {−1, +1} má odpovídající pravidlo δ(q₀, a)?",
+      "hint": "+1 nebo -1",
+      "answer": "-1",
+      "accept": ["-1", "−1", "doleva"],
+      "solution": "Symbol a byl přepsán na b a stav q₃ přeskočil doleva před symbol 1 — tedy δ(q₀, a) = (q₃, b, −1).",
+      "number": 20,
+      "id": "9-20"
+    },
+    {
+      "type": "input",
+      "text": "Je dána konfigurace 10 q₁ 0 1 a pravidlo δ(q₁, 0) = (q₂, 1, +1). Napiš bezprostředně následující konfiguraci bez mezer (např. 101q21).",
+      "hint": "řetězec ve tvaru uq'v bez mezer",
+      "answer": "101q21",
+      "accept": ["101q21", "101q₂1", "101 q2 1"],
+      "solution": "Pod hlavou je první 0 vpravo od q₁. Přepíše se na 1, stav se změní na q₂ a hlava se posune doprava za přepsanou 1: 10 q₁ 0 1 ⊢ 101 q₂ 1.",
+      "number": 21,
+      "id": "9-21"
+    },
+    {
+      "type": "input",
+      "text": "Je dána konfigurace a b q₀ c d a pravidlo δ(q₀, c) = (q₁, x, −1). Napiš bezprostředně následující konfiguraci bez mezer (např. aq1bxd).",
+      "hint": "řetězec ve tvaru uq'v bez mezer",
+      "answer": "aq1bxd",
+      "accept": ["aq1bxd", "aq₁bxd", "a q1 b x d"],
+      "solution": "Symbol c pod hlavou se přepíše na x, stav se změní na q₁ a hlava se posune doleva před symbol b: ab q₀ cd ⊢ a q₁ bxd.",
+      "number": 22,
+      "id": "9-22"
+    },
+    {
+      "type": "input",
+      "text": "Kolik stavů má Turingův stroj z Chytilova příkladu 6.1.6 rozpoznávající palindromy nad abecedou {c, d}?",
+      "hint": "číslo",
+      "answer": "7",
+      "solution": "Stroj má 7 stavů: Q = {q₀, q₁, q_c, q_d, q₁^c, q₁^d, q_f} (start, návrat, pamatování c/d doprava, ověření c/d na pravém konci a koncový stav q_f).",
+      "number": 23,
+      "id": "9-23"
+    },
+    {
+      "type": "input",
+      "text": "Kolik složek tvoří definice Turingova stroje M = (Q, Σ, δ, q₀, F) v přednáškách doc. Barilly a u Chytila?",
+      "hint": "číslo",
+      "answer": "5",
+      "solution": "Barilla a Chytil definují Turingův stroj jako uspořádanou pětici (5 složek): Q, Σ (obsahuje Λ), δ, q₀, F.",
+      "number": 24,
+      "id": "9-24"
+    },
+    {
+      "type": "input",
+      "reveal": true,
+      "text": "Zkoušková úloha: Zapiš formální definici Turingova stroje M podle doc. Barilly / Chytila, vysvětli, proč je přechodová funkce δ definovaná právě na (Q − F) × Σ, a uveď pravidla obou přechodů konfigurací (doprava +1 a doleva −1).",
+      "solution": "• Definice (pětice, Chytil 6.1.1): M = (Q, Σ, δ, q₀, F), kde Q je konečná neprázdná množina stavů, Σ konečná neprázdná množina symbolů stroje obsahující prázdné políčko Λ ∈ Σ, q₀ ∈ Q počáteční stav, F ⊆ Q množina koncových stavů a δ : (Q − F) × Σ ⇀ Q × Σ × {−1, +1} je parciální přechodová funkce.\n• Proč Q − F: Koncové stavy F jsou zastavovací. TS se pohybuje po pásce oběma směry a může ji přepisovat, takže konec výpočtu se pozná výhradně vstupem do stavu z F — z něj už žádný přechod vést nesmí.\n• Posun doprava (+1): uyqxv ⊢ uyx'q'v ⇔ δ(q, x) = (q', x', +1).\n• Posun doleva (−1): uyqxv ⊢ uq'yx'v ⇔ δ(q, x) = (q', x', −1).\n• Přijímaný jazyk: L(M) = {w ∈ (Σ − {Λ})* | q₀w ⊢* uqv, q ∈ F}.",
+      "number": 25,
+      "id": "9-25"
+    },
+    {
+      "type": "input",
+      "reveal": true,
+      "text": "Sestroj podle Věty 4.5.1 1-stavový nedeterministický zásobníkový automat pro gramatiku G: A → aAc | B, B → bBc | ε (S = A) a zapiš kroky přijetí slova bbcc.",
+      "solution": "Automat: M = ({q}, {a, b, c}, {A, B, a, b, c}, δ, q, A, ∅), přijímá prázdným zásobníkem N(M).\nPravidla δ:\n• δ(q, ε, A) = {(q, aAc), (q, B)}\n• δ(q, ε, B) = {(q, bBc), (q, ε)}\n• δ(q, a, a) = {(q, ε)}, δ(q, b, b) = {(q, ε)}, δ(q, c, c) = {(q, ε)}\n\nVýpočet pro bbcc (8 kroků):\n(q, bbcc, A) ⊢ (q, bbcc, B) ⊢ (q, bbcc, bBc) ⊢ (q, bcc, Bc) ⊢ (q, bcc, bBcc) ⊢ (q, cc, Bcc) ⊢ (q, cc, cc) ⊢ (q, c, c) ⊢ (q, ε, ε) ⇒ bbcc ∈ N(M).",
+      "number": 26,
+      "id": "9-26"
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "title": "Doplňovačka (na paměť), přednášky 6 až 10",
+  "lecture": 10,
+  "date": "2026-12-03",
+  "questions": [
+    {
+      "type": "recall",
+      "category": "Konečné automaty a jazyky",
+      "text": "Jak se nazývá ekvivalence ~ na Σ* splňující u ~ v ⇒ ∀w: uw ~ vw (základ Nerodovy věty)?",
+      "accept": ["pravá kongruence", "prava kongruence", "kongruence zprava"],
+      "words": 2,
+      "explanation": "Pravá kongruence zachovává ekvivalenci při připojení libovolného slova w zprava (Chytil 1.3).",
+      "number": 1,
+      "id": "r2-1"
+    },
+    {
+      "type": "recall",
+      "category": "Konečné automaty a jazyky",
+      "text": "Jak se jmenuje věta, která charakterizuje rozpoznatelné jazyky F pomocí pravé kongruence konečného indexu?",
+      "accept": ["Nerodova věta", "nerodova veta", "Nerodeho věta", "nerodeho veta", "Myhill-Nerodova věta", "Nerodova"],
+      "words": 2,
+      "explanation": "Nerodova věta (Chytil Věta 1.3.3): L ∈ F ⇔ existuje pravá kongruence konečného indexu, jejíž třídy skládají L.",
+      "number": 2,
+      "id": "r2-2"
+    },
+    {
+      "type": "recall",
+      "category": "Konečné automaty a jazyky",
+      "text": "Který ze čtyř způsobů zadání konečného automatu vyžaduje, aby byly všechny stavy dosažitelné z q₀?",
+      "accept": ["stavový strom", "stavovy strom", "strom"],
+      "words": 2,
+      "explanation": "Stavovým stromem lze popsat pouze konečné automaty, jejichž všechny stavy jsou dosažitelné z počátečního stavu q₀.",
+      "number": 3,
+      "id": "r2-3"
+    },
+    {
+      "type": "recall",
+      "category": "Konečné automaty a jazyky",
+      "text": "Jak se jmenuje věta dokazující ekvivalenci konečných automatů, regulárních výrazů a regulárních gramatik?",
+      "accept": ["Kleeneho věta", "kleeneho veta", "Kleeneho", "Kleene"],
+      "words": 2,
+      "explanation": "Kleeneho věta (Chytil 2.3.7 / 3.3.1 / 3.3.5) propojuje konečné automaty, regulární výrazy a regulární gramatiky L₃.",
+      "number": 4,
+      "id": "r2-4"
+    },
+    {
+      "type": "recall",
+      "category": "Konečné automaty a jazyky",
+      "text": "Jakou značkou se v přechodové tabulce konečného automatu označuje stav, který je počáteční i koncový zároveň?",
+      "accept": ["obousměrná šipka", "obousmerna sipka", "dvojita sipka", "dvojitá šipka", "sipka obema smery", "oboustranna sipka"],
+      "words": 2,
+      "explanation": "V tabulce přechodů (Chytil s. 19): → počáteční, ← koncový, ↔ obousměrná šipka pro stav počáteční i koncový.",
+      "number": 5,
+      "id": "r2-5"
+    },
+    {
+      "type": "recall",
+      "category": "Přepisovací systémy a gramatiky",
+      "text": "Jak se nazývá dvojice R = (V, P) s konečnou abecedou V a konečnou množinou pravidel P ⊆ V* × V*?",
+      "accept": ["přepisovací systém", "prepisovaci system", "produkční systém", "produkcni system"],
+      "words": 2,
+      "explanation": "Přepisovací (produkční) systém R = (V, P) je obecný základ pro definici formálních gramatik (Chytil 3.1).",
+      "number": 6,
+      "id": "r2-6"
+    },
+    {
+      "type": "recall",
+      "category": "Přepisovací systémy a gramatiky",
+      "text": "Jak se nazývá odvození u ⇒ u₁ ⇒ … ⇒ uₙ, v němž se žádné mezislovo neopakuje (uᵢ ≠ uⱼ pro i ≠ j)?",
+      "accept": ["minimální odvození", "minimalni odvozeni", "minimální derivace", "minimalni derivace"],
+      "words": 2,
+      "explanation": "Minimální odvození (Chytil Lemma 3.1.4): každé odvození lze zkrátit vypuštěním cyklů na minimální.",
+      "number": 7,
+      "id": "r2-7"
+    },
+    {
+      "type": "recall",
+      "category": "Přepisovací systémy a gramatiky",
+      "text": "Jak se nazývá gramatika G = (Π, Σ, S, P), ve které každé pravidlo má alespoň jeden neterminál na pravé straně a slovo w se redukuje do S (w ⇒* S)?",
+      "accept": ["analytická gramatika", "analyticka gramatika", "analytická", "analyticka"],
+      "words": 2,
+      "explanation": "Analytická gramatika redukuje slovo w ∈ Σ* na počáteční symbol S; obrácením šipek vznikne rovnocenná generativní gramatika.",
+      "number": 8,
+      "id": "r2-8"
+    },
+    {
+      "type": "recall",
+      "category": "Přepisovací systémy a gramatiky",
+      "text": "Co označuje množina Π v Chytilově a Barillově zápisu gramatiky G = (Π, Σ, S, P)?",
+      "accept": ["neterminály", "netermianly", "neterminální symboly", "množina neterminálů", "mnozina neterminalu", "pomocne symboly"],
+      "words": 1,
+      "explanation": "V G = (Π, Σ, S, P) je Π množina neterminálních (pomocných) symbolů a Σ množina terminálů (Π ∩ Σ = ∅).",
+      "number": 9,
+      "id": "r2-9"
+    },
+    {
+      "type": "recall",
+      "category": "Přepisovací systémy a gramatiky",
+      "text": "Jak se nazývají gramatiky typu 1 v Chomského hierarchii (pravidla αXβ → αγβ, γ ≠ ε)?",
+      "accept": ["kontextové gramatiky", "kontextova gramatika", "kontextové", "kontextova", "csg"],
+      "words": 2,
+      "explanation": "Typ 1 jsou kontextové gramatiky (L₁); jedinou výjimkou je S → ε za předpokladu, že S není na pravé straně žádného pravidla.",
+      "number": 10,
+      "id": "r2-10"
+    },
+    {
+      "type": "recall",
+      "category": "Přepisovací systémy a gramatiky",
+      "text": "Jak se nazývají gramatiky typu 2 v Chomského hierarchii (pravidla X → γ, X ∈ Π)?",
+      "accept": ["bezkontextové gramatiky", "bezkontextova gramatika", "bezkontextové", "bezkontextova", "cfg", "bkg"],
+      "words": 2,
+      "explanation": "Typ 2 jsou bezkontextové gramatiky (L₂ / BKG / CFG), které generují jazyky rozpoznatelné nedeterministickými PDA.",
+      "number": 11,
+      "id": "r2-11"
+    },
+    {
+      "type": "recall",
+      "category": "Přepisovací systémy a gramatiky",
+      "text": "Jak se nazývají gramatiky typu 3 v Chomského hierarchii (pravidla X → wY nebo X → w)?",
+      "accept": ["regulární gramatiky", "regularni gramatika", "regulární", "regularni", "rg"],
+      "words": 2,
+      "explanation": "Typ 3 jsou regulární gramatiky (L₃), ekvivalentní konečným automatům a regulárním výrazům.",
+      "number": 12,
+      "id": "r2-12"
+    },
+    {
+      "type": "recall",
+      "category": "Přepisovací systémy a gramatiky",
+      "text": "Který automat odpovídá kontextovým jazykům L₁ v Chomského hierarchii?",
+      "accept": ["lineárně ohraničený Turingův stroj", "linearne ohraniceny turinguv stroj", "lineárně ohraničený automat", "linearne ohraniceny automat", "lba"],
+      "words": 4,
+      "explanation": "Jazyky typu 1 (kontextové) rozpoznává lineárně ohraničený Turingův stroj (LBA).",
+      "number": 13,
+      "id": "r2-13"
+    },
+    {
+      "type": "recall",
+      "category": "Zásobníkové automaty",
+      "text": "Jakým českým jednoslovným termínem označuje doc. Barilla trojici (q, w, η) u zásobníkového automatu?",
+      "accept": ["situace", "situace automatu", "situace pda"],
+      "words": 1,
+      "explanation": "Na přednáškách se trojice (q, w, η) u zásobníkového automatu nazývá situace (u Turingova stroje pak konfigurace).",
+      "number": 14,
+      "id": "r2-14"
+    },
+    {
+      "type": "recall",
+      "category": "Zásobníkové automaty",
+      "text": "Co označuje množina Γ v definici zásobníkového automatu M = (Q, Σ, Γ, δ, q₀, Z₀, F)?",
+      "accept": ["zásobníková abeceda", "zasobnikova abeceda", "zásobníkové symboly", "zasobnikove symboly", "abeceda zásobníku", "abeceda zasobniku"],
+      "words": 2,
+      "explanation": "Γ je konečná neprázdná zásobníková abeceda (množina symbolů, které lze ukládat do zásobníku).",
+      "number": 15,
+      "id": "r2-15"
+    },
+    {
+      "type": "recall",
+      "category": "Zásobníkové automaty",
+      "text": "Co označuje symbol Z₀ v sedmici zásobníkového automatu M = (Q, Σ, Γ, δ, q₀, Z₀, F)?",
+      "accept": ["počáteční symbol zásobníku", "pocatecni symbol zasobniku", "dno zásobníku", "dno zasobniku", "startovní symbol zásobníku", "inicialni symbol zasobniku"],
+      "words": 3,
+      "explanation": "Z₀ ∈ Γ je počáteční symbol zásobníku přítomný v počáteční situaci (q₀, w, Z₀).",
+      "number": 16,
+      "id": "r2-16"
+    },
+    {
+      "type": "recall",
+      "category": "Zásobníkové automaty",
+      "text": "Jak se nazývá krok zásobníkového automatu δ(q, ε, X), při kterém se přepíše vrchol zásobníku bez čtení vstupní pásky?",
+      "accept": ["epsilon krok", "e krok", "epsilon-krok", "e-krok", "prazdny krok", "prázdný krok"],
+      "words": 2,
+      "explanation": "ε-krok (na tabuli psáno e-krok) přepíše vrchol zásobníku X bez posunutí čtecí hlavy na vstupní pásce.",
+      "number": 17,
+      "id": "r2-17"
+    },
+    {
+      "type": "recall",
+      "category": "Zásobníkové automaty",
+      "text": "Na které straně řetězce η stojí vrchol zásobníku v zápisu situace (q, w, η) podle Chytila a přednášky?",
+      "accept": ["vlevo", "nalevo", "na začátku", "na zacatku", "první symbol", "prvni symbol", "prvni"],
+      "words": 1,
+      "explanation": "V zápisu (q, aw, Xη) stojí na vrcholu zásobníku vždy první (nejlevější) symbol řetězce.",
+      "number": 18,
+      "id": "r2-18"
+    },
+    {
+      "type": "recall",
+      "category": "Zásobníkové automaty",
+      "text": "Jakým způsobem rozpoznává zásobníkový automat jazyk značený N(M)?",
+      "accept": ["prázdným zásobníkem", "prazdnym zasobnikem", "vyprázdněním zásobníku", "vyprazdnenim zasobniku", "prazdny zasobnik"],
+      "words": 2,
+      "explanation": "N(M) je jazyk rozpoznávaný prázdným zásobníkem: (q₀, w, Z₀) ⊢* (q, ε, ε); množina F se bere prázdná (F = ∅).",
+      "number": 19,
+      "id": "r2-19"
+    },
+    {
+      "type": "recall",
+      "category": "Zásobníkové automaty",
+      "text": "Jakým jednoslovným přídavným jménem se označuje jazyk, ve kterém žádné slovo není vlastním prefixem jiného slova (podmínka pro N(M) u DPDA)?",
+      "accept": ["bezprefixový", "bezprefixovy", "bezprefixový jazyk", "bezprefixovy jazyk", "prefix-free", "prefix free"],
+      "words": 1,
+      "explanation": "Jazyk N(M) deterministického PDA musí být bezprefixový (Chytil Def. 4.4.10 / Lemma 4.4.8); proto {a, aa} nelze rozpoznat DPDA prázdným zásobníkem.",
+      "number": 20,
+      "id": "r2-20"
+    },
+    {
+      "type": "recall",
+      "category": "Zásobníkové automaty",
+      "text": "Kolik stavů má nedeterministický zásobníkový automat sestrojený z bezkontextové gramatiky podle Věty 4.5.1?",
+      "accept": ["1", "jeden", "jeden stav", "jediný", "jediny", "jediny stav"],
+      "words": 1,
+      "explanation": "Věta 4.5.1 konstruuje 1-stavový NPDA M = ({q}, Σ, Π ∪ Σ, δ, q, S, ∅) s N(M) = L(G).",
+      "number": 21,
+      "id": "r2-21"
+    },
+    {
+      "type": "recall",
+      "category": "Zásobníkové automaty",
+      "text": "Jaký typ derivace gramatiky G simuluje 1-stavový NPDA sestrojený podle Věty 4.5.1?",
+      "accept": ["levou", "levou derivaci", "levá derivace", "leva derivace", "leva", "levá"],
+      "words": 2,
+      "explanation": "1-stavový NPDA z Věty 4.5.1 simuluje levou derivaci (odpovídá syntaktické analýze shora).",
+      "number": 22,
+      "id": "r2-22"
+    },
+    {
+      "type": "recall",
+      "category": "Turingovy stroje",
+      "text": "Jaký je definiční obor (množina stavů) přechodové funkce δ Turingova stroje v Chytilově definici (na co se ptá doc. Barilla)?",
+      "accept": ["q minus f", "q - f", "q-f", "q bez f", "nekoncové stavy", "nekoncove stavy", "q \\ f"],
+      "words": 2,
+      "explanation": "δ : (Q − F) × Σ ⇀ Q × Σ × {−1, +1} je definována jen na nekoncových stavech Q − F, protože koncové stavy F jsou zastavovací.",
+      "number": 23,
+      "id": "r2-23"
+    },
+    {
+      "type": "recall",
+      "category": "Turingovy stroje",
+      "text": "Jakou vlastnost má přechodová funkce δ Turingova stroje ohledně definovanosti pro všechny dvojice z (Q − F) × Σ?",
+      "accept": ["parciální", "parcialni", "částečná", "castecna", "parcialni funkce", "neúplná", "neuplna"],
+      "words": 1,
+      "explanation": "δ je parciální funkce — pro některé dvojice (q, x) nemusí být definována; stroj se pak zasekne a slovo nepřijme.",
+      "number": 24,
+      "id": "r2-24"
+    },
+    {
+      "type": "recall",
+      "category": "Turingovy stroje",
+      "text": "Co označuje symbol Λ (u Chytila b) v abecedě Σ Turingova stroje?",
+      "accept": ["prázdné políčko", "prazdne policko", "prázdný symbol", "prazdny symbol", "blank", "prázdné pole"],
+      "words": 2,
+      "explanation": "Λ ∈ Σ označuje prázdné políčko pásky Turingova stroje (vstupní slovo w patří do (Σ − {Λ})*).",
+      "number": 25,
+      "id": "r2-25"
+    },
+    {
+      "type": "recall",
+      "category": "Turingovy stroje",
+      "text": "Jak se nazývá zápis u q v popisující obsah pásky, stav a polohu hlavy Turingova stroje v jednom okamžiku?",
+      "accept": ["konfigurace", "konfigurace turingova stroje", "konfigurace ts"],
+      "words": 1,
+      "explanation": "Zápis uqv se u Turingova stroje nazývá konfigurace (na pásce je uv, stav q, hlava stojí na prvním znaku v).",
+      "number": 26,
+      "id": "r2-26"
+    },
+    {
+      "type": "recall",
+      "category": "Turingovy stroje",
+      "text": "Kterým směrem se posune hlava Turingova stroje při hodnotě d = +1 v δ(q, x) = (q', x', +1)?",
+      "accept": ["doprava", "vpravo", "right"],
+      "words": 1,
+      "explanation": "d = +1 znamená posun hlavy o jedno políčko doprava (uyqxv ⊢ uyx'q'v); d = −1 znamená posun doleva (uyqxv ⊢ uq'yx'v).",
+      "number": 27,
+      "id": "r2-27"
+    },
+    {
+      "type": "recall",
+      "category": "Turingovy stroje",
+      "text": "Kterou třídu jazyků Chomského hierarchie rozpoznávají právě Turingovy stroje (Chytil Důsledek 6.1.10)?",
+      "accept": ["l0", "typ 0", "jazyky typu 0", "rekurzivně spočetné", "rekurzivne spocetne", "obecné jazyky", "obecne"],
+      "words": 2,
+      "explanation": "Turingovy stroje rozpoznávají právě jazyky typu 0 (L₀, rekurzivně spočetné jazyky).",
+      "number": 28,
+      "id": "r2-28"
+    },
+    {
+      "type": "recall",
+      "category": "Syntaktická analýza",
+      "text": "Jak zní plný český název zápisu BNF (⟨X⟩ ::= α₁ | α₂)?",
+      "accept": ["Backusova-Naurova forma", "backusova naurova forma", "Backusova–Naurova forma", "Backus-Naurova forma", "backusova naurova notace"],
+      "words": 2,
+      "explanation": "BNF = Backusova–Naurova forma, zkrácený zápis bezkontextových pravidel se stejnou levou stranou.",
+      "number": 29,
+      "id": "r2-29"
+    },
+    {
+      "type": "recall",
+      "category": "Syntaktická analýza",
+      "text": "Jak se nazývá posloupnost čísel pravidel pravé derivace vypsaná POZPÁTKU?",
+      "accept": ["pravý rozbor", "pravy rozbor"],
+      "words": 2,
+      "explanation": "Pravý rozbor = čísla pravidel pravé derivace pozpátku (výstup syntaktické analýzy zdola).",
+      "number": 30,
+      "id": "r2-30"
+    },
+    {
+      "type": "recall",
+      "category": "Syntaktická analýza",
+      "text": "Jak se česky nazývá operace syntaktické analýzy shora, při níž se neterminál na vrcholu zásobníku nahradí pravou stranou pravidla?",
+      "accept": ["rozvinutí", "rozvinuti", "expanze"],
+      "words": 1,
+      "explanation": "Analýza shora používá dvě operace: rozvinutí (expanze) neterminálu a srovnání (krácení) terminálu.",
+      "number": 31,
+      "id": "r2-31"
+    },
+    {
+      "type": "recall",
+      "category": "Syntaktická analýza",
+      "text": "Jak se česky nazývá operace syntaktické analýzy shora, při níž se terminál na vrcholu zásobníku porovná se vstupem a odstraní?",
+      "accept": ["srovnání", "srovnani", "krácení", "kraceni"],
+      "words": 1,
+      "explanation": "Srovnání (krácení) odstraní shodný terminál z vrcholu zásobníku a posune vstupní hlavu o znak dál.",
+      "number": 32,
+      "id": "r2-32"
+    },
+    {
+      "type": "recall",
+      "category": "Syntaktická analýza",
+      "text": "Jak se česky nazývají dvě operace syntaktické analýzy zdola (bottom-up; anglicky shift a reduce)?",
+      "accept": ["přesun a redukce", "presun a redukce", "přesun, redukce", "presun redukce", "shift a reduce"],
+      "words": 3,
+      "explanation": "Analýza zdola střídá přesun (shift) znaku ze vstupu na zásobník a redukci (reduce) pravé strany pravidla na neterminál.",
+      "number": 33,
+      "id": "r2-33"
+    },
+    {
+      "type": "recall",
+      "category": "Syntaktická analýza",
+      "text": "Jaký jev v pravidle tvaru A → A + B brání tomu, aby gramatika byla LL(1)?",
+      "accept": ["levá rekurze", "leva rekurze", "levostranná rekurze", "levostranna rekurze"],
+      "words": 2,
+      "explanation": "Levá rekurze (A → Aα) způsobuje u analýzy shora nekonečné rozvíjení bez čtení vstupu; před použitím LL(1) se musí odstranit.",
+      "number": 34,
+      "id": "r2-34"
+    },
+    {
+      "type": "recall",
+      "category": "Syntaktická analýza",
+      "text": "Jak se v teorii LR(0) gramatik nazývá výraz X → α.β (pravidlo s tečkou oddělující zpracovanou část)?",
+      "accept": ["položka", "polozka", "lr 0 polozka", "lr0 polozka", "položka gramatiky", "polozka gramatiky"],
+      "words": 1,
+      "explanation": "Položka gramatiky X → α.β udává, jak daleko dospělo čtení pravé strany v zásobníku; X → γ. je úplná položka.",
+      "number": 35,
+      "id": "r2-35"
+    },
+    {
+      "type": "recall",
+      "category": "Syntaktická analýza",
+      "text": "Jak se nazývá LR(0) položka tvaru X → γ. s tečkou na samém konci, která signalizuje redukci?",
+      "accept": ["úplná položka", "uplna polozka", "redukční položka", "redukcni polozka"],
+      "words": 2,
+      "explanation": "Úplná položka X → γ. (Chytil 5.2) znamená, že celá pravá strana γ už leží na vrcholu zásobníku a lze ji redukovat na X.",
+      "number": 36,
+      "id": "r2-36"
+    }
+  ]
+}
