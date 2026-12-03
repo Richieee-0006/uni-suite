@@ -3,12 +3,78 @@
   "code": "KI/TIN",
   "short": "TZI",
   "title": "Teoretická informatika",
-  "description": "Číselné soustavy, logika, množiny, relace, důkazy, kombinatorika, regulární jazyky a konečné automaty",
+  "description": "Číselné soustavy, logika, důkazy, množiny, relace, kombinatorika, konečné automaty, gramatiky, zásobníkové automaty, Turingovy stroje a syntaktická analýza",
   "visibility": "public",
   "provider": {
     "type": "upstream_git",
     "repo": "zdenax/TZI-TIN-APP"
   },
+  "annotation": "Předmět pokrývá matematické a teoretické základy informatiky podle přednášek doc. Ing. Mgr. Jiřího Barilly, CSc. (KI UJEP) a učebnice M. Chytila Automaty a gramatiky: číselné soustavy, výrokovou a predikátovou logiku, důkazové techniky, množiny, relace a zobrazení, kombinatoriku, konečné automaty a regulární jazyky (Nerodova a Kleeneho věta), přepisovací systémy a Chomského hierarchii gramatik, zásobníkové automaty, Turingovy stroje a základy syntaktické analýzy (BNF/EBNF, LL(1), LR(0)).",
+  "requirements": "Zápočet: aktivní práce na cvičeních a řešení příkladů (důkazy, kombinatorika, návrh automatů a gramatik, odvození slov). Zkouška: písemná i ústní část z formálních definic, vět a důkazů (konečné a zásobníkové automaty, gramatiky, Turingův stroj včetně přechodové funkce δ na Q − F, syntaktická analýza).",
+  "syllabus": [
+    {
+      "weeks": "1. přednáška",
+      "title": "Číselné soustavy (poziční a nepoziční), polyadický rozvoj, převody mezi základy 2, 8, 10 a 16, binární aritmetika a dvojkový doplněk"
+    },
+    {
+      "weeks": "2. přednáška",
+      "title": "Výroková a predikátová logika: výroky, spojky, obměna vs. obrácení, formule vs. výroková forma, kvantifikátory a stavba matematické věty"
+    },
+    {
+      "weeks": "3. přednáška · Cv. 4–5",
+      "title": "Důkazy (přímý, nepřímý, sporem, matematická a silná indukce), množiny, potenční množina, kartézský součin a binární relace"
+    },
+    {
+      "weeks": "4. přednáška",
+      "title": "Vlastnosti relací, relace ekvivalence, rozklad a faktorová množina, uspořádání (Hasseův diagram), zobrazení a Dedekindova nekonečnost"
+    },
+    {
+      "weeks": "5. přednáška · Cv. 5–6",
+      "title": "Kombinatorika (variace, permutace, kombinace s/bez opakování, binomické rovnice) a úvod do konečných automatů (4 reprezentace)"
+    },
+    {
+      "weeks": "6. přednáška · Cv. 7",
+      "title": "Slova, jazyky, zobecněná přechodová funkce δ*, jazyk L(A), návrh konečných automatů a Nerodova věta (důkaz {0ⁿ1ⁿ} ∉ F)"
+    },
+    {
+      "weeks": "7. přednáška",
+      "title": "Přepisovací systémy R = (V, P), generativní a analytická gramatika G = (Π, Σ, S, P), Chomského hierarchie L₀–L₃, ε-pravidla a Kleeneho věta"
+    },
+    {
+      "weeks": "8. přednáška · Cv. 8",
+      "title": "Zásobníkové automaty (PDA): 7-tice, situace (q, w, η), L(M) vs. N(M), deterministický PDA (DPDA), Lemma 4.4.6 a Lemma 4.4.8 ({a, aa})"
+    },
+    {
+      "weeks": "9. přednáška · Cv. 9",
+      "title": "Ekvivalence NPDA a bezkontextových jazyků (1-stavový NPDA z BKG, Věta 4.5.1/4.5.3) a Turingovy stroje (5-tice, parciální δ na Q − F, konfigurace uqv, L₀)"
+    },
+    {
+      "weeks": "10. přednáška",
+      "title": "Základy syntaktické analýzy: BNF a EBNF, kanonické derivace, levý a pravý rozbor (pozpátku), analýza shora/zdola, jednoduché LL(1) a LR(0) gramatiky"
+    }
+  ],
+  "literature": [
+    {
+      "kind": "Hlavní učebnice",
+      "citation": "CHYTIL, M. Automaty a gramatiky. Praha: SNTL, 1984 (hlavní předloha přednášek pro KA, gramatiky, PDA, TS a syntaktickou analýzu)."
+    },
+    {
+      "kind": "Studijní opora",
+      "citation": "BARILLA, J. Teorie automatů a formálních jazyků — studijní opora KI/AFJ. Ústí nad Labem: PřF UJEP, 2020 (přehled definic a kontrolních otázek)."
+    },
+    {
+      "kind": "Základní",
+      "citation": "PŘIBYL, J. a M. TICHÁ. Teoretické základy informatiky I (pracovní učebnice: číselné soustavy, logika, důkazy, množiny, relace a zobrazení)."
+    },
+    {
+      "kind": "Doporučená",
+      "citation": "VAIS, V. Konečné automaty a regulární jazyky (doplňkový výklad ke konečným automatům, regulárním výrazům a gramatikám)."
+    },
+    {
+      "kind": "Doporučená",
+      "citation": "KUŘIL, M. Teoretické základy informatiky II; HABALA, P. Diskrétní matematika a základy matematické logiky."
+    }
+  ],
   "engines": [
     "choice",
     "input_exact",
@@ -17,6 +83,7 @@
   ],
   "tools": [
     "glossary",
+    "formulas",
     "automata"
   ],
   "gamification": {

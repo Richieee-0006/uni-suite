@@ -192,6 +192,39 @@ def test_real_catalog_subjects_valid_html5(
         r_tzi_theory = tc.get("/api/tzi/tools/theory")
         assert r_tzi_theory.status_code == 200
         assert r_tzi_theory.json()["tool"] == "theory"
+        assert r_tzi_theory.json()["total"] == 10
+
+        r_tzi_formulas = tc.get("/api/tzi/tools/formulas")
+        assert r_tzi_formulas.status_code == 200
+        assert len(r_tzi_formulas.json().get("sections", [])) == 10
+
+        tzi_html = (tmp_path / "real_tzi.html").read_text(encoding="utf-8")
+        for token in (
+            "CHYTIL, M.",
+            "BARILLA, J.",
+            "Zásobníkové automaty",
+            "Turingovy stroje",
+            "/predmet/tzi/teorie",
+        ):
+            assert token in tzi_html, f"Missing TZI syllabus content: {token}"
+        assert "/predmet/tzi/code" not in tzi_html
+
+        tzi_theory_html = (tmp_path / "real_tzi_teorie.html").read_text(
+            encoding="utf-8"
+        )
+        for token in (
+            "Nerodova věta",
+            "Kleeneho věta",
+            "Chomského hierarchie",
+            "Zásobníkové automaty (PDA)",
+            "bezprefixový",
+            "Turingovy stroje",
+            "Q − F",
+            "Backusova–Naurova forma",
+            "Jednoduchá LL(1)",
+            "LR(0) gramatiky",
+        ):
+            assert token in tzi_theory_html, f"Missing TZI theory content: {token}"
 
         r_odr = tc.get("/api/num/questions?mode=practice&topic=04d-odr&limit=20")
         assert r_odr.status_code == 200

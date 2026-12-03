@@ -145,7 +145,7 @@
                   type="search"
                   id="theory-search"
                   class="ref-search-input theory-search-input"
-                  placeholder="Hledat metodu, pojem nebo vzorec (např. Jacobi, Gauss–Seidel, RK4, t-test)..."
+                  placeholder="{{ 'Hledat pojem, větu nebo vzorec (Nerode, PDA, TS, BNF, LL)...' if _subj.slug == 'tzi' else 'Hledat metodu, pojem nebo vzorec (např. Jacobi, Gauss–Seidel, RK4, t-test)...' }}"
                   autocomplete="off"
                   data-theory-search
                 >
@@ -309,7 +309,7 @@
 
 {%- if ch.code_tip %}
                     <div class="theory-block theory-code-tip">
-                      <h3>V praxi (R / Python)</h3>
+                      <h3>{{ 'V praxi (R / Python)' if _has_sandbox else 'Tip ke zkoušce' }}</h3>
                       <p data-rich-math>{{ ch.code_tip }}</p>
                     </div>
 {%- endif %}
