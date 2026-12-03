@@ -1,17 +1,21 @@
 {
-  "intro": "Kompletní výklad k předmětu KI/TIN (TZI) sladěný s přednáškami doc. Ing. Mgr. Jiřího Barilly, CSc. a učebnicemi M. Chytila (Automaty a gramatiky, SNTL 1984), J. Barilly (Teorie automatů a formálních jazyků) a Přibyla–Tiché (TZI I).",
+  "intro": "Kompletní výklad TZI 1 a KI/TIN (bez témat TZI 2) sladěný s přednáškami doc. Ing. Mgr. Jiřího Barilly, CSc., oporou J. Přibyla (TZI I) a učebnicemi M. Chytila (Automaty a gramatiky, SNTL 1984), J. Barilly (Teorie automatů a formálních jazyků), J. Kopky (Teorie grup) a P. Habaly.",
   "chapters": [
     {
       "id": "01-ciselne-soustavy",
-      "weeks": "1. přednáška",
-      "title": "Číselné soustavy a reprezentace čísel",
+      "weeks": "1. přednáška · TZI 1 #12–13",
+      "title": "Hierarchie číselných oborů a číselné soustavy",
       "topic_id": "01-2026-10-01",
-      "tags": ["Poziční soustava", "Polyadický rozvoj", "Převody 2/8/10/16", "Dvojkový doplněk", "Binární sčítání"],
-      "summary": "Způsob zápisu čísel pomocí konečné sady číslic. V informatice jsou zásadní poziční soustavy o základech 2, 8, 10 a 16 a reprezentace záporných celých čísel ve dvojkovém doplňku.",
+      "tags": ["Hierarchie oborů ℕ–ℝ", "Desetinná 𝔻 & iracionální 𝕀", "Poziční soustava", "Převody 2/8/10/16", "Dvojkový doplněk"],
+      "summary": "Výstavba číselných oborů od přirozených po reálná čísla (uzavřenost na operace, desetinné rozvoje, hustota a úplnost) a poziční číselné soustavy v informatice.",
       "concepts": [
         {
-          "title": "Číselné obory a základní značení",
-          "body": "Platí inkluze $\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R} \\subset \\mathbb{C}$. Pozor na konvenci: Přibyl–Tichá používá $\\mathbb{N} = \\{0, 1, 2, \\dots\\}$ a $\\mathbb{Z}^+ = \\{1, 2, \\dots\\}$, zatímco u matematické indukce se na přednášce obvykle začíná od $n \\ge 1$. Dále platí $0! = 1$ a $a^0 = 1$ pro $a \\neq 0$."
+          "title": "Hierarchie číselných oborů (ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ)",
+          "body": "Každé rozšíření číselného oboru řeší neuzavřenost předchozího: **$\\mathbb{N}$** (uzavřená na $+, \\cdot$; konvence Přibyl–Tichá $\\mathbb{N} = \\{0, 1, 2, \\dots\\}$, u indukce často $n \\ge 1$) $\\subset$ **$\\mathbb{Z}$** (uzavřená i na $-$; $(\\mathbb{Z}, +)$ je grupa) $\\subset$ **$\\mathbb{D}$** (**desetinná čísla** $k / 10^m$, $k \\in \\mathbb{Z}, m \\in \\mathbb{N}_0$: právě zlomky se jmenovatelem $2^a 5^b$ a **konečným desetinným rozvojem**; uzavřená na $+, -, \\cdot$, nikoli na dělení, např. $1/3 \\notin \\mathbb{D}$) $\\subset$ **$\\mathbb{Q}$** (zlomky $p/q$, $q \\neq 0$: **konečný nebo periodický rozvoj**, uzavřená na dělení mimo $0$, **hustá**, ale **neúplná** — $x^2 = 2$ nemá kořen v $\\mathbb{Q}$) $\\subset$ **$\\mathbb{R}$** (zúplnění $\\mathbb{Q}$: **úplné uspořádané těleso**, izomorfní s body číselné osy)."
+        },
+        {
+          "title": "Iracionální čísla 𝕀 = ℝ \\ ℚ a kardinality oborů",
+          "body": "**Iracionální čísla** $\\mathbb{I} = \\mathbb{R} \\setminus \\mathbb{Q}$ nelze zapsat zlomkem $p/q$ a mají **nekonečný neperiodický desetinný rozvoj** (algebraická jako $\\sqrt{2}, \\sqrt{3}$ i transcendentní jako $\\pi, e$). Pozor: $\\mathbb{I}$ **není uzavřená** na sčítání ani násobení ($\\sqrt{2} + (-\\sqrt{2}) = 0 \\in \\mathbb{Q}$, $\\sqrt{2} \\cdot \\sqrt{2} = 2 \\in \\mathbb{Q}$). Zatímco $\\mathbb{N}, \\mathbb{Z}, \\mathbb{D}, \\mathbb{Q}$ jsou **spočetné** ($\\aleph_0$), $\\mathbb{I}$ i $\\mathbb{R}$ jsou **nespočetné** ($\\mathfrak{c} = 2^{\\aleph_0}$). Dále platí $0! = 1$ a $a^0 = 1$ pro $a \\neq 0$."
         },
         {
           "title": "Poziční vs. nepoziční číselná soustava",
@@ -59,6 +63,7 @@
         ]
       },
       "pitfalls": [
+        "Domnívat se, že iracionální čísla $\\mathbb{I}$ jsou uzavřená na sčítání či násobení (protipříklady: $\\sqrt{2} + (-\\sqrt{2}) = 0 \\in \\mathbb{Q}$, $\\sqrt{2} \\cdot \\sqrt{2} = 2 \\in \\mathbb{Q}$) nebo zaměnit desetinná čísla $\\mathbb{D}$ ($k/10^m$) se všemi racionálními $\\mathbb{Q}$ ($1/3 \\notin \\mathbb{D}$).",
         "Číst zbytky při dělení shora dolů místo odspodu nahoru — výsledek by byl zrcadlově převrácený.",
         "Použít číslici $8$ nebo $9$ v osmičkové soustavě (povoleny jsou jen $0$ až $7$).",
         "Tisková chyba ve starší učebnici Přibyl–Tichá uvádí $3425_8 = 1797_{10}$ — správná hodnota je **$1813_{10}$**."
@@ -66,15 +71,15 @@
     },
     {
       "id": "02-logika-a-vety",
-      "weeks": "2. přednáška",
-      "title": "Výroková a predikátová logika, matematické věty",
+      "weeks": "2. přednáška · TZI 1 #1–3",
+      "title": "Výroková a predikátová logika, definice a věty",
       "topic_id": "02-2026-10-08",
-      "tags": ["Výrok", "Obměna vs. obrácení", "Formule vs. forma", "Kvantifikátory", "Matematická věta"],
-      "summary": "Základ formálního vyjadřování v matematice i informatice: jak pracovat s pravdivostními hodnotami, rozlišit ekvivalentní obměnu od obrácení implikace a správně negovat kvantifikovaná tvrzení.",
+      "tags": ["Výrok", "Obměna vs. obrácení", "Kvantifikátory", "Druhy definic", "Chyby definic", "Matematická věta"],
+      "summary": "Základ formálního vyjadřování v matematice i informatice: pravdivostní hodnoty, obměna vs. obrácení implikace, negace kvantifikátorů, správná stavba matematických definic a katalog chyb při definování.",
       "concepts": [
         {
           "title": "Výrok a logické spojky",
-          "body": "**Výrok** je oznamovací věta, které lze přiřadit právě jednu pravdivostní hodnotu ($1$ pravda, $0$ nepravda); věty jako „Zítra bude pršet“ výrokem nejsou. Základní spojky: negace $\\neg$, konjunkce $\\land$, disjunkce $\\lor$, implikace $\\Rightarrow$ (nepravdivá jen pro $1 \\Rightarrow 0$) a ekvivalence $\\Leftrightarrow$."
+          "body": "**Výrok** je oznamovací věta, které lze přiřadit právě jednu pravdivostní hodnotu ($1$ pravda, $0$ nepravda); věty jako „Zítra bude pršet“ výrokem nejsou. Základní spojky: negace $\\neg$, konjunkce $\\land$, disjunkce $\\lor$, implikace $\\Rightarrow$ (nepravdivá jen pro $1 \\Rightarrow 0$) a ekvivalence $\\Leftrightarrow$. Z pravidel úsudku využíváme zejména modus ponens ($p, p \\Rightarrow q \\models q$) a modus tollens ($\\neg q, p \\Rightarrow q \\models \\neg p$)."
         },
         {
           "title": "Výroková formule vs. výroková forma",
@@ -91,6 +96,14 @@
         {
           "title": "Stavba matematické věty",
           "body": "Každá matematická věta má tvar $(Kx)\\bigl(x \\in D_x \\Rightarrow (P(x) \\Rightarrow Z(x))\\bigr)$, kde $P(x)$ je **předpoklad** (postačující podmínka, premisa) a $Z(x)$ je **závěr** (nutná podmínka, konsekvent). **Obměna věty** $(Kx \\in D_x)(\\neg Z(x) \\Rightarrow \\neg P(x))$ je vždy ekvivalentní; **obrácená věta** $(Kx \\in D_x)(Z(x) \\Rightarrow P(x))$ platit nemusí (např. $6 \\mid x \\Rightarrow 3 \\mid x$ platí, ale pro obrácenou je protipříklad $x = 9$)."
+        },
+        {
+          "title": "Druhy definic, definiendum/definiens a metajazyk (TZI 1 #3)",
+          "body": "Matematická **definice** zavádí nový pojem (**definiendum**) pomocí již známých či primitivních pojmů (**definiens**), nejčastěji uvedením **rodového pojmu** (genus proximum) a **specifického druhového rozdílu** (differentia specifica), např. „Sudé celé číslo je celé číslo dělitelné dvěma.“ Rozlišujeme **objektový jazyk** (tvrzení o objektech: $2 + 3 = 5$) a **metajazyk** (tvrzení o zápisech a pojmech). V matematických definicích platí konvence, že slovní spojka „jestliže“ znamená vždy **ekvivalenci** („právě tehdy, když“). Pět druhů definic: (1) **výčtová (extenzionální)**, (2) **popisná / vlastností (intenzionální)**, (3) **rekurentní / induktivní** (např. $n!$, $\\delta^*$, formule), (4) **axiomatická / implicitní** (grupa, Peanovy axiomy), (5) **konstruktivní / genetická**."
+        },
+        {
+          "title": "Chyby při vyslovování definic",
+          "body": "Šest klasických chyb v definicích: (1) **definice kruhem** (circulus vitiosus / idem per idem, např. rovnoběžky pomocí stejného směru a směr pomocí rovnoběžek), (2) **příliš široká** („čtverec je čtyřúhelník se stejně dlouhými stranami“ — zahrnuje i kosočtverec!), (3) **příliš úzká** („sudé číslo je kladné číslo dělitelné dvěma“ — vynechává $0$ a záporná sudá čísla), (4) **redundantní (přeplněná)** (obsahuje zbytečnou odvoditelnou podmínku, např. rovnostranný trojúhelník se všemi úhly $60^\\circ$), (5) **sporná / nekonzistentní** („největší přirozené číslo“), (6) **pouze záporná** či nejasná/metaforická."
         }
       ],
       "comparison": {
@@ -151,8 +164,12 @@
           "body": "Předpokládáme platnost předpokladu i **negace závěru** ($P \\land \\neg Z$) a odvodíme logický spor ($R \\land \\neg R$). Klasické příklady z přednášky: iracionalita $\\sqrt{2}$ a $\\sqrt{3}$ (s využitím pomocného rozboru případů $3 \\mid n^2 \\Rightarrow 3 \\mid n$, neboť $(3k+1)^2 = 9k^2+6k+1$ a $(3k+2)^2 = 9k^2+12k+4$ nejsou dělitelné třemi)."
         },
         {
-          "title": "Matematická a silná (úplná) indukce",
-          "body": "Slouží k důkazu tvrzení $\\forall n \\ge n_0\\, \\varphi(n)$. Má **čtyři povinné části**: (1) základní krok $\\varphi(n_0)$, (2) indukční předpoklad (IP): nechť $\\varphi(k)$ platí pro pevné $k \\ge n_0$, (3) indukční krok: dokážeme $\\varphi(k+1)$ s využitím IP, (4) závěr. **Silná indukce** v IP předpokládá platnost $\\varphi(j)$ pro všechna $n_0 \\le j \\le k$ (nezbytná např. pro rozklad na prvočísla). Pro tvrzení typu $n > 5 \\Rightarrow n > 3$ indukci nepoužíváme — stačí tranzitivita nerovnosti."
+          "title": "Důkazy existence (konstruktivní/nekonstruktivní), unicity a konečnosti (TZI 1 #4)",
+          "body": "**Důkaz existence ($\\exists$)** má dvě podoby: (a) **konstruktivní** explicitně sestrojí či uvede konkrétní objekt (např. konstrukce konečného automatu); (b) **nekonstruktivní** prokáže, že objekt musí existovat, aniž jej přesně určí — klasický příklad: existují iracionální čísla $a, b$ s $a^b \\in \\mathbb{Q}$ (buď je $\\sqrt{2}^{\\sqrt{2}} \\in \\mathbb{Q}$, pak $a = b = \\sqrt{2}$, nebo je iracionální, pak $(\\sqrt{2}^{\\sqrt{2}})^{\\sqrt{2}} = 2 \\in \\mathbb{Q}$; podobně Dirichletův princip). **Důkaz unicity ($\\exists!$):** dokážeme existenci, pak předpokládáme dva vyhovující objekty $x_1, x_2$ a odvodíme $x_1 = x_2$ (např. jednoznačnost neutrálního prvku v grupě $e_1 = e_1 \\circ e_2 = e_2$). **Důkaz konečnosti / nekonečnosti:** konečnost bijekcí na $\\{1, \\dots, n\\}$; nekonečnost bijekcí na vlastní podmnožinu (Dedekind) nebo sporem."
+        },
+        {
+          "title": "Matematická, silná a strukturní indukce (nejen na ℕ — TZI 1 #5)",
+          "body": "Klasická **matematická indukce** dokazuje $\\forall n \\ge n_0\\, \\varphi(n)$ (pro libovolné počáteční $n_0 \\in \\mathbb{Z}$, i záporné, či s krokem $k \\to k + d$) ve čtyřech povinných krocích: (1) základní krok $\\varphi(n_0)$, (2) indukční předpoklad (IP) $\\varphi(k)$, (3) indukční krok $\\varphi(k+1)$ s využitím IP, (4) závěr. **Silná (úplná) indukce** v IP předpokládá platnost $\\varphi(j)$ pro všechna $n_0 \\le j \\le k$ (např. každou částku $n \\ge 8$ lze zaplatit známkami hodnot $3$ a $5$, nebo vlastnosti Fibonacciho posloupnosti). **Strukturní indukce** zobecňuje indukci z $\\mathbb{N}$ na libovolné rekurzivně definované objekty (základ na atomech + krok na složených objektech): např. nad slovy $\\Sigma^*$ (důkaz $|uv| = |u| + |v|$ a $\\delta^*(q, uv) = \\delta^*(\\delta^*(q, u), v)$), nad výrokovými formulemi (rovnost počtu levých a pravých závorek) nebo nad derivačními stromy; zobecněním je indukce na dobře uspořádané množině."
         }
       ],
       "comparison": {
@@ -201,8 +218,8 @@
           "body": "Množinu zadáváme výčtem nebo charakteristickou vlastností $\\{x \\mid P(x)\\}$. **Disjunktní množiny** splňují $A \\cap B = \\emptyset$; **doplněk** $A'$ vyžaduje zadané univerzum $U$. **Potenční množina** $\\mathcal{P}(A)$ má mohutnost $2^{|A|}$. Podle **Dedekindovy definice** je množina $M$ nekonečná, právě když existuje bijekce z $M$ na její vlastní podmnožinu (např. $n \\mapsto n + 1$ z $\\mathbb{N}_0$ na $\\mathbb{N}^+$)."
         },
         {
-          "title": "Kartézský součin a binární relace",
-          "body": "Uspořádaná dvojice má **Kuratowského definici** $[a, b] = \\{\\{a\\}, \\{a, b\\}\\}$ (pro $a = b$ je to $\\{\\{a\\}\\}$). Kartézský součin $A \\times B$ není komutativní a má mohutnost $|A| \\cdot |B|$. Binární relace je libovolná podmnožina $R \\subseteq A \\times B$; celkový počet binárních relací mezi $A$ a $B$ je **$2^{|A| \\cdot |B|}$** (na 3prvkové množině $2^9 = 512$). Rozlišujeme první obor $\\mathrm{D}(R)$ a druhý obor $\\mathrm{H}(R)$."
+          "title": "Kartézský součin, binární, inverzní a složená relace (TZI 1 #7)",
+          "body": "Uspořádaná dvojice má **Kuratowského definici** $[a, b] = \\{\\{a\\}, \\{a, b\\}\\}$ (pro $a = b$ je to $\\{\\{a\\}\\}$). Kartézský součin $A \\times B$ není komutativní a má mohutnost $|A| \\cdot |B|$. Binární relace je podmnožina $R \\subseteq A \\times B$ (celkem **$2^{|A| \\cdot |B|}$** relací; na 3prvkové množině $2^9 = 512$); má první obor $\\mathrm{D}(R)$ a druhý obor $\\mathrm{H}(R)$. **Inverzní relace:** $R^{-1} = \\{(y, x) \\in B \\times A \\mid (x, y) \\in R\\}$ (otočení šipek / transpozice matice). **Složená relace:** pro $R \\subseteq A \\times B$, $S \\subseteq B \\times C$ je $R \\circ S = \\{(a, c) \\in A \\times C \\mid \\exists b \\in B:\\; (a, b) \\in R \\land (b, c) \\in S\\}$ (pozor na pořadí oproti skládání funkcí $g \\circ f$)."
         },
         {
           "title": "Vlastnosti relací na množině M",
@@ -219,6 +236,10 @@
         {
           "title": "Zobrazení a terminologické rozdíly",
           "body": "**Zobrazení** $F$ z $K$ do $L$ je relace jednoznačná vpravo: $(x, y_1) \\in F \\land (x, y_2) \\in F \\Rightarrow y_1 = y_2$. Rozlišujeme totální (množiny $K$) vs. parciální (z množiny $K$), surjekci (na $L$), injekci (prosté) a bijekci (vzájemně jednoznačné). **Inverzní relace $F^{-1}$ je zobrazením právě tehdy, když je $F$ prosté.** Zúžení (restrikce) na $K_1 \\subseteq K$ je $F \\cap (K_1 \\times L)$. **Pozor na terminologii:** Přibyl–Tichá (s. 113) používá „z množiny $K$“ pro totální a složení $x \\mapsto G(F(x))$ zapisuje jako $F \\circ G$ (jinde $G \\circ F$)."
+        },
+        {
+          "title": "Ekvivalence množin, Hilbertův hotel a Cantorova věta (TZI 1 #10)",
+          "body": "Množiny $A, B$ jsou **ekvivalentní (ekvipotentní)**, píšeme $A \\sim B$ ($|A| = |B|$), právě tehdy, když existuje bijekce $f: A \\to B$ (relace $\\sim$ je ekvivalence). Nekonečnou množinu ilustruje **Hilbertův hotel**: příchod nového hosta řeší posun $n \\mapsto n + 1$, příchod nekonečného autobusu posun $n \\mapsto 2n$. **Spočetné množiny ($\\aleph_0$):** $\\mathbb{N} \\sim \\mathbb{Z}$ ($0, 1, -1, 2, -2, \\dots$) i $\\mathbb{N} \\sim \\mathbb{Q}$ (diagonální výčet zlomků). **Nespočetné množiny ($\\mathfrak{c} = 2^{\\aleph_0}$):** Cantorův diagonální důkaz ukazuje, že $(0, 1)$ ani $\\mathbb{R}$ nelze očíslovat. **Cantorova věta:** pro každou množinu $A$ platí $|A| < |\\mathcal{P}(A)|$ (diagonální množina $D = \\{a \\in A \\mid a \\notin f(a)\\}$ nemůže mít vzor). **Cantorova–Bernsteinova věta:** existují-li injekce $A \\hookrightarrow B$ a $B \\hookrightarrow A$, pak $A \\sim B$."
         }
       ],
       "comparison": {
@@ -250,6 +271,68 @@
         "Zapomenout, že relace bez navazujících dvojic (např. $\\{(1, 1)\\}$ nebo $\\emptyset$) je tranzitivní díky prázdnému předpokladu implikace.",
         "Zapsat doplněk $A'$ bez uvedení univerza $U$, nebo zapomenout u $\\mathcal{P}(A)$ zahrnout $\\emptyset$ a samotnou $A$.",
         "Považovat $A = \\{(1, 3), (2, 3)\\}$ za prosté zobrazení — není prosté, takže $A^{-1} = \\{(3, 1), (3, 2)\\}$ není zobrazení."
+      ]
+    },
+    {
+      "id": "04b-binarni-operace-a-grupa",
+      "weeks": "4. přednáška · TZI 1 #11",
+      "title": "Binární operace, monoid a grupa",
+      "topic_id": "04g-definice-obory-grupa",
+      "tags": ["Binární operace", "Cayleyho tabulka", "Grupoid → Monoid", "Grupa a Abelova grupa", "Podgrupa"],
+      "summary": "Základy algebraických struktur s jednou binární operací: uzavřenost, neutrální a inverzní prvky, hierarchie od grupoidu po Abelovu grupu (včetně monoidu slov Σ*) a základní věty o grupách.",
+      "concepts": [
+        {
+          "title": "Binární operace, uzavřenost a Cayleyho tabulka",
+          "body": "**Binární operace** na neprázdné množině $M$ je zobrazení $\\circ: M \\times M \\to M$. Zásadní podmínkou je **uzavřenost** — pro každé $a, b \\in M$ musí výsledek $a \\circ b$ opět ležet v $M$ (např. odčítání na $\\mathbb{N}$ binární operací není, protože $2 - 5 \\notin \\mathbb{N}$). Na konečné množině zapisujeme binární operaci **Cayleyho tabulkou** (symetrie kolem hlavní diagonály ukazuje komutativitu)."
+        },
+        {
+          "title": "Vlastnosti binární operace",
+          "body": "**Asociativita:** $(a \\circ b) \\circ c = a \\circ (b \\circ c)$. **Komutativita:** $a \\circ b = b \\circ a$. **Neutrální prvek $e \\in M$:** $\\forall a \\in M:\\; a \\circ e = e \\circ a = a$ (existuje-li, je jednoznačný). **Inverzní prvek $a^{-1}$ k $a$:** $a \\circ a^{-1} = a^{-1} \\circ a = e$ (v monoidu je jednoznačný). **Distributivita** $\\cdot$ vůči $+$: $a \\cdot (b + c) = a \\cdot b + a \\cdot c$. **Idempotence:** $a \\circ a = a$ (např. $\\cap, \\cup$). **Nulový (absorpční) prvek $0$:** $a \\circ 0 = 0 \\circ a = 0$."
+        },
+        {
+          "title": "Hierarchie struktur: grupoid → pologrupa → monoid → grupa → Abelova grupa",
+          "body": "Každá vyšší struktura přidává k předchozí jeden axiom: **grupoid** (uzavřenost) $\\to$ **pologrupa** (+ asociativita) $\\to$ **monoid** (+ neutrální prvek $e$) $\\to$ **grupa** (+ inverzní prvek ke každému $a$) $\\to$ **Abelova (komutativní) grupa** (+ komutativita). Přímý most k formálním jazykům: množina slov se zřetězením $(\\Sigma^*, \\cdot, \\varepsilon)$ je nekomutativní **monoid** (asociativní, neutrální prvek $\\varepsilon$, ale neprázdná slova nemají inverzi!)."
+        },
+        {
+          "title": "Základní věty o grupách a podgrupa",
+          "body": "V každé grupě $(G, \\circ)$ platí: (1) **jednoznačnost neutrálního prvku** ($e_1 = e_1 \\circ e_2 = e_2$), (2) **jednoznačnost inverzního prvku** ($b = b \\circ e = b \\circ (a \\circ c) = (b \\circ a) \\circ c = e \\circ c = c$), (3) $(a^{-1})^{-1} = a$, (4) **inverze součinu v obráceném pořadí** $(a \\circ b)^{-1} = b^{-1} \\circ a^{-1}$, (5) **zákony krácení** ($a \\circ b = a \\circ c \\Rightarrow b = c$), (6) rovnice $a \\circ x = b$ má jediné řešení $x = a^{-1} \\circ b$. **Podgrupa** $H \\le G$ je neprázdná podmnožina $H \\subseteq G$ uzavřená na $\\circ$ i na inverze (ekvivalentně $\\forall a, b \\in H:\\; a \\circ b^{-1} \\in H$)."
+        }
+      ],
+      "comparison": {
+        "caption": "Hierarchie algebraických struktur (M, ∘) s příklady a protipříklady",
+        "headers": ["Struktura", "Požadované axiomy", "Kanonické příklady", "Proč nepatří výš?"],
+        "rows": [
+          ["Grupoid", "Uzavřenost", "$(\\mathbb{Z}, -)$", "Odčítání není asociativní: $(5-3)-1 \\neq 5-(3-1)$"],
+          ["Pologrupa", "Grupoid + asociativita", "$(\\mathbb{N}^+, +)$, $(\\Sigma^+, \\cdot)$", "Chybí neutrální prvek ($0 \\notin \\mathbb{N}^+$, $\\varepsilon \\notin \\Sigma^+$)"],
+          ["Monoid", "Pologrupa + neutrální prvek $e$", "$(\\mathbb{N}_0, +, 0)$, $(\\mathbb{Z}, \\cdot, 1)$, $(\\Sigma^*, \\cdot, \\varepsilon)$", "Chybí inverzní prvky (pro $2 \\in \\mathbb{Z}$ není $1/2 \\in \\mathbb{Z}$ jádrem)"],
+          ["Grupa", "Monoid + inverzní prvky $a^{-1}$", "Permutace $S_3$ se skládáním", "Skládání permutací v $S_3$ není komutativní"],
+          ["Abelova grupa", "Grupa + komutativita", "$(\\mathbb{Z}, +)$, $(\\mathbb{Q}\\setminus\\{0\\}, \\cdot)$, $(\\mathbb{R}, +)$", "Nejvyšší struktura s jednou operací"]
+        ]
+      },
+      "formulas": [
+        {
+          "name": "Inverze součinu a řešení rovnice v grupě",
+          "latex": "(a \\circ b)^{-1} = b^{-1} \\circ a^{-1}, \\qquad a \\circ x = b \\iff x = a^{-1} \\circ b, \\qquad y \\circ a = b \\iff y = b \\circ a^{-1}",
+          "note": "V nekomutativní grupě rozlišujeme násobení $a^{-1}$ zleva a zprava!"
+        },
+        {
+          "name": "Jednokrokové kritérium podgrupy",
+          "latex": "H \\le G \\iff H \\neq \\emptyset \\land (\\forall a, b \\in H:\\; a \\circ b^{-1} \\in H)",
+          "note": "Například sudá celá čísla $(2\\mathbb{Z}, +)$ tvoří podgrupu $(\\mathbb{Z}, +)$, zatímco lichá čísla ne (chybí $0$ a nejsou uzavřená na $+$)."
+        }
+      ],
+      "example": {
+        "title": "Důkaz jednoznačnosti neutrálního prvku a ověření (a ∘ b)⁻¹ = b⁻¹ ∘ a⁻¹",
+        "steps": [
+          "**Jednoznačnost $e$:** Nechť $e_1, e_2 \\in G$ jsou oba neutrální prvky. Protože $e_2$ je neutrální, platí $e_1 = e_1 \\circ e_2$. Protože $e_1$ je neutrální, platí $e_1 \\circ e_2 = e_2$. Celkem $e_1 = e_2$.",
+          "**Ověření $(a \\circ b)^{-1} = b^{-1} \\circ a^{-1}$:** Vynásobíme $(a \\circ b) \\circ (b^{-1} \\circ a^{-1}) = a \\circ (b \\circ b^{-1}) \\circ a^{-1} = a \\circ e \\circ a^{-1} = a \\circ a^{-1} = e$.",
+          "Stejně z druhé strany: $(b^{-1} \\circ a^{-1}) \\circ (a \\circ b) = b^{-1} \\circ (a^{-1} \\circ a) \\circ b = b^{-1} \\circ e \\circ b = e$. Díky jednoznačnosti inverze je tvrzení dokázáno."
+        ]
+      },
+      "pitfalls": [
+        "Prohlásit $(\\mathbb{Q}, \\cdot)$ nebo $(\\mathbb{R}, \\cdot)$ za grupu — nula nemá multiplikativní inverzi! Grupou je až $(\\mathbb{Q} \\setminus \\{0\\}, \\cdot)$.",
+        "Zapomenout obrátit pořadí v $(a \\circ b)^{-1} = b^{-1} \\circ a^{-1}$ (v nekomutativní grupě obecně $(a \\circ b)^{-1} \\neq a^{-1} \\circ b^{-1}$).",
+        "Považovat $(\\mathbb{Z}, -)$ za pologrupu — odčítání není asociativní, jde pouze o grupoid."
       ]
     },
     {

@@ -4,9 +4,9 @@
       "title": "1. Číselné soustavy a reprezentace čísel",
       "items": [
         {
-          "name": "Číselné obory",
-          "latex": "\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R} \\subset \\mathbb{C}",
-          "note": "Přirozená, celá, racionální (zlomky), reálná a komplexní čísla."
+          "name": "Hierarchie číselných oborů",
+          "latex": "\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{D} \\subset \\mathbb{Q} \\subset \\mathbb{R} \\subset \\mathbb{C}, \\qquad \\mathbb{I} = \\mathbb{R} \\setminus \\mathbb{Q}",
+          "note": "Desetinná čísla $\\mathbb{D} = \\{k / 10^m \\mid k \\in \\mathbb{Z}, m \\in \\mathbb{N}_0\\}$ mají konečný rozvoj (jmenovatel $2^a 5^b$); $\\mathbb{Q}$ konečný či periodický; iracionální $\\mathbb{I}$ nekonečný neperiodický (neuzavřená na $+$ ani $\\cdot$)."
         },
         {
           "name": "Rozvoj v poziční soustavě o základu Z",
@@ -69,14 +69,44 @@
           "note": "Ekvivalence = R + S + T (rozklad na třídy, faktorová množina $M/E$); neostré částečné uspořádání = R + slabě A + T (Hasseův diagram); ostré = antirefl. + silně A + T."
         },
         {
+          "name": "Inverzní a složená binární relace",
+          "latex": "R^{-1} = \\{(y, x) \\mid (x, y) \\in R\\}, \\qquad R \\circ S = \\{(a, c) \\mid \\exists b:\\; (a, b) \\in R \\land (b, c) \\in S\\}",
+          "note": "Inverzní relace otáčí orientované hrany (transpozice matice); u zobrazení $f$ je $f^{-1}$ zobrazení právě tehdy, když je $f$ prosté."
+        },
+        {
           "name": "Prosté, na a bijektivní zobrazení",
           "latex": "\\text{Injekce: } f(x_1)=f(x_2) \\Rightarrow x_1=x_2, \\qquad \\text{Surjekce: } \\forall y\\in B\\,\\exists x\\in A\\, f(x)=y",
-          "note": "Bijekce = injekce + surjekce; $f^{-1}$ je zobrazení právě když je $f$ prosté. Dedekind: nekonečná množina má bijekci na vlastní podmnožinu."
+          "note": "Bijekce = injekce + surjekce; ekvivalence množin $A \\sim B \\iff$ existuje bijekce $A \\to B$."
+        },
+        {
+          "name": "Cantorova věta a mohutnosti nekonečných množin",
+          "latex": "|A| < |\\mathcal{P}(A)|, \\qquad |\\mathbb{N}| = |\\mathbb{Z}| = |\\mathbb{D}| = |\\mathbb{Q}| = \\aleph_0 < \\mathfrak{c} = 2^{\\aleph_0} = |\\mathbb{R}|",
+          "note": "Důkaz diagonální množinou $D = \\{a \\in A \\mid a \\notin f(a)\\}$. Cantor–Bernstein: injekce oběma směry $\\implies A \\sim B$."
         }
       ]
     },
     {
-      "title": "4. Kombinatorika",
+      "title": "4. Binární operace a grupa",
+      "items": [
+        {
+          "name": "Hierarchie algebraických struktur (M, ∘)",
+          "latex": "\\text{Grupoid} \\supset \\text{Pologrupa (asoc.)} \\supset \\text{Monoid (+ } e \\text{)} \\supset \\text{Grupa (+ } a^{-1} \\text{)} \\supset \\text{Abelova grupa (+ kom.)}",
+          "note": "Binární operace $\\circ: M \\times M \\to M$ vyžaduje uzavřenost. Klíčový monoid v TIN: $(\\Sigma^*, \\cdot, \\varepsilon)$."
+        },
+        {
+          "name": "Základní věty o grupách",
+          "latex": "(a^{-1})^{-1} = a, \\qquad (a \\circ b)^{-1} = b^{-1} \\circ a^{-1}, \\qquad a \\circ x = b \\iff x = a^{-1} \\circ b",
+          "note": "Neutrální prvek $e$ i inverzní prvek $a^{-1}$ jsou v grupě jednoznačné; platí levý i pravý zákon krácení."
+        },
+        {
+          "name": "Kritérium podgrupy",
+          "latex": "H \\le G \\iff H \\neq \\emptyset \\land \\forall a, b \\in H:\\; a \\circ b^{-1} \\in H",
+          "note": "Neprázdná podmnožina $H \\subseteq G$ uzavřená na operaci $\\circ$ a tvorbu inverzních prvků."
+        }
+      ]
+    },
+    {
+      "title": "5. Kombinatorika",
       "items": [
         {
           "name": "Permutace bez opakování a s opakováním",
@@ -106,7 +136,7 @@
       ]
     },
     {
-      "title": "5. Formální jazyky a regulární výrazy",
+      "title": "6. Formální jazyky a regulární výrazy",
       "items": [
         {
           "name": "Abeceda, slova a Kleeneho iterace",
@@ -131,7 +161,7 @@
       ]
     },
     {
-      "title": "6. Konečné automaty (DKA a NKA)",
+      "title": "7. Konečné automaty (DKA a NKA)",
       "items": [
         {
           "name": "Definice konečného automatu (pětice)",
@@ -156,7 +186,7 @@
       ]
     },
     {
-      "title": "7. Přepisovací systémy, gramatiky, Nerode a Kleene",
+      "title": "8. Přepisovací systémy, gramatiky, Nerode a Kleene",
       "items": [
         {
           "name": "Přepisovací systém a derivace",
@@ -191,7 +221,7 @@
       ]
     },
     {
-      "title": "8. Zásobníkové automaty (PDA)",
+      "title": "9. Zásobníkové automaty (PDA)",
       "items": [
         {
           "name": "Definice zásobníkového automatu (sedmice, Chytil 4.4.1)",
@@ -221,7 +251,7 @@
       ]
     },
     {
-      "title": "9. Turingovy stroje (Barilla / Chytil)",
+      "title": "10. Turingovy stroje (Barilla / Chytil)",
       "items": [
         {
           "name": "Definice Turingova stroje (pětice, Chytil 6.1.1)",
@@ -246,7 +276,7 @@
       ]
     },
     {
-      "title": "10. Syntaktická analýza (BNF, EBNF, LL, LR)",
+      "title": "11. Syntaktická analýza (BNF, EBNF, LL, LR)",
       "items": [
         {
           "name": "Backusova–Naurova forma (BNF)",

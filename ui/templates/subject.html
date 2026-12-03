@@ -57,6 +57,29 @@
                     <span>Teorie a glosář</span>
                   </a>
                 </li>
+{%- if 'automata' in _tools %}
+                <li>
+                  <a href="/predmet/{{ _subj.slug }}/automat" class="rail-item">
+                    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="6" cy="12" r="3"></circle>
+                      <circle cx="18" cy="12" r="3"></circle>
+                      <line x1="9" y1="12" x2="15" y2="12"></line>
+                    </svg>
+                    <span>Návrhář automatů</span>
+                  </a>
+                </li>
+{%- endif %}
+{%- if 'grammar' in _tools %}
+                <li>
+                  <a href="/predmet/{{ _subj.slug }}/gramatika" class="rail-item">
+                    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="16 18 22 12 16 6"></polyline>
+                      <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                    <span>Návrhář gramatik</span>
+                  </a>
+                </li>
+{%- endif %}
                 <li>
                   <button type="button" class="rail-item" data-open-reference data-close-drawer>
                     <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
@@ -135,6 +158,13 @@
             <a href="/predmet/{{ _subj.slug }}" class="btn btn-secondary btn-sm">Zpět na předmět</a>
 {%- elif _has_sandbox %}
             <a href="/predmet/{{ _subj.slug }}/code" class="btn btn-secondary btn-sm">Code Sandbox</a>
+{%- else %}
+{%- if 'automata' in _tools %}
+            <a href="/predmet/{{ _subj.slug }}/automat" class="btn btn-secondary btn-sm">Návrhář automatů</a>
+{%- endif %}
+{%- if 'grammar' in _tools %}
+            <a href="/predmet/{{ _subj.slug }}/gramatika" class="btn btn-secondary btn-sm">Návrhář gramatik</a>
+{%- endif %}
 {%- endif %}
             <button type="button" class="btn btn-secondary btn-sm" data-open-reference>
               <span>Tahák</span>
@@ -364,6 +394,18 @@ trapezoid &lt;- function(f, a, b, n) {
                   <span>Teorie a glosář</span>
                   <span aria-hidden="true">→</span>
                 </a>
+{%- if 'automata' in _tools %}
+                <a href="/predmet/{{ _subj.slug }}/automat" class="btn btn-secondary btn-sm">
+                  <span>Návrhář automatů</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+{%- endif %}
+{%- if 'grammar' in _tools %}
+                <a href="/predmet/{{ _subj.slug }}/gramatika" class="btn btn-secondary btn-sm">
+                  <span>Návrhář gramatik</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+{%- endif %}
                 <button type="button" class="btn btn-secondary btn-sm" data-open-reference>
                   <span>Přehled vzorců (F)</span>
                   <span aria-hidden="true">→</span>

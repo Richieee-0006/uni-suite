@@ -571,6 +571,48 @@
     "term": "Nerodova věta a pravá kongruence",
     "body": "**Pravá kongruence** $\\sim$ na $\\Sigma^*$ je ekvivalence splňující $u \\sim v \\Rightarrow \\forall w:\\; uw \\sim vw$. **Nerodova věta (Chytil 1.3.3):** $L \\in \\mathcal{F}$ právě tehdy, když existuje pravá kongruence konečného indexu, z jejíchž tříd je $L$ sjednocen (stavy KA = třídy $[w]$)."
    }
+  ],
+  "04g-definice-obory-grupa": [
+   {
+    "term": "Definiendum, definiens a druhy definic",
+    "body": "Matematická definice vymezuje nový pojem (**definiendum**) pomocí známých pojmů (**definiens** — nejčastěji rodový pojem + druhový rozdíl). Rozlišujeme **objektový jazyk** a **metajazyk**; spojka „jestliže“ v definici znamená vždy **ekvivalenci** ($\\Leftrightarrow$). Pět druhů definic: výčtová, popisná (vlastností), rekurentní (induktivní), axiomatická a konstruktivní."
+   },
+   {
+    "term": "Chyby při vyslovování definic",
+    "body": "Šest klasických chyb: (1) **kruhem** (rovnoběžky ↔ stejný směr), (2) **příliš široká** („čtverec je čtyřúhelník se shodnými stranami“ — zahrnuje kosočtverec), (3) **příliš úzká** („sudé je kladné dělitelné 2“ — vynechává $0$ a záporná), (4) **redundantní** (nadbytečná odvoditelná podmínka), (5) **sporná** („největší přirozené číslo“), (6) **čistě záporná** či metaforická."
+   },
+   {
+    "term": "Konstruktivní vs. nekonstruktivní důkaz existence",
+    "body": "**Konstruktivní důkaz** objekt přímo sestrojí či uvede. **Nekonstruktivní důkaz** prokáže existenci bez určení konkrétního objektu (např. existence iracionálních $a, b$ s $a^b \\in \\mathbb{Q}$ rozborem $\\sqrt{2}^{\\sqrt{2}}$, nebo Dirichletův princip). **Důkaz unicity ($\\exists!$):** existence + z $P(x_1) \\land P(x_2)$ odvodíme $x_1 = x_2$."
+   },
+   {
+    "term": "Strukturní indukce (indukce nejen na ℕ)",
+    "body": "Zobecnění matematické indukce na libovolné rekurzivně definované objekty (základ na atomech + krok na složených strukturách): důkazy pro slova $\\Sigma^*$ ($|uv| = |u| + |v|$, $\\delta^*(q, uv) = \\delta^*(\\delta^*(q, u), v)$), výrokové formule i derivační stromy. Zahrnuje i indukci od libovolného $n_0 \\in \\mathbb{Z}$ a na dobře uspořádaných množinách."
+   },
+   {
+    "term": "Inverzní a složená relace",
+    "body": "**Inverzní relace:** $R^{-1} = \\{(y, x) \\mid (x, y) \\in R\\}$ (otočení šipek, transpozice matice). **Složená relace:** pro $R \\subseteq A \\times B, S \\subseteq B \\times C$ je $R \\circ S = \\{(a, c) \\mid \\exists b \\in B:\\; (a, b) \\in R \\land (b, c) \\in S\\}$."
+   },
+   {
+    "term": "Ekvivalence množin, Hilbertův hotel a Cantorova věta",
+    "body": "Množiny $A, B$ jsou **ekvivalentní** ($A \\sim B$), existuje-li bijekce $A \\to B$. Nekonečnou množinu ilustruje **Hilbertův hotel** ($n \\mapsto n+1$, $n \\mapsto 2n$). $\\mathbb{N} \\sim \\mathbb{Z} \\sim \\mathbb{D} \\sim \\mathbb{Q}$ jsou spočetné ($\\aleph_0$), $\\mathbb{R}$ je nespočetná ($\\mathfrak{c} = 2^{\\aleph_0}$). **Cantorova věta:** $|A| < |\\mathcal{P}(A)|$ (diagonální množina $D = \\{a \\in A \\mid a \\notin f(a)\\}$)."
+   },
+   {
+    "term": "Hierarchie číselných oborů (ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ)",
+    "body": "**Desetinná čísla** $\\mathbb{D} = \\{k/10^m \\mid k \\in \\mathbb{Z}, m \\in \\mathbb{N}_0\\}$ mají konečný rozvoj (jmenovatel $2^a 5^b$; $1/3 \\notin \\mathbb{D}$). **Racionální** $\\mathbb{Q}$ mají konečný nebo periodický rozvoj a jsou hustá, ale neúplná. **Iracionální** $\\mathbb{I} = \\mathbb{R} \\setminus \\mathbb{Q}$ mají nekonečný neperiodický rozvoj a **nejsou uzavřená** na $+$ ani $\\cdot$. **Reálná** $\\mathbb{R}$ jsou úplné uspořádané těleso."
+   },
+   {
+    "term": "Binární operace a Cayleyho tabulka",
+    "body": "Zobrazení $\\circ: M \\times M \\to M$ splňující **uzavřenost** ($\\forall a, b \\in M: a \\circ b \\in M$). Pro konečnou množinu se zapisuje **Cayleyho tabulkou**. Klíčové vlastnosti: asociativita, komutativita, neutrální prvek $e$, inverzní prvek $a^{-1}$, distributivita, idempotence ($a \\circ a = a$)."
+   },
+   {
+    "term": "Grupoid, pologrupa, monoid, grupa, Abelova grupa",
+    "body": "Hierarchie struktur $(M, \\circ)$: **grupoid** (uzavřenost; př. $(\\mathbb{Z}, -)$) $\\to$ **pologrupa** (+ asociativita; př. $(\\mathbb{N}^+, +)$) $\\to$ **monoid** (+ neutrální prvek $e$; př. $(\\Sigma^*, \\cdot, \\varepsilon)$) $\\to$ **grupa** (+ inverze $a^{-1}$; př. $S_3$) $\\to$ **Abelova grupa** (+ komutativita; př. $(\\mathbb{Z}, +)$, $(\\mathbb{Q}\\setminus\\{0\\}, \\cdot)$)."
+   },
+   {
+    "term": "Základní věty o grupách a podgrupa",
+    "body": "V grupě $(G, \\circ)$ jsou $e$ i $a^{-1}$ jednoznačné, platí $(a^{-1})^{-1} = a$, **$(a \\circ b)^{-1} = b^{-1} \\circ a^{-1}$**, zákony krácení a rovnice $a \\circ x = b$ má jediné řešení $x = a^{-1} \\circ b$. **Podgrupa** $H \\le G$: neprázdná $H \\subseteq G$ splňující $\\forall a, b \\in H: a \\circ b^{-1} \\in H$."
+   }
   ]
  }
 }

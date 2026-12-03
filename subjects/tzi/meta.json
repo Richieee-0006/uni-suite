@@ -3,30 +3,30 @@
   "code": "KI/TIN",
   "short": "TZI",
   "title": "Teoretická informatika",
-  "description": "Číselné soustavy, logika, důkazy, množiny, relace, kombinatorika, konečné automaty, gramatiky, zásobníkové automaty, Turingovy stroje a syntaktická analýza",
+  "description": "Hierarchie číselných oborů a soustavy, logika, definice, důkazy a strukturní indukce, množiny, relace, binární operace a grupa, kombinatorika, konečné a zásobníkové automaty, gramatiky, Turingovy stroje a syntaktická analýza",
   "visibility": "public",
   "provider": {
     "type": "upstream_git",
     "repo": "zdenax/TZI-TIN-APP"
   },
-  "annotation": "Předmět pokrývá matematické a teoretické základy informatiky podle přednášek doc. Ing. Mgr. Jiřího Barilly, CSc. (KI UJEP) a učebnice M. Chytila Automaty a gramatiky: číselné soustavy, výrokovou a predikátovou logiku, důkazové techniky, množiny, relace a zobrazení, kombinatoriku, konečné automaty a regulární jazyky (Nerodova a Kleeneho věta), přepisovací systémy a Chomského hierarchii gramatik, zásobníkové automaty, Turingovy stroje a základy syntaktické analýzy (BNF/EBNF, LL(1), LR(0)).",
-  "requirements": "Zápočet: aktivní práce na cvičeních a řešení příkladů (důkazy, kombinatorika, návrh automatů a gramatik, odvození slov). Zkouška: písemná i ústní část z formálních definic, vět a důkazů (konečné a zásobníkové automaty, gramatiky, Turingův stroj včetně přechodové funkce δ na Q − F, syntaktická analýza).",
+  "annotation": "Předmět pokrývá kompletní sylabus TZI 1 a Teoretické informatiky (KI/TIN na UJEP) podle přednášek doc. Ing. Mgr. Jiřího Barilly, CSc., opory J. Přibyla (TZI I) a učebnice M. Chytila Automaty a gramatiky: hierarchii číselných oborů a číselné soustavy, výrokovou a predikátovou logiku, druhy a chyby definic, důkazové techniky včetně strukturní indukce, množiny, relace, zobrazení a nekonečné množiny, binární operace a grupy, kombinatoriku, konečné automaty (Nerodova a Kleeneho věta), přepisovací systémy a Chomského hierarchii, zásobníkové automaty, Turingovy stroje a syntaktickou analýzu (BNF/EBNF, LL(1), LR(0)).",
+  "requirements": "Zápočet: aktivní práce na cvičeních a řešení příkladů (definice, důkazy, algebraické struktury, kombinatorika, návrh automatů a gramatik, odvození slov). Zkouška: písemná i ústní část z formálních definic, vět a důkazů (logika, relace, grupy, konečné a zásobníkové automaty, gramatiky, Turingův stroj včetně přechodové funkce δ na Q − F, syntaktická analýza).",
   "syllabus": [
     {
-      "weeks": "1. přednáška",
-      "title": "Číselné soustavy (poziční a nepoziční), polyadický rozvoj, převody mezi základy 2, 8, 10 a 16, binární aritmetika a dvojkový doplněk"
+      "weeks": "1. přednáška · TZI 1 #12–13",
+      "title": "Hierarchie číselných oborů (ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ, iracionální čísla), poziční a nepoziční číselné soustavy, převody 2/8/10/16 a dvojkový doplněk"
     },
     {
-      "weeks": "2. přednáška",
-      "title": "Výroková a predikátová logika: výroky, spojky, obměna vs. obrácení, formule vs. výroková forma, kvantifikátory a stavba matematické věty"
+      "weeks": "2. přednáška · TZI 1 #1–3",
+      "title": "Výroková a predikátová logika (obměna vs. obrácení, kvantifikátory, stavba věty), druhy definic (definiendum/definiens, objektový vs. metajazyk) a chyby při definování"
     },
     {
-      "weeks": "3. přednáška · Cv. 4–5",
-      "title": "Důkazy (přímý, nepřímý, sporem, matematická a silná indukce), množiny, potenční množina, kartézský součin a binární relace"
+      "weeks": "3. přednáška · TZI 1 #4–7",
+      "title": "Důkazy (přímý, nepřímý, sporem, existence konstruktivní/nekonstruktivní, unicita, konečnost), matematická a strukturní indukce, množiny, kartézský součin a inverzní/složené relace"
     },
     {
-      "weeks": "4. přednáška",
-      "title": "Vlastnosti relací, relace ekvivalence, rozklad a faktorová množina, uspořádání (Hasseův diagram), zobrazení a Dedekindova nekonečnost"
+      "weeks": "4. přednáška · TZI 1 #8–11",
+      "title": "Vlastnosti relací, ekvivalence a rozklad, uspořádání, zobrazení, ekvivalence množin a nekonečné množiny (Hilbertův hotel, Cantor), binární operace a grupa (grupoid → pologrupa → monoid → grupa)"
     },
     {
       "weeks": "5. přednáška · Cv. 5–6",
@@ -64,15 +64,15 @@
     },
     {
       "kind": "Základní",
-      "citation": "PŘIBYL, J. a M. TICHÁ. Teoretické základy informatiky I (pracovní učebnice: číselné soustavy, logika, důkazy, množiny, relace a zobrazení)."
+      "citation": "PŘIBYL, J. a M. TICHÁ. Teoretické základy informatiky I (pracovní učebnice) a PŘIBYL, J. Teoretické základy informatiky I — studijní opora KI UJEP, 2020."
     },
     {
       "kind": "Doporučená",
-      "citation": "VAIS, V. Konečné automaty a regulární jazyky (doplňkový výklad ke konečným automatům, regulárním výrazům a gramatikám)."
+      "citation": "VAIS, V. Konečné automaty a regulární jazyky; KOPKA, J. Teorie grup a dalších algebraických struktur. Ústí nad Labem: UJEP, 2001."
     },
     {
       "kind": "Doporučená",
-      "citation": "KUŘIL, M. Teoretické základy informatiky II; HABALA, P. Diskrétní matematika a základy matematické logiky."
+      "citation": "HABALA, P. Diskrétní matematika a základy matematické logiky (druhy definic, důkazy, indukce a kombinatorika)."
     }
   ],
   "engines": [
@@ -84,7 +84,8 @@
   "tools": [
     "glossary",
     "formulas",
-    "automata"
+    "automata",
+    "grammar"
   ],
   "gamification": {
     "xp": true,

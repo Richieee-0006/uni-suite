@@ -108,6 +108,8 @@ def test_real_catalog_subjects_valid_html5(
         "real_pas_teorie.html": "/predmet/pas/teorie",
         "real_tzi.html": "/predmet/tzi",
         "real_tzi_teorie.html": "/predmet/tzi/teorie",
+        "real_tzi_automat.html": "/predmet/tzi/automat",
+        "real_tzi_gramatika.html": "/predmet/tzi/gramatika",
     }
     written: list[str] = []
     with TestClient(app) as tc:
@@ -192,27 +194,68 @@ def test_real_catalog_subjects_valid_html5(
         r_tzi_theory = tc.get("/api/tzi/tools/theory")
         assert r_tzi_theory.status_code == 200
         assert r_tzi_theory.json()["tool"] == "theory"
-        assert r_tzi_theory.json()["total"] == 10
+        assert r_tzi_theory.json()["total"] == 11
 
         r_tzi_formulas = tc.get("/api/tzi/tools/formulas")
         assert r_tzi_formulas.status_code == 200
-        assert len(r_tzi_formulas.json().get("sections", [])) == 10
+        assert len(r_tzi_formulas.json().get("sections", [])) == 11
+
+        # Verify /tzi shortcut redirect and fail-closed tool gating
+        r_tzi_short = tc.get("/tzi", follow_redirects=False)
+        assert r_tzi_short.status_code == 302
+        assert r_tzi_short.headers["location"] == "/predmet/tzi"
+        assert tc.get("/predmet/num/automat").status_code == 404
+        assert tc.get("/predmet/num/gramatika").status_code == 404
+
+        for route, mount_id, js_path, css_path in (
+            (
+                "/predmet/tzi/automat",
+                'id="tzi-automat-app"',
+                "/static/js/tools/tzi_automat.js",
+                "/static/css/tzi_automat.css",
+            ),
+            (
+                "/predmet/tzi/gramatika",
+                'id="tzi-gramatika-app"',
+                "/static/js/tools/tzi_gramatika.js",
+                "/static/css/tzi_gramatika.css",
+            ),
+        ):
+            r_tool = tc.get(route)
+            assert r_tool.status_code == 200
+            csp = r_tool.headers.get("content-security-policy", "")
+            assert "require-trusted-types-for 'script'" in csp
+            assert "trusted-types 'none'" in csp
+            assert mount_id in r_tool.text
+            assert js_path in r_tool.text
+            assert css_path in r_tool.text
+            assert "onclick=" not in r_tool.text.lower()
+            assert 'style="' not in r_tool.text.lower()
 
         tzi_html = (tmp_path / "real_tzi.html").read_text(encoding="utf-8")
         for token in (
             "CHYTIL, M.",
             "BARILLA, J.",
+            "KOPKA, J.",
             "Zásobníkové automaty",
             "Turingovy stroje",
             "/predmet/tzi/teorie",
+            "/predmet/tzi/automat",
+            "/predmet/tzi/gramatika",
         ):
-            assert token in tzi_html, f"Missing TZI syllabus content: {token}"
+            assert token in tzi_html, f"Missing TZI syllabus/tool content: {token}"
         assert "/predmet/tzi/code" not in tzi_html
+        assert "KUŘIL" not in tzi_html.upper()
 
         tzi_theory_html = (tmp_path / "real_tzi_teorie.html").read_text(
             encoding="utf-8"
         )
         for token in (
+            "Hierarchie číselných oborů",
+            "Druhy definic",
+            "Strukturní indukce",
+            "Hilbertův hotel",
+            "Binární operace, monoid a grupa",
             "Nerodova věta",
             "Kleeneho věta",
             "Chomského hierarchie",
