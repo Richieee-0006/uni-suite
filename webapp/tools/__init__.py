@@ -30,7 +30,15 @@ from webapp.tools.numeric_lab import (
 from webapp.tools.theory import get_theory_tool_data
 
 SUPPORTED_TOOLS = frozenset(
-    {"glossary", "formulas", "theory", "numeric_lab", "dist_tables", "automata"}
+    {
+        "glossary",
+        "formulas",
+        "theory",
+        "numeric_lab",
+        "dist_tables",
+        "automata",
+        "grammar",
+    }
 )
 
 __all__ = [

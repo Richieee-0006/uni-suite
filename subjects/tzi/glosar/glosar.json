@@ -481,6 +481,138 @@
     "term": "Proč jazyk {0^(n)1^(n); n ≥ 1} není regulární (typ 2 vs. typ 3)",
     "body": "Gramatika **S → 0S1 | 01** má na levé straně vždy jediný neterminál S (tvar X → γ), je tedy **bezkontextová (typ 2)** – a protože pravé strany jsou neprázdné, splňuje i tvar kontextové (typ 1) a obecné (typ 0) gramatiky.\n**Není ale regulární (typu 3):** v pravidle S → 0S1 stojí za neterminálem S ještě terminál 1 (regulární gramatika dovoluje jen X → wY nebo X → w, kde neterminál Y je úplně na konci). Ani žádná jiná regulární gramatika či **konečný automat** jazyk {0^(n)1^(n); n ≥ 1} nerozpozná:\n- **Konečný automat** má jen konečně mnoho stavů |Q| (konečnou paměť). Při čtení n nul si pro n > |Q| nemůže zapamatovat jejich přesný počet (podle Dirichletova principu musí některý stav zopakovat ve smyčce), a proto nedokáže zkontrolovat, zda následuje stejně mnoho jedniček.\n- **Zásobníkový automat** (rozpoznává typ 2 – bezkontextové jazyky) má navíc neomezený **zásobník (LIFO)**: za každou přečtenou 0 vloží symbol na zásobník a za každou přečtenou 1 jeden symbol ze zásobníku odebere; slovo přijme, právě když je po dočtení zásobník prázdný.\n*Časté omyly:*\n- ❌ „S → 0S1 je regulární, protože vlevo je jen S.“ ✅ Vlevo jeden neterminál je podmínka typu 2 (bezkontextová); u typu 3 nesmí za neterminálem vpravo stát terminál.\n- ❌ „Konečný automat {0^(n)1^(n)} rozpozná pomocí dvou stavů (jeden na 0, druhý na 1).“ ✅ Takový automat rozpozná {0^(m)1^(k); m, k ≥ 1}, ale neohlídá rovnost m = k.\n*Zdroj: přednáška 12. 11. a tabule 19. 11.; zdůvodnění přes konečnou paměť a zásobníkový automat podle Chytil [12, kap. 3.2 a 4.1].*"
    }
+  ],
+  "08p-zasobnikove-automaty": [
+   {
+    "term": "Zásobníkový automat (PDA — sedmice)",
+    "body": "Uspořádaná sedmice **$M = (Q, \\Sigma, \\Gamma, \\delta, q_0, Z_0, F)$** (Chytil Def. 4.4.1): $Q$ konečná množina stavů, $\\Sigma$ vstupní abeceda, $\\Gamma$ zásobníková abeceda, $\\delta: Q \\times (\\Sigma \\cup \\{\\varepsilon\\}) \\times \\Gamma \\to \\mathcal{P}_{\\text{fin}}(Q \\times \\Gamma^*)$ přechodová funkce, $q_0 \\in Q$ počáteční stav, $Z_0 \\in \\Gamma$ počáteční symbol zásobníku a $F \\subseteq Q$ koncové stavy."
+   },
+   {
+    "term": "ε-krok a δ(q, a, X) = ∅ u PDA",
+    "body": "**$\\varepsilon$-krok** $\\delta(q, \\varepsilon, X)$ přepíše vrchol zásobníku $X$ (a případně změní stav), aniž by čtecí hlava přečetla symbol ze vstupní pásky. Hodnota **$\\delta(q, a, X) = \\emptyset$** znamená, že pro danou trojici neexistuje žádný povolený přechod a tato větev výpočtu se zastaví."
+   },
+   {
+    "term": "Situace zásobníkového automatu (q, w, η)",
+    "body": "Trojice $(q, w, \\eta) \\in Q \\times \\Sigma^* \\times \\Gamma^*$ udávající aktuální stav $q$, dosud nepřečtenou část vstupu $w$ a obsah zásobníku $\\eta$, kde **první (nejlevější) symbol** stojí na vrcholu zásobníku. Počáteční situace je $(q_0, w, Z_0)$. Situace s prázdným zásobníkem $(q, w, \\varepsilon)$ už nevede k žádné další situaci."
+   },
+   {
+    "term": "Bezprostřední přechod ⊢_M u PDA",
+    "body": "Ze situace $(q, aw, X\\eta)$ přejde automat do $(q', w, \\gamma\\eta)$, právě když $(q', \\gamma) \\in \\delta(q, a, X)$ pro $a \\in \\Sigma \\cup \\{\\varepsilon\\}$. Z vrcholu zásobníku se $X$ nahradí řetězcem $\\gamma$ ($\\gamma = \\varepsilon$ odebere vrchol, $|\\gamma| \\ge 2$ přidá symboly). Více kroků značíme $\\vdash_M^*$."
+   },
+   {
+    "term": "Rozpoznávání L(M) vs. N(M)",
+    "body": "**Koncovým stavem:** $L(M) = \\{w \\in \\Sigma^* \\mid (q_0, w, Z_0) \\vdash_M^* (q, \\varepsilon, \\eta),\\; q \\in F\\}$ (obsah zásobníku $\\eta$ je libovolný). **Prázdným zásobníkem:** $N(M) = \\{w \\in \\Sigma^* \\mid (q_0, w, Z_0) \\vdash_M^* (q, \\varepsilon, \\varepsilon),\\; q \\in Q\\}$ (bere se $F = \\emptyset$). Pro NPDA jsou oba způsoby ekvivalentní (**Lemma 4.4.6**)."
+   },
+   {
+    "term": "Deterministický zásobníkový automat (DPDA)",
+    "body": "PDA splňující dvě podmínky (Chytil Def. 4.4.7): (1) pokud $\\delta(q, \\varepsilon, Z) \\neq \\emptyset$, pak $\\delta(q, a, Z) = \\emptyset$ pro všechna $a \\in \\Sigma$; (2) $|\\delta(q, a, Z)| \\le 1$ pro všechna $q, a, Z$. Na rozdíl od NPDA platí u DPDA pouze $N(M_1) \\Rightarrow L(M_2)$ (**Lemma 4.4.8**)."
+   },
+   {
+    "term": "Bezprefixový jazyk a protipříklad {a, aa}",
+    "body": "Jazyk je **bezprefixový**, pokud žádné jeho slovo není vlastním prefixem jiného slova téhož jazyka. Každý jazyk $N(M)$ rozpoznávaný DPDA prázdným zásobníkem musí být bezprefixový — proto už konečný jazyk **$\\{a, aa\\}$** žádný DPDA prázdným zásobníkem nerozpozná (Chytil Lemma 4.4.8)."
+   }
+  ],
+  "09-2026-11-26": [
+   {
+    "term": "Převod BKG na 1-stavový NPDA (Věta 4.5.1)",
+    "body": "Ke každé bezkontextové gramatice $G = (\\Pi, \\Sigma, S, P)$ existuje **1-stavový** NPDA $M = (\\{q\\}, \\Sigma, \\Pi \\cup \\Sigma, \\delta, q, S, \\emptyset)$ s $N(M) = L(G)$: $\\delta(q, \\varepsilon, D) = \\{(q, \\eta) \\mid D \\to \\eta \\in P\\}$ pro $D \\in \\Pi$ a $\\delta(q, a, a) = \\{(q, \\varepsilon)\\}$ pro $a \\in \\Sigma$. Automat v zásobníku simuluje **levou derivaci**. Spolu s Větou 4.5.3 platí $\\mathcal{L}(\\text{NPDA}) = \\mathcal{L}_2$."
+   },
+   {
+    "term": "Turingův stroj (Barilla / Chytil — pětice)",
+    "body": "Uspořádaná pětice **$M = (Q, \\Sigma, \\delta, q_0, F)$** (Chytil Def. 6.1.1): konečná množina stavů $Q$, abeceda stroje $\\Sigma$ **včetně prázdného políčka $\\Lambda \\in \\Sigma$**, počáteční stav $q_0 \\in Q$, koncové stavy $F \\subseteq Q$ a **parciální** přechodová funkce $\\delta: (Q - F) \\times \\Sigma \\rightharpoonup Q \\times \\Sigma \\times \\{-1, +1\\}$."
+   },
+   {
+    "term": "Proč je δ definována na Q − F",
+    "body": "Koncové stavy $F$ Turingova stroje jsou **zastavovací**: TS nemá pevný konec vstupu (pohybuje se oběma směry a pásku přepisuje), takže konec výpočtu určuje výhradně vstup do stavu z $F$. Z koncových stavů proto nevede žádný přechod."
+   },
+   {
+    "term": "Konfigurace Turingova stroje uqv",
+    "body": "Zápis **$u q v$** ($u, v \\in \\Sigma^*, q \\in Q$) znamená, že na pásce je slovo $uv$ obklopené prázdnými políčky $\\Lambda$, stroj je ve stavu $q$ a hlava stojí na prvním symbolu $v$. Krajní ztotožnění: $qv \\equiv \\Lambda qv$ a $uq \\equiv uq\\Lambda$. Počáteční konfigurace pro $w \\in (\\Sigma - \\{\\Lambda\\})^*$ je $q_0 w$."
+   },
+   {
+    "term": "Přechod konfigurací TS (+1 a −1)",
+    "body": "**Posun doprava ($d = +1$):** $u y q x v \\vdash_M u y x' q' v \\iff \\delta(q, x) = (q', x', +1)$. **Posun doleva ($d = -1$):** $u y q x v \\vdash_M u q' y x' v \\iff \\delta(q, x) = (q', x', -1)$."
+   },
+   {
+    "term": "Přijímaný jazyk TS L(M) a ekvivalence s L₀",
+    "body": "$L(M) = \\{w \\in (\\Sigma - \\{\\Lambda\\})^* \\mid q_0 w \\vdash_M^* uqv,\\; q \\in F\\}$. Slovo není přijato, pokud se stroj zasekne v nekoncovém stavu (parciální $\\delta$ nedefinována) nebo se zacyklí. Turingovy stroje rozpoznávají právě jazyky typu 0 (Chytil Důsledek 6.1.10)."
+   }
+  ],
+  "10-2026-12-03": [
+   {
+    "term": "Backusova–Naurova forma (BNF)",
+    "body": "Zkrácený zápis pravidel bezkontextové gramatiky se stejnou levou stranou: **$\\langle X \\rangle ::= \\alpha_1 \\mid \\alpha_2 \\mid \\dots \\mid \\alpha_m$**. Neterminály se píší ve špičatých závorkách, $::=$ nahrazuje $\\to$ a svislítko $\\mid$ odděluje alternativy."
+   },
+   {
+    "term": "Rozšířená BNF (EBNF)",
+    "body": "Přidává zkratky (bez zvýšení síly nad $L_2$): **$\\{\\alpha\\}$** = iterace $\\alpha^*$ ($0\\times$ i vícekrát), **$\\{\\alpha\\}_n^m$** = nejméně $n$-krát a nejvýše $m$-krát (např. $\\{\\alpha\\}_1^3 \\iff \\alpha \\mid \\alpha\\alpha \\mid \\alpha\\alpha\\alpha$) a **$[\\alpha]$** = nepovinná část ($\\{\\alpha\\}_0^1$)."
+   },
+   {
+    "term": "Kanonické derivace, levý a pravý rozbor",
+    "body": "Při **levé derivaci** se přepisuje vždy nejlevější neterminál; posloupnost čísel pravidel je **levý rozbor**. Při **pravé derivaci** se přepisuje nejpravější neterminál; **pravý rozbor** je posloupnost čísel pravidel pravé derivace **pozpátku**."
+   },
+   {
+    "term": "Syntaktická analýza shora (top-down)",
+    "body": "Staví derivační strom od kořene k listům (odpovídá 1-stavovému NPDA). Zásobník začíná symbolem $S$ (vrchol vlevo), operace jsou **rozvinutí (expanze)** a **srovnání (krácení)**, přijetí nastává při $(\\varepsilon, \\varepsilon)$ a výstupem je levý rozbor."
+   },
+   {
+    "term": "Syntaktická analýza zdola (bottom-up)",
+    "body": "Staví derivační strom od listů ke kořeni (pravá derivace pozpátku). Zásobník začíná prázdný $\\varepsilon$ (vrchol vpravo), operace jsou **přesun (shift)** a **redukce (reduce)**, přijetí nastává při $(S, \\varepsilon)$ a výstupem je pravý rozbor."
+   },
+   {
+    "term": "Jednoduchá LL(1) gramatika",
+    "body": "Bezkontextová gramatika (Chytil Def. 5.1.2), v níž: (1) pravá strana každého pravidla začíná terminálem, (2) žádná dvě pravidla pro tentýž neterminál nezačínají stejným terminálem. Gramatiky s **levou rekurzí** ($A \\to A + B$) LL(1) nikdy nejsou."
+   },
+   {
+    "term": "LR(0) položka, úplná a platná položka",
+    "body": "**Položka** $X \\to \\alpha . \\beta$ vyjadřuje, že část $\\alpha$ pravé strany už je v zásobníku. **Úplná položka** $X \\to \\gamma.$ signalizuje redukci. Položka $A \\to \\alpha . \\beta$ je **platná** pro obsah zásobníku $\\omega$, pokud existuje pravá větná forma $\\eta A u$ ($u \\in \\Sigma^*$) s $\\eta\\alpha = \\omega$; platné položky počítá konečný automat."
+   },
+   {
+    "term": "Nerodova věta a pravá kongruence",
+    "body": "**Pravá kongruence** $\\sim$ na $\\Sigma^*$ je ekvivalence splňující $u \\sim v \\Rightarrow \\forall w:\\; uw \\sim vw$. **Nerodova věta (Chytil 1.3.3):** $L \\in \\mathcal{F}$ právě tehdy, když existuje pravá kongruence konečného indexu, z jejíchž tříd je $L$ sjednocen (stavy KA = třídy $[w]$)."
+   }
+  ],
+  "04g-definice-obory-grupa": [
+   {
+    "term": "Definiendum, definiens a druhy definic",
+    "body": "Matematická definice vymezuje nový pojem (**definiendum**) pomocí známých pojmů (**definiens** — nejčastěji rodový pojem + druhový rozdíl). Rozlišujeme **objektový jazyk** a **metajazyk**; spojka „jestliže“ v definici znamená vždy **ekvivalenci** ($\\Leftrightarrow$). Pět druhů definic: výčtová, popisná (vlastností), rekurentní (induktivní), axiomatická a konstruktivní."
+   },
+   {
+    "term": "Chyby při vyslovování definic",
+    "body": "Šest klasických chyb: (1) **kruhem** (rovnoběžky ↔ stejný směr), (2) **příliš široká** („čtverec je čtyřúhelník se shodnými stranami“ — zahrnuje kosočtverec), (3) **příliš úzká** („sudé je kladné dělitelné 2“ — vynechává $0$ a záporná), (4) **redundantní** (nadbytečná odvoditelná podmínka), (5) **sporná** („největší přirozené číslo“), (6) **čistě záporná** či metaforická."
+   },
+   {
+    "term": "Konstruktivní vs. nekonstruktivní důkaz existence",
+    "body": "**Konstruktivní důkaz** objekt přímo sestrojí či uvede. **Nekonstruktivní důkaz** prokáže existenci bez určení konkrétního objektu (např. existence iracionálních $a, b$ s $a^b \\in \\mathbb{Q}$ rozborem $\\sqrt{2}^{\\sqrt{2}}$, nebo Dirichletův princip). **Důkaz unicity ($\\exists!$):** existence + z $P(x_1) \\land P(x_2)$ odvodíme $x_1 = x_2$."
+   },
+   {
+    "term": "Strukturní indukce (indukce nejen na ℕ)",
+    "body": "Zobecnění matematické indukce na libovolné rekurzivně definované objekty (základ na atomech + krok na složených strukturách): důkazy pro slova $\\Sigma^*$ ($|uv| = |u| + |v|$, $\\delta^*(q, uv) = \\delta^*(\\delta^*(q, u), v)$), výrokové formule i derivační stromy. Zahrnuje i indukci od libovolného $n_0 \\in \\mathbb{Z}$ a na dobře uspořádaných množinách."
+   },
+   {
+    "term": "Inverzní a složená relace",
+    "body": "**Inverzní relace:** $R^{-1} = \\{(y, x) \\mid (x, y) \\in R\\}$ (otočení šipek, transpozice matice). **Složená relace:** pro $R \\subseteq A \\times B, S \\subseteq B \\times C$ je $R \\circ S = \\{(a, c) \\mid \\exists b \\in B:\\; (a, b) \\in R \\land (b, c) \\in S\\}$."
+   },
+   {
+    "term": "Ekvivalence množin, Hilbertův hotel a Cantorova věta",
+    "body": "Množiny $A, B$ jsou **ekvivalentní** ($A \\sim B$), existuje-li bijekce $A \\to B$. Nekonečnou množinu ilustruje **Hilbertův hotel** ($n \\mapsto n+1$, $n \\mapsto 2n$). $\\mathbb{N} \\sim \\mathbb{Z} \\sim \\mathbb{D} \\sim \\mathbb{Q}$ jsou spočetné ($\\aleph_0$), $\\mathbb{R}$ je nespočetná ($\\mathfrak{c} = 2^{\\aleph_0}$). **Cantorova věta:** $|A| < |\\mathcal{P}(A)|$ (diagonální množina $D = \\{a \\in A \\mid a \\notin f(a)\\}$)."
+   },
+   {
+    "term": "Hierarchie číselných oborů (ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ)",
+    "body": "**Desetinná čísla** $\\mathbb{D} = \\{k/10^m \\mid k \\in \\mathbb{Z}, m \\in \\mathbb{N}_0\\}$ mají konečný rozvoj (jmenovatel $2^a 5^b$; $1/3 \\notin \\mathbb{D}$). **Racionální** $\\mathbb{Q}$ mají konečný nebo periodický rozvoj a jsou hustá, ale neúplná. **Iracionální** $\\mathbb{I} = \\mathbb{R} \\setminus \\mathbb{Q}$ mají nekonečný neperiodický rozvoj a **nejsou uzavřená** na $+$ ani $\\cdot$. **Reálná** $\\mathbb{R}$ jsou úplné uspořádané těleso."
+   },
+   {
+    "term": "Binární operace a Cayleyho tabulka",
+    "body": "Zobrazení $\\circ: M \\times M \\to M$ splňující **uzavřenost** ($\\forall a, b \\in M: a \\circ b \\in M$). Pro konečnou množinu se zapisuje **Cayleyho tabulkou**. Klíčové vlastnosti: asociativita, komutativita, neutrální prvek $e$, inverzní prvek $a^{-1}$, distributivita, idempotence ($a \\circ a = a$)."
+   },
+   {
+    "term": "Grupoid, pologrupa, monoid, grupa, Abelova grupa",
+    "body": "Hierarchie struktur $(M, \\circ)$: **grupoid** (uzavřenost; př. $(\\mathbb{Z}, -)$) $\\to$ **pologrupa** (+ asociativita; př. $(\\mathbb{N}^+, +)$) $\\to$ **monoid** (+ neutrální prvek $e$; př. $(\\Sigma^*, \\cdot, \\varepsilon)$) $\\to$ **grupa** (+ inverze $a^{-1}$; př. $S_3$) $\\to$ **Abelova grupa** (+ komutativita; př. $(\\mathbb{Z}, +)$, $(\\mathbb{Q}\\setminus\\{0\\}, \\cdot)$)."
+   },
+   {
+    "term": "Základní věty o grupách a podgrupa",
+    "body": "V grupě $(G, \\circ)$ jsou $e$ i $a^{-1}$ jednoznačné, platí $(a^{-1})^{-1} = a$, **$(a \\circ b)^{-1} = b^{-1} \\circ a^{-1}$**, zákony krácení a rovnice $a \\circ x = b$ má jediné řešení $x = a^{-1} \\circ b$. **Podgrupa** $H \\le G$: neprázdná $H \\subseteq G$ splňující $\\forall a, b \\in H: a \\circ b^{-1} \\in H$."
+   }
   ]
  }
 }

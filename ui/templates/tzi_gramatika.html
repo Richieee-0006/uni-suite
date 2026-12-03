@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{%- set _subj = subject or {'slug': 'tzi', 'code': 'KI/TIN', 'short': 'TZI', 'title': 'Teoretická informatika', 'description': ''} %}
+{%- set _tools = _subj.get('tools') or [] %}
+{%- set _has_sandbox = _subj.get('sandbox') is not none and _subj.get('sandbox') %}
+
+{%- block extra_head %}
+  <link rel="stylesheet" href="/static/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/static/css/engine.css?v={{ asset_v or '1' }}">
+  <link rel="stylesheet" href="/static/css/tzi_gramatika.css?v={{ asset_v or '1' }}">
+{%- endblock %}
+
+{%- block rail_content %}
+          <div class="rail-header">
+            <div class="rail-brand">
+              <a href="/" class="rail-back">
+                <span aria-hidden="true">←</span>
+                <span>{{ site.title if site else 'UNI Suite' }}</span>
+              </a>
+              <span class="code-pill">{{ _subj.code }}</span>
+            </div>
+            <button type="button" id="rail-close-btn" class="icon-btn rail-close-btn" aria-label="Zavřít navigaci">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div class="rail-sections">
+            <nav class="rail-group" aria-label="Moduly předmětu">
+              <span class="rail-group-label">Moduly předmětu</span>
+              <ul class="rail-list">
+                <li>
+                  <a href="/predmet/{{ _subj.slug }}" class="rail-item">
+                    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                      <line x1="12" y1="5" x2="12" y2="19"></line>
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>Procvičování</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="/predmet/{{ _subj.slug }}/teorie" class="rail-item">
+                    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                      <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                    </svg>
+                    <span>Teorie a glosář</span>
+                  </a>
+                </li>
+{%- if 'automata' in _tools %}
+                <li>
+                  <a href="/predmet/{{ _subj.slug }}/automat" class="rail-item">
+                    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="6" cy="12" r="3"></circle>
+                      <circle cx="18" cy="12" r="3"></circle>
+                      <line x1="9" y1="12" x2="15" y2="12"></line>
+                    </svg>
+                    <span>Návrhář automatů</span>
+                  </a>
+                </li>
+{%- endif %}
+                <li>
+                  <a href="/predmet/{{ _subj.slug }}/gramatika" class="rail-item" aria-current="page">
+                    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="16 18 22 12 16 6"></polyline>
+                      <polyline points="8 6 2 12 8 18"></polyline>
+                    </svg>
+                    <span>Návrhář gramatik</span>
+                  </a>
+                </li>
+                <li>
+                  <button type="button" class="rail-item" data-open-reference data-close-drawer>
+                    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    <span>Přehled vzorců</span>
+                    <kbd class="rail-item-meta">F</kbd>
+                  </button>
+                </li>
+{%- if _has_sandbox %}
+                <li>
+                  <a href="/predmet/{{ _subj.slug }}/code" class="rail-item">
+                    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="4 17 10 11 4 5"></polyline>
+                      <line x1="12" y1="19" x2="20" y2="19"></line>
+                    </svg>
+                    <span>Lab a sandbox</span>
+                  </a>
+                </li>
+{%- endif %}
+              </ul>
+            </nav>
+
+            <nav class="rail-group" aria-label="Předměty">
+              <span class="rail-group-label">Předměty</span>
+              <ul class="rail-list">
+{%- for item in (subjects or []) %}
+{%- set is_ext = item.kind == 'external' and item.url %}
+                <li>
+                  <a href="{{ item.url if is_ext else '/predmet/' ~ item.slug }}" class="rail-item"{% if is_ext %} target="_blank" rel="noopener noreferrer"{% endif %}{% if item.slug == _subj.slug %} aria-current="page"{% endif %}>
+                    <span class="status-dot {{ 'status-dot-info' if item.slug == _subj.slug else ('status-dot-active' if item.status == 'active' else 'status-dot-preparing') }}" aria-hidden="true"></span>
+                    <span class="rail-subject-code">{{ item.short or item.code }}</span>
+                    <span class="rail-subject-title">{{ item.title }}</span>
+                  </a>
+                </li>
+{%- endfor %}
+              </ul>
+            </nav>
+{%- if user and user.role == 'admin' %}
+            <nav class="rail-group" aria-label="Správa">
+              <span class="rail-group-label">Správa</span>
+              <ul class="rail-list">
+                <li>
+                  <a href="/admin" class="rail-item">
+                    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                    <span>Správa platformy</span>
+                  </a>
+                </li>
+              </ul>
+            </nav>
+{%- endif %}
+          </div>
+{%- endblock %}
+
+{%- block topbar_context %}
+          <span class="code-pill">{{ _subj.code }}</span>
+          <span class="topbar-title">{{ _subj.title }} · Návrhář gramatik</span>
+{%- endblock %}
+
+{%- block content %}
+        <div class="page-header">
+          <div class="page-heading">
+            <div class="page-title-row">
+              <span class="code-pill">{{ _subj.code }}</span>
+              <h1>Návrhář gramatik</h1>
+            </div>
+            <p class="page-subtitle">Editor formálních gramatik G = (Π, Σ, S, P), klasifikace v Chomského hierarchii (L₀–L₃), levý i pravý rozbor se stromem odvození, 1-stavový NPDA, BNF/EBNF a export do LaTeXu.</p>
+          </div>
+          <div class="page-tools">
+            <a href="/predmet/{{ _subj.slug }}" class="btn btn-secondary btn-sm">Zpět na předmět</a>
+{%- if 'automata' in _tools %}
+            <a href="/predmet/{{ _subj.slug }}/automat" class="btn btn-secondary btn-sm">Návrhář automatů →</a>
+{%- endif %}
+            <button type="button" class="btn btn-secondary btn-sm" data-open-reference>
+              <span>Tahák</span>
+              <kbd>F</kbd>
+            </button>
+          </div>
+        </div>
+
+        <section id="tzi-gramatika-app" class="tzi-gramatika-app" data-subject="{{ _subj.slug }}" aria-label="Pracovní plocha návrháře gramatik">
+          <p class="page-subtitle tzi-tool-loading">Načítání návrháře gramatik…</p>
+        </section>
+{%- endblock %}
+
+{%- block state_json %}{{ {
+  'user': {'username': user.username, 'is_authenticated': user.is_authenticated} if user else None,
+  'prefs': prefs or {},
+  'subject': {'slug': _subj.slug, 'code': _subj.code, 'short': _subj.short, 'title': _subj.title, 'tools': _tools, 'sandbox': _subj.get('sandbox')},
+  'is_gramatika_route': True
+} | tojson }}{% endblock %}
+
+{%- block extra_scripts %}
+  <script src="/static/vendor/katex/katex.min.js" defer></script>
+  <script src="/static/js/engine/katex_render.js?v={{ asset_v or '1' }}" defer></script>
+  <script src="/static/js/tools/reference_drawer.js?v={{ asset_v or '1' }}" defer></script>
+  <script src="/static/js/tools/tzi_gramatika.js?v={{ asset_v or '1' }}" defer></script>
+{%- endblock %}

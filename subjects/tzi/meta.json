@@ -3,12 +3,78 @@
   "code": "KI/TIN",
   "short": "TZI",
   "title": "Teoretická informatika",
-  "description": "Číselné soustavy, logika, množiny, relace, důkazy, kombinatorika, regulární jazyky a konečné automaty",
+  "description": "Hierarchie číselných oborů a soustavy, logika, definice, důkazy a strukturní indukce, množiny, relace, binární operace a grupa, kombinatorika, konečné a zásobníkové automaty, gramatiky, Turingovy stroje a syntaktická analýza",
   "visibility": "public",
   "provider": {
     "type": "upstream_git",
     "repo": "zdenax/TZI-TIN-APP"
   },
+  "annotation": "Předmět pokrývá kompletní sylabus TZI 1 a Teoretické informatiky (KI/TIN na UJEP) podle přednášek doc. Ing. Mgr. Jiřího Barilly, CSc., opory J. Přibyla (TZI I) a učebnice M. Chytila Automaty a gramatiky: hierarchii číselných oborů a číselné soustavy, výrokovou a predikátovou logiku, druhy a chyby definic, důkazové techniky včetně strukturní indukce, množiny, relace, zobrazení a nekonečné množiny, binární operace a grupy, kombinatoriku, konečné automaty (Nerodova a Kleeneho věta), přepisovací systémy a Chomského hierarchii, zásobníkové automaty, Turingovy stroje a syntaktickou analýzu (BNF/EBNF, LL(1), LR(0)).",
+  "requirements": "Zápočet: aktivní práce na cvičeních a řešení příkladů (definice, důkazy, algebraické struktury, kombinatorika, návrh automatů a gramatik, odvození slov). Zkouška: písemná i ústní část z formálních definic, vět a důkazů (logika, relace, grupy, konečné a zásobníkové automaty, gramatiky, Turingův stroj včetně přechodové funkce δ na Q − F, syntaktická analýza).",
+  "syllabus": [
+    {
+      "weeks": "1. přednáška · TZI 1 #12–13",
+      "title": "Hierarchie číselných oborů (ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ, iracionální čísla), poziční a nepoziční číselné soustavy, převody 2/8/10/16 a dvojkový doplněk"
+    },
+    {
+      "weeks": "2. přednáška · TZI 1 #1–3",
+      "title": "Výroková a predikátová logika (obměna vs. obrácení, kvantifikátory, stavba věty), druhy definic (definiendum/definiens, objektový vs. metajazyk) a chyby při definování"
+    },
+    {
+      "weeks": "3. přednáška · TZI 1 #4–7",
+      "title": "Důkazy (přímý, nepřímý, sporem, existence konstruktivní/nekonstruktivní, unicita, konečnost), matematická a strukturní indukce, množiny, kartézský součin a inverzní/složené relace"
+    },
+    {
+      "weeks": "4. přednáška · TZI 1 #8–11",
+      "title": "Vlastnosti relací, ekvivalence a rozklad, uspořádání, zobrazení, ekvivalence množin a nekonečné množiny (Hilbertův hotel, Cantor), binární operace a grupa (grupoid → pologrupa → monoid → grupa)"
+    },
+    {
+      "weeks": "5. přednáška · Cv. 5–6",
+      "title": "Kombinatorika (variace, permutace, kombinace s/bez opakování, binomické rovnice) a úvod do konečných automatů (4 reprezentace)"
+    },
+    {
+      "weeks": "6. přednáška · Cv. 7",
+      "title": "Slova, jazyky, zobecněná přechodová funkce δ*, jazyk L(A), návrh konečných automatů a Nerodova věta (důkaz {0ⁿ1ⁿ} ∉ F)"
+    },
+    {
+      "weeks": "7. přednáška",
+      "title": "Přepisovací systémy R = (V, P), generativní a analytická gramatika G = (Π, Σ, S, P), Chomského hierarchie L₀–L₃, ε-pravidla a Kleeneho věta"
+    },
+    {
+      "weeks": "8. přednáška · Cv. 8",
+      "title": "Zásobníkové automaty (PDA): 7-tice, situace (q, w, η), L(M) vs. N(M), deterministický PDA (DPDA), Lemma 4.4.6 a Lemma 4.4.8 ({a, aa})"
+    },
+    {
+      "weeks": "9. přednáška · Cv. 9",
+      "title": "Ekvivalence NPDA a bezkontextových jazyků (1-stavový NPDA z BKG, Věta 4.5.1/4.5.3) a Turingovy stroje (5-tice, parciální δ na Q − F, konfigurace uqv, L₀)"
+    },
+    {
+      "weeks": "10. přednáška",
+      "title": "Základy syntaktické analýzy: BNF a EBNF, kanonické derivace, levý a pravý rozbor (pozpátku), analýza shora/zdola, jednoduché LL(1) a LR(0) gramatiky"
+    }
+  ],
+  "literature": [
+    {
+      "kind": "Hlavní učebnice",
+      "citation": "CHYTIL, M. Automaty a gramatiky. Praha: SNTL, 1984 (hlavní předloha přednášek pro KA, gramatiky, PDA, TS a syntaktickou analýzu)."
+    },
+    {
+      "kind": "Studijní opora",
+      "citation": "BARILLA, J. Teorie automatů a formálních jazyků — studijní opora KI/AFJ. Ústí nad Labem: PřF UJEP, 2020 (přehled definic a kontrolních otázek)."
+    },
+    {
+      "kind": "Základní",
+      "citation": "PŘIBYL, J. a M. TICHÁ. Teoretické základy informatiky I (pracovní učebnice) a PŘIBYL, J. Teoretické základy informatiky I — studijní opora KI UJEP, 2020."
+    },
+    {
+      "kind": "Doporučená",
+      "citation": "VAIS, V. Konečné automaty a regulární jazyky; KOPKA, J. Teorie grup a dalších algebraických struktur. Ústí nad Labem: UJEP, 2001."
+    },
+    {
+      "kind": "Doporučená",
+      "citation": "HABALA, P. Diskrétní matematika a základy matematické logiky (druhy definic, důkazy, indukce a kombinatorika)."
+    }
+  ],
   "engines": [
     "choice",
     "input_exact",
@@ -17,7 +83,9 @@
   ],
   "tools": [
     "glossary",
-    "automata"
+    "formulas",
+    "automata",
+    "grammar"
   ],
   "gamification": {
     "xp": true,

@@ -1,0 +1,1185 @@
+/* Automaton Designer (Návrhář automatů) — Graphite Engineering Notebook UI */
+
+@layer components {
+  .tzi-automat-app {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    min-inline-size: 0;
+  }
+
+  .tzi-aut-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(20rem, 1fr);
+    gap: var(--sp-4);
+    align-items: start;
+    min-inline-size: 0;
+  }
+
+  /* Left column: interactive SVG canvas + status strip */
+  .tzi-aut-stage-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    min-inline-size: 0;
+  }
+
+  .tzi-aut-board-wrap {
+    position: relative;
+    block-size: clamp(27rem, 62dvh, 42rem);
+    min-block-size: 23rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-input);
+    overflow: hidden;
+  }
+
+  .tzi-aut-board {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    display: block;
+    touch-action: none;
+    user-select: none;
+    cursor: default;
+  }
+
+  .tzi-aut-board.mode-move {
+    cursor: grab;
+  }
+
+  .tzi-aut-board.panning,
+  .tzi-aut-board.mode-move.panning {
+    cursor: grabbing;
+  }
+
+  .tzi-aut-board.mode-state,
+  .tzi-aut-board.mode-edge,
+  .tzi-aut-board.mode-connect {
+    cursor: crosshair;
+  }
+
+  /* 4-corner floating HUD */
+  .tzi-aut-hud {
+    position: absolute;
+    inset-inline: var(--sp-2);
+    z-index: 4;
+    display: flex;
+    gap: var(--sp-2);
+    pointer-events: none;
+  }
+
+  .tzi-aut-hud-top {
+    inset-block-start: var(--sp-2);
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .tzi-aut-hud-bottom {
+    inset-block-end: var(--sp-2);
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+
+  .tzi-aut-hud-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    pointer-events: none;
+  }
+
+  .tzi-aut-pill {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--sp-1);
+    max-inline-size: 100%;
+    padding: var(--sp-1);
+    border-radius: var(--radius-sm);
+    background-color: color-mix(in oklab, var(--bg-surface) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-default);
+    box-shadow: 0 6px 18px rgb(0 0 0 / 26%);
+  }
+
+  .tzi-aut-hud-sep {
+    inline-size: 1px;
+    block-size: 1.25rem;
+    margin-inline: 2px;
+    background-color: var(--border-default);
+    flex: none;
+  }
+
+  .tzi-aut-ico {
+    inline-size: 1rem;
+    block-size: 1rem;
+    stroke: currentcolor;
+    fill: none;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
+  }
+
+  .tzi-aut-hud-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-block-size: 2rem;
+    min-inline-size: 2rem;
+    padding-block: 0.25rem;
+    padding-inline: 0.5rem;
+    border-radius: var(--radius-xs);
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: var(--text-1);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background-color var(--motion-fast) ease,
+      border-color var(--motion-fast) ease,
+      color var(--motion-fast) ease;
+  }
+
+  .tzi-aut-hud-btn:disabled {
+    opacity: 38%;
+    cursor: not-allowed;
+  }
+
+  .tzi-aut-hud-btn.is-icon-only {
+    padding-inline: 0.4375rem;
+  }
+
+  .tzi-aut-hud-btn.is-zoom-pct {
+    min-inline-size: 3.25rem;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tzi-aut-hud-btn.is-sym {
+    min-inline-size: 2.125rem;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    border-color: var(--border-subtle);
+    background-color: var(--bg-surface-2);
+  }
+
+  .tzi-aut-hud-btn.is-primary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  .tzi-aut-hud-btn.is-danger {
+    color: var(--status-err);
+  }
+
+  .tzi-aut-hud-btn[aria-pressed="true"] {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+
+  .tzi-aut-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 1.125rem;
+    padding-block: 1px;
+    padding-inline: 0.25rem;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-surface-2);
+    color: var(--text-2);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .tzi-aut-hud-btn[aria-pressed="true"] .tzi-aut-kbd {
+    color: var(--accent-ink);
+    background-color: color-mix(in oklab, var(--accent-ink) 16%, transparent);
+    border-color: color-mix(in oklab, var(--accent-ink) 32%, transparent);
+  }
+
+  /* Center top pill: alphabet & presets */
+  .tzi-aut-free-bar {
+    gap: var(--sp-2);
+    padding-inline: var(--sp-2);
+  }
+
+  .tzi-aut-alpha-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-1);
+  }
+
+  .tzi-aut-alpha-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--text-2);
+  }
+
+  .tzi-aut-hud-input,
+  .tzi-aut-hud-select {
+    min-block-size: 1.875rem;
+    padding-block: 0.1875rem;
+    padding-inline: 0.5rem;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-input);
+    color: var(--text-1);
+    font-size: var(--text-xs);
+  }
+
+  .tzi-aut-hud-input {
+    inline-size: 5.5rem;
+    font-family: var(--font-mono);
+  }
+
+  .tzi-aut-hud-select {
+    max-inline-size: 14.5rem;
+  }
+
+  /* Contextual selection bar above 5-tool dock */
+  .tzi-aut-selbar {
+    justify-content: center;
+    padding-block: var(--sp-1);
+    padding-inline: var(--sp-2);
+    border-color: var(--accent-border);
+    background-color: color-mix(in oklab, var(--bg-surface) 96%, transparent);
+    box-shadow: 0 8px 22px rgb(0 0 0 / 34%);
+  }
+
+  .tzi-aut-selbar-title {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--text-1);
+    padding-inline: var(--sp-1);
+    white-space: nowrap;
+  }
+
+  .tzi-aut-selbar-hint {
+    font-size: var(--text-xs);
+    color: var(--text-2);
+    padding-inline: var(--sp-1);
+  }
+
+  .tzi-aut-selbar-err {
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--status-err);
+    padding-inline: var(--sp-1);
+  }
+
+  .tzi-aut-rename-input {
+    inline-size: 6.75rem;
+    min-block-size: 1.875rem;
+    padding-block: 0.1875rem;
+    padding-inline: 0.5rem;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--accent-border);
+    background-color: var(--bg-input);
+    color: var(--text-1);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  /* 5-tool bottom dock */
+  .tzi-aut-dock {
+    justify-content: center;
+    flex-wrap: nowrap;
+  }
+
+  /* SVG Diagram Primitives */
+  .tzi-aut-grid-dot {
+    fill: var(--text-3);
+    opacity: 26%;
+  }
+
+  .tzi-aut-arrow-head {
+    fill: var(--text-2);
+  }
+
+  .tzi-aut-arrow-head-accent {
+    fill: var(--accent);
+  }
+
+  .tzi-aut-arrow-head-ok {
+    fill: var(--status-ok);
+  }
+
+  .tzi-aut-empty-hint {
+    cursor: pointer;
+  }
+
+  .tzi-aut-empty-hint rect {
+    fill: var(--bg-surface);
+    stroke: var(--border-strong);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 4;
+  }
+
+  .tzi-aut-empty-hint text {
+    fill: var(--text-2);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+  }
+
+  .tzi-aut-start-arrow {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    pointer-events: none;
+  }
+
+  .tzi-aut-edge {
+    cursor: pointer;
+  }
+
+  .tzi-aut-edge-path {
+    fill: none;
+    stroke: var(--text-2);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .tzi-aut-edge-hit {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 24;
+  }
+
+  .tzi-aut-edge-pill {
+    fill: var(--bg-surface);
+    stroke: var(--border-default);
+    stroke-width: 1;
+  }
+
+  .tzi-aut-edge-label {
+    fill: var(--text-1);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+  }
+
+  .tzi-aut-edge.is-selected .tzi-aut-edge-path {
+    stroke: var(--accent);
+    stroke-width: 3;
+  }
+
+  .tzi-aut-edge.is-selected .tzi-aut-edge-pill {
+    stroke: var(--accent);
+  }
+
+  .tzi-aut-edge.is-pending .tzi-aut-edge-path {
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    stroke-dasharray: 6 4;
+  }
+
+  .tzi-aut-edge.is-pending .tzi-aut-edge-pill {
+    stroke: var(--accent);
+  }
+
+  .tzi-aut-edge.is-traversed .tzi-aut-edge-path {
+    stroke: var(--accent);
+    stroke-width: 3.2;
+  }
+
+  .tzi-aut-edge.is-traversed .tzi-aut-edge-pill {
+    fill: var(--accent-soft);
+    stroke: var(--accent);
+  }
+
+  .tzi-aut-state {
+    cursor: grab;
+  }
+
+  .tzi-aut-state:active {
+    cursor: grabbing;
+  }
+
+  .tzi-aut-board.mode-connect .tzi-aut-state {
+    cursor: pointer;
+  }
+
+  .tzi-aut-board.mode-erase .tzi-aut-state,
+  .tzi-aut-board.mode-erase .tzi-aut-edge {
+    cursor: not-allowed;
+  }
+
+  .tzi-aut-state-hit {
+    fill: transparent;
+    stroke: none;
+  }
+
+  .tzi-aut-state-ring {
+    fill: var(--bg-surface);
+    stroke: var(--text-1);
+    stroke-width: 2;
+    transition: stroke-width var(--motion-fast) ease;
+  }
+
+  .tzi-aut-state-accept {
+    fill: none;
+    stroke: var(--text-1);
+    stroke-width: 1.6;
+    pointer-events: none;
+  }
+
+  .tzi-aut-state-label {
+    fill: var(--text-1);
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+  }
+
+  .tzi-aut-state.is-selected .tzi-aut-state-ring,
+  .tzi-aut-state.is-selected .tzi-aut-state-accept {
+    stroke: var(--accent);
+  }
+
+  .tzi-aut-state.is-selected .tzi-aut-state-ring {
+    stroke-width: 3.2;
+  }
+
+  .tzi-aut-state.is-source .tzi-aut-state-ring {
+    stroke: var(--status-ok);
+    stroke-width: 3;
+    stroke-dasharray: 6 3;
+  }
+
+  .tzi-aut-state.is-active .tzi-aut-state-ring {
+    fill: var(--accent-soft);
+    stroke: var(--accent);
+    stroke-width: 3;
+  }
+
+  .tzi-aut-state.is-active .tzi-aut-state-accept {
+    stroke: var(--accent);
+  }
+
+  .tzi-aut-state.is-active-ok .tzi-aut-state-ring {
+    fill: var(--status-ok-bg);
+    stroke: var(--status-ok);
+    stroke-width: 3.2;
+  }
+
+  .tzi-aut-state.is-active-ok .tzi-aut-state-accept {
+    stroke: var(--status-ok);
+  }
+
+  .tzi-aut-state.is-active-err .tzi-aut-state-ring {
+    fill: var(--status-err-bg);
+    stroke: var(--status-err);
+    stroke-width: 3.2;
+  }
+
+  .tzi-aut-state.is-active-err .tzi-aut-state-accept {
+    stroke: var(--status-err);
+  }
+
+  .tzi-aut-port {
+    cursor: crosshair;
+  }
+
+  .tzi-aut-port-hit {
+    fill: transparent;
+    stroke: none;
+  }
+
+  .tzi-aut-port-dot {
+    fill: var(--accent);
+    stroke: var(--bg-input);
+    stroke-width: 2.2;
+  }
+
+  .tzi-aut-port-glyph {
+    fill: var(--accent-ink);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: central;
+    pointer-events: none;
+  }
+
+  .tzi-aut-rubber {
+    stroke: var(--accent);
+    stroke-width: 2.2;
+    stroke-dasharray: 6 4;
+    pointer-events: none;
+  }
+
+  .tzi-aut-marquee {
+    fill: color-mix(in oklab, var(--accent) 14%, transparent);
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 3;
+    pointer-events: none;
+  }
+
+  /* Canvas footer status bar */
+  .tzi-aut-statusbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-2) var(--sp-3);
+    padding-block: var(--sp-2);
+    padding-inline: var(--sp-3);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+    font-size: var(--text-xs);
+  }
+
+  .tzi-aut-status-main {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    min-inline-size: 0;
+  }
+
+  .tzi-aut-badge {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.125rem;
+    padding-inline: 0.5rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-surface-2);
+    color: var(--text-1);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .tzi-aut-badge.is-ok {
+    background-color: var(--status-ok-bg);
+    border-color: var(--status-ok-border);
+    color: var(--status-ok);
+  }
+
+  .tzi-aut-badge.is-warn {
+    background-color: var(--status-warn-bg);
+    border-color: var(--status-warn-border);
+    color: var(--status-warn);
+  }
+
+  .tzi-aut-badge.is-info {
+    background-color: var(--status-info-bg);
+    border-color: var(--status-info-border);
+    color: var(--status-info);
+  }
+
+  .tzi-aut-badge.is-err {
+    background-color: var(--status-err-bg);
+    border-color: var(--status-err-border);
+    color: var(--status-err);
+  }
+
+  .tzi-aut-status-msg {
+    color: var(--text-2);
+    line-height: 1.4;
+  }
+
+  .tzi-aut-metrics {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-3);
+    white-space: nowrap;
+  }
+
+  /* Right column: tabbed inspector / simulator */
+  .tzi-aut-side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    padding: var(--sp-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-surface);
+    min-inline-size: 0;
+  }
+
+  .tzi-aut-side-head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  .tzi-aut-side-title {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--text-1);
+  }
+
+  .tzi-aut-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-1);
+    padding: 0.1875rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .tzi-aut-tab {
+    flex: 1 1 auto;
+    min-block-size: 2rem;
+    padding-block: 0.25rem;
+    padding-inline: 0.625rem;
+    border-radius: var(--radius-xs);
+    color: var(--text-2);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+    transition:
+      background-color var(--motion-fast) ease,
+      color var(--motion-fast) ease;
+  }
+
+  .tzi-aut-tab[aria-selected="true"] {
+    background-color: var(--bg-surface-2);
+    color: var(--text-1);
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px var(--border-default);
+  }
+
+  .tzi-aut-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    min-inline-size: 0;
+  }
+
+  .tzi-aut-panel-heading {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--text-1);
+  }
+
+  .tzi-aut-hint {
+    font-size: var(--text-xs);
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+
+  .tzi-aut-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+  }
+
+  .tzi-aut-label {
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--text-2);
+  }
+
+  .tzi-aut-word-row {
+    display: flex;
+    gap: var(--sp-2);
+    align-items: stretch;
+  }
+
+  .tzi-aut-text-input {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    min-block-size: var(--target-size);
+    padding-block: 0.375rem;
+    padding-inline: var(--sp-3);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-input);
+    color: var(--text-1);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  .tzi-aut-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    align-items: center;
+  }
+
+  .tzi-aut-samples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-1);
+    align-items: center;
+  }
+
+  .tzi-aut-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-block-size: 1.75rem;
+    padding-block: 0.125rem;
+    padding-inline: 0.5rem;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-surface-2);
+    color: var(--text-1);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    transition:
+      border-color var(--motion-fast) ease,
+      background-color var(--motion-fast) ease;
+  }
+
+  .tzi-aut-chip-dot {
+    inline-size: 0.4375rem;
+    block-size: 0.4375rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--text-3);
+    flex: none;
+  }
+
+  .tzi-aut-chip.is-pass .tzi-aut-chip-dot {
+    background-color: var(--status-ok);
+  }
+
+  .tzi-aut-chip.is-fail .tzi-aut-chip-dot {
+    background-color: var(--status-err);
+  }
+
+  .tzi-aut-verdict {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    padding: var(--sp-3);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-canvas);
+    font-size: var(--text-sm);
+  }
+
+  .tzi-aut-verdict.is-ok {
+    background-color: var(--status-ok-bg);
+    border-color: var(--status-ok-border);
+  }
+
+  .tzi-aut-verdict.is-err {
+    background-color: var(--status-err-bg);
+    border-color: var(--status-err-border);
+  }
+
+  .tzi-aut-verdict.is-info {
+    background-color: var(--status-info-bg);
+    border-color: var(--status-info-border);
+  }
+
+  .tzi-aut-verdict-title {
+    font-weight: 600;
+    color: var(--text-1);
+  }
+
+  .tzi-aut-verdict.is-ok .tzi-aut-verdict-title {
+    color: var(--status-ok);
+  }
+
+  .tzi-aut-verdict.is-err .tzi-aut-verdict-title {
+    color: var(--status-err);
+  }
+
+  .tzi-aut-verdict-sub {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-2);
+  }
+
+  /* Tape visualization */
+  .tzi-aut-tape {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-1);
+    padding: var(--sp-2);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-canvas);
+    font-family: var(--font-mono);
+  }
+
+  .tzi-aut-tape-cell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 1.75rem;
+    min-block-size: 1.75rem;
+    padding-inline: 0.375rem;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-surface);
+    color: var(--text-2);
+    font-size: var(--text-xs);
+    font-weight: 500;
+  }
+
+  .tzi-aut-tape-cell.is-read {
+    color: var(--text-3);
+    background-color: var(--bg-surface-2);
+  }
+
+  .tzi-aut-tape-cell.is-current {
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
+    color: var(--accent-text);
+    font-weight: 700;
+  }
+
+  /* Step-by-step trace list */
+  .tzi-aut-trace-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+    max-block-size: 15rem;
+    overflow-y: auto;
+    padding-inline-end: 2px;
+  }
+
+  .tzi-aut-trace-step {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-2);
+    inline-size: 100%;
+    padding-block: 0.375rem;
+    padding-inline: var(--sp-2);
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-canvas);
+    color: var(--text-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-align: start;
+    transition:
+      border-color var(--motion-fast) ease,
+      background-color var(--motion-fast) ease;
+  }
+
+  .tzi-aut-trace-step[aria-current="step"] {
+    border-color: var(--accent-border);
+    background-color: var(--accent-soft);
+    color: var(--text-1);
+  }
+
+  .tzi-aut-trace-idx {
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tzi-aut-trace-states {
+    color: var(--text-1);
+    font-weight: 600;
+  }
+
+  /* Transition table */
+  .tzi-aut-table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-canvas);
+  }
+
+  .tzi-aut-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  .tzi-aut-table th,
+  .tzi-aut-table td {
+    padding-block: 0.4375rem;
+    padding-inline: 0.625rem;
+    border-block-end: 1px solid var(--border-subtle);
+    border-inline-end: 1px solid var(--border-subtle);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .tzi-aut-table thead th {
+    background-color: var(--bg-surface-2);
+    color: var(--text-2);
+    font-weight: 600;
+  }
+
+  .tzi-aut-table tbody th {
+    text-align: start;
+    background-color: var(--bg-surface);
+    color: var(--text-1);
+    font-weight: 600;
+  }
+
+  .tzi-aut-table th:last-child,
+  .tzi-aut-table td:last-child {
+    border-inline-end: 0;
+  }
+
+  .tzi-aut-table tr:last-child th,
+  .tzi-aut-table tr:last-child td {
+    border-block-end: 0;
+  }
+
+  .tzi-aut-table-row-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    inline-size: 100%;
+    text-align: start;
+    color: inherit;
+    font: inherit;
+  }
+
+  .tzi-aut-table tr.is-active-row th,
+  .tzi-aut-table tr.is-active-row td {
+    background-color: var(--accent-soft);
+  }
+
+  .tzi-aut-cell-miss {
+    color: var(--text-3);
+  }
+
+  .tzi-aut-cell-multi {
+    color: var(--status-info);
+    font-weight: 600;
+  }
+
+  /* Formal 5-tuple panel */
+  .tzi-aut-tuple-box {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    padding: var(--sp-3);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-canvas);
+  }
+
+  .tzi-aut-tuple-line {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+    font-size: var(--text-sm);
+    color: var(--text-1);
+  }
+
+  .tzi-aut-delta-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: var(--sp-1);
+    max-block-size: 14rem;
+    overflow-y: auto;
+    padding: var(--sp-2);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-canvas);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-2);
+  }
+
+  .tzi-aut-prop-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-2);
+  }
+
+  .tzi-aut-prop-card {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--sp-2);
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-canvas);
+  }
+
+  .tzi-aut-prop-key {
+    font-size: var(--text-xs);
+    color: var(--text-3);
+  }
+
+  .tzi-aut-prop-val {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--text-1);
+  }
+
+  /* Export / Import panel */
+  .tzi-aut-code-block {
+    inline-size: 100%;
+    min-block-size: 9.5rem;
+    padding: var(--sp-3);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-input);
+    color: var(--text-1);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  .tzi-aut-export-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+  }
+
+  .tzi-aut-feedback {
+    min-block-size: 1.125rem;
+    font-size: var(--text-xs);
+    color: var(--text-2);
+  }
+
+  .tzi-aut-feedback.is-ok {
+    color: var(--status-ok);
+  }
+
+  .tzi-aut-feedback.is-err {
+    color: var(--status-err);
+  }
+
+  @media (hover: hover) {
+    .tzi-aut-hud-btn:not(:disabled, [aria-pressed="true"], .is-primary):hover {
+      background-color: var(--bg-hover);
+    }
+
+    .tzi-aut-hud-btn.is-danger:not(:disabled):hover {
+      background-color: var(--status-err-bg);
+    }
+
+    .tzi-aut-tab:not([aria-selected="true"]):hover {
+      color: var(--text-1);
+      background-color: var(--bg-hover);
+    }
+
+    .tzi-aut-chip:hover {
+      border-color: var(--accent-border);
+      background-color: var(--bg-hover);
+    }
+
+    .tzi-aut-trace-step:hover {
+      border-color: var(--border-strong);
+    }
+  }
+
+  @media (hover: none) {
+    .tzi-aut-kbd {
+      display: none;
+    }
+  }
+
+  @media (width <= 67.5rem) {
+    .tzi-aut-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tzi-aut-board-wrap {
+      block-size: clamp(24rem, 54dvh, 34rem);
+    }
+  }
+
+  @media (width <= 40rem) {
+    .tzi-aut-hud {
+      inset-inline: var(--sp-1);
+      gap: var(--sp-1);
+    }
+
+    .tzi-aut-hud-top {
+      inset-block-start: var(--sp-1);
+    }
+
+    .tzi-aut-hud-bottom {
+      inset-block-end: var(--sp-1);
+    }
+
+    .tzi-aut-hud-sep {
+      display: none;
+    }
+
+    .tzi-aut-free-bar {
+      inline-size: 100%;
+      justify-content: space-between;
+    }
+
+    .tzi-aut-hud-select {
+      flex: 1 1 auto;
+      max-inline-size: none;
+    }
+
+    .tzi-aut-dock {
+      inline-size: 100%;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .tzi-aut-dock .tzi-aut-hud-btn {
+      flex-direction: column;
+      gap: 2px;
+      min-block-size: max(2.75rem, var(--target-size));
+      padding-block: 0.25rem;
+      padding-inline: 0.125rem;
+      font-size: 0.6875rem;
+    }
+
+    .tzi-aut-kbd {
+      display: none;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .tzi-aut-hud-btn,
+    .tzi-aut-tab,
+    .tzi-aut-chip {
+      min-block-size: var(--target-size);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .tzi-aut-hud-btn[aria-pressed="true"],
+    .tzi-aut-tab[aria-selected="true"] {
+      background-color: Highlight;
+      color: HighlightText;
+      outline: 2px solid ButtonText;
+      outline-offset: -2px;
+    }
+  }
+}

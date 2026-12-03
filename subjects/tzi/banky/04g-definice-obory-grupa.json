@@ -1,0 +1,313 @@
+{
+  "title": "Definice, důkazy existence/indukce, číselné obory, nekonečné množiny a grupa (TZI 1)",
+  "lecture": 4,
+  "date": "2026-10-22",
+  "questions": [
+    {
+      "type": "choice",
+      "text": "Jak se nazývají dvě hlavní části matematické definice — definovaný pojem a část, která jej vymezuje?",
+      "options": {
+        "A": "Premisa a konsekvent",
+        "B": "Definiendum (definovaný pojem) a definiens (vymezující část)",
+        "C": "Axiom a lemma",
+        "D": "Objektový jazyk a tautologie"
+      },
+      "correct": ["B"],
+      "explanation": "Definiendum je nově zaváděný pojem a definiens je část složená z již známých či primitivních pojmů (typicky rodový pojem + druhový rozdíl).",
+      "number": 1,
+      "id": "4g-1"
+    },
+    {
+      "type": "choice",
+      "text": "Jakou chybu obsahuje definice: „Čtverec je čtyřúhelník se všemi čtyřmi stranami stejně dlouhými“?",
+      "options": {
+        "A": "Definice kruhem",
+        "B": "Příliš úzká definice",
+        "C": "Příliš široká definice (zahrnuje i kosočtverec, který není čtverec)",
+        "D": "Sporná (nekonzistentní) definice"
+      },
+      "correct": ["C"],
+      "explanation": "Podmínku splňuje každý kosočtverec, nejen čtverec — definiens zachycuje více objektů než definiendum, proto je definice příliš široká (chybí pravý úhel).",
+      "number": 2,
+      "id": "4g-2"
+    },
+    {
+      "type": "choice",
+      "text": "Jakou chybu obsahuje definice: „Sudé celé číslo je kladné celé číslo dělitelné dvěma“?",
+      "options": {
+        "A": "Příliš úzká definice (vynechává 0 a záporná sudá čísla)",
+        "B": "Příliš široká definice",
+        "C": "Definice kruhem",
+        "D": "Čistě záporná definice"
+      },
+      "correct": ["A"],
+      "explanation": "Nula ani záporná čísla (−2, −4, …) nejsou kladná, a přesto jsou sudá — definice je příliš úzká.",
+      "number": 3,
+      "id": "4g-3"
+    },
+    {
+      "type": "choice",
+      "text": "Jakou chybu obsahuje definice: „Rovnostranný trojúhelník je trojúhelník, který má všechny tři strany stejně dlouhé a všechny tři vnitřní úhly rovny 60°“?",
+      "options": {
+        "A": "Sporná definice",
+        "B": "Redundantní (přeplněná) definice — vlastnost úhlů 60° už plyne ze shodnosti stran",
+        "C": "Definice kruhem",
+        "D": "Příliš úzká definice"
+      },
+      "correct": ["B"],
+      "explanation": "Podmínka o úhlech 60° je v euklidovské geometrii odvoditelná ze shodnosti stran, a proto je v definici nadbytečná (redundantní).",
+      "number": 4,
+      "id": "4g-4"
+    },
+    {
+      "type": "choice",
+      "text": "Jakou logickou spojku vyjadřuje v matematických definicích podle Habaly obrat „jestliže“ (např. „Číslo n je sudé, jestliže existuje k ∈ ℤ takové, že n = 2k“)?",
+      "options": {
+        "A": "Pouze jednosměrnou implikaci ⇒",
+        "B": "Vždy ekvivalenci ⇔ („právě tehdy, když“)",
+        "C": "Disjunkci ∨",
+        "D": "Negaci ¬"
+      },
+      "correct": ["B"],
+      "explanation": "V definicích je „jestliže“ ustálenou zkratkou pro „právě tehdy, když“ (ekvivalenci ⇔), na rozdíl od formulace matematických vět.",
+      "number": 5,
+      "id": "4g-5"
+    },
+    {
+      "type": "choice",
+      "text": "Který příklad je typickým NEKONSTRUKTIVNÍM důkazem existence?",
+      "options": {
+        "A": "Důkaz existence iracionálních a, b s aᵇ ∈ ℚ rozborem √2^(√2) (buď je racionální, nebo je (√2^(√2))^(√2) = 2 ∈ ℚ), aniž určíme, který případ nastal.",
+        "B": "Důkaz, že 3 | 12, uvedením konkrétního celého čísla k = 4 (12 = 3 · 4).",
+        "C": "Sestrojení konkrétního konečného automatu pro jazyk slov končících jedničkou.",
+        "D": "Vypsání protipříkladu x = 9 pro vyvrácení věty 3 | x ⇒ 6 | x."
+      },
+      "correct": ["A"],
+      "explanation": "Nekonstruktivní důkaz prokáže existenci vyhovujícího objektu (např. zákonem vyloučeného třetího u √2^(√2) nebo Dirichletovým principem), aniž jej jednoznačně sestrojí.",
+      "number": 6,
+      "id": "4g-6"
+    },
+    {
+      "type": "choice",
+      "text": "Jaký je standardní postup důkazu unicity (jednoznačnosti, ∃! x: P(x))?",
+      "options": {
+        "A": "Ověříme P(x) pro x = 1 a x = 2.",
+        "B": "Dokážeme existenci alespoň jednoho x a poté předpokládáme dva prvky x₁, x₂ splňující P a odvodíme x₁ = x₂.",
+        "C": "Ukážeme, že neexistuje žádné x porušující P(x).",
+        "D": "Použijeme výhradně obměnu implikace."
+      },
+      "correct": ["B"],
+      "explanation": "Unicita má dvě části: existenci (alespoň jeden) a jednoznačnost (předpoklad P(x₁) ∧ P(x₂) vede k x₁ = x₂; např. u neutrálního prvku grupy e₁ = e₁ ∘ e₂ = e₂).",
+      "number": 7,
+      "id": "4g-7"
+    },
+    {
+      "type": "choice",
+      "text": "Nad jakými objekty pracuje tzv. strukturní indukce (zobecnění matematické indukce mimo ℕ)?",
+      "options": {
+        "A": "Výhradně nad přirozenými čísly n ≥ 1.",
+        "B": "Nad rekurzivně (induktivně) definovanými strukturami, jako jsou slova Σ*, výrokové formule nebo derivační stromy (základ na atomech + krok na složených objektech).",
+        "C": "Pouze nad konečnými množinami prvků.",
+        "D": "Výhradně nad reálnými intervaly (a, b)."
+      },
+      "correct": ["B"],
+      "explanation": "Strukturní indukce umožňuje dokazovat vlastnosti všech slov v Σ* (např. |uv| = |u| + |v| a δ*(q, uv) = δ*(δ*(q, u), v)), výrokových formulí i derivačních stromů.",
+      "number": 8,
+      "id": "4g-8"
+    },
+    {
+      "type": "choice",
+      "text": "Který zápis správně vyjadřuje inverzní relaci R⁻¹ a složenou relaci R ∘ S (pro R ⊆ A × B, S ⊆ B × C)?",
+      "options": {
+        "A": "R⁻¹ = {(y, x) | (x, y) ∈ R}, R ∘ S = {(a, c) | ∃b ∈ B: (a, b) ∈ R ∧ (b, c) ∈ S}",
+        "B": "R⁻¹ = (A × B) \\ R, R ∘ S = R ∩ S",
+        "C": "R⁻¹ = {(x, x) | x ∈ A}, R ∘ S = R ∪ S",
+        "D": "R⁻¹ = {(x, y) | (x, y) ∉ R}, R ∘ S = {(a, c) | ∀b: (a, b) ∈ R}"
+      },
+      "correct": ["A"],
+      "explanation": "Inverzní relace R⁻¹ otočí každou dvojici (x, y) na (y, x); složená relace R ∘ S spojuje a s c přes společný prostřední prvek b ∈ B.",
+      "number": 9,
+      "id": "4g-9"
+    },
+    {
+      "type": "choice",
+      "text": "Kdy jsou dvě množiny A a B ekvivalentní (ekvipotentní, A ~ B, stejné mohutnosti)?",
+      "options": {
+        "A": "Když mají stejné prvky (A = B).",
+        "B": "Když existuje bijekce f : A → B.",
+        "C": "Když je A podmnožinou B.",
+        "D": "Když jsou obě konečné."
+      },
+      "correct": ["B"],
+      "explanation": "Ekvivalence množin A ~ B znamená existenci bijekce mezi A a B. Proto platí ℕ ~ ℤ ~ ℚ (všechny jsou spočetné, mohutnost ℵ₀).",
+      "number": 10,
+      "id": "4g-10"
+    },
+    {
+      "type": "choice",
+      "text": "Co dokazuje Cantorova věta pro každou množinu A?",
+      "options": {
+        "A": "|A| = |P(A)| pro nekonečné množiny A.",
+        "B": "|A| < |P(A)| (neexistuje surjekce f : A → P(A); diagonální množina D = {a ∈ A | a ∉ f(a)} nemá vzor).",
+        "C": "Každá nekonečná množina je spočetná.",
+        "D": "Existuje největší nekonečná mohutnost."
+      },
+      "correct": ["B"],
+      "explanation": "Cantorův diagonální důkaz: kdyby f : A → P(A) byla surjekce, pak pro D = {a ∈ A | a ∉ f(a)} existuje d s f(d) = D, ale d ∈ D ⇔ d ∉ D — spor.",
+      "number": 11,
+      "id": "4g-11"
+    },
+    {
+      "type": "choice",
+      "text": "Jakou mohutnost mají množiny ℕ, ℤ, 𝔻, ℚ a ℝ?",
+      "options": {
+        "A": "ℕ a ℤ jsou spočetné, ℚ a ℝ jsou nespočetné.",
+        "B": "ℕ, ℤ, 𝔻 i ℚ jsou všechny spočetné (ℵ₀), zatímco ℝ (i iracionální 𝕀) jsou nespočetné (mohutnost kontinua c = 2^(ℵ₀) > ℵ₀).",
+        "C": "Všechny uvedené množiny mají stejnou mohutnost ℵ₀.",
+        "D": "Pouze ℕ je spočetná, ℤ je už nespočetná."
+      },
+      "correct": ["B"],
+      "explanation": "ℤ i ℚ lze uspořádat do posloupnosti (diagonální výčet zlomků), takže |ℕ| = |ℤ| = |𝔻| = |ℚ| = ℵ₀; naproti tomu ℝ je nespočetná.",
+      "number": 12,
+      "id": "4g-12"
+    },
+    {
+      "type": "choice",
+      "text": "Který řetězec inkluzí správně vyjadřuje hierarchii číselných oborů včetně desetinných čísel 𝔻 = {k / 10ᵐ}?",
+      "options": {
+        "A": "ℕ ⊂ 𝔻 ⊂ ℤ ⊂ ℚ ⊂ ℝ",
+        "B": "ℕ ⊂ ℤ ⊂ 𝔻 ⊂ ℚ ⊂ ℝ (přičemž ℝ = ℚ ∪ 𝕀 a ℚ ∩ 𝕀 = ∅)",
+        "C": "ℕ ⊂ ℤ ⊂ ℚ ⊂ 𝔻 ⊂ ℝ",
+        "D": "ℕ ⊂ ℤ ⊂ 𝕀 ⊂ ℚ ⊂ ℝ"
+      },
+      "correct": ["B"],
+      "explanation": "Každé celé číslo je desetinné (m = 0), každé desetinné číslo k/10ᵐ je racionální (zlomek s konečným rozvojem), ale 1/3 ∈ ℚ \\ 𝔻. Iracionální čísla 𝕀 = ℝ \\ ℚ jsou s ℚ disjunktní.",
+      "number": 13,
+      "id": "4g-13"
+    },
+    {
+      "type": "choice",
+      "text": "Který výrok o iracionálních číslech 𝕀 = ℝ \\ ℚ je PRAVDIVÝ?",
+      "options": {
+        "A": "𝕀 je uzavřená na sčítání i násobení.",
+        "B": "Iracionální čísla mají periodický desetinný rozvoj.",
+        "C": "𝕀 NENÍ uzavřená na sčítání ani na násobení (např. √2 + (−√2) = 0 ∈ ℚ a √2 · √2 = 2 ∈ ℚ).",
+        "D": "Množina 𝕀 je spočetná."
+      },
+      "correct": ["C"],
+      "explanation": "Iracionální čísla mají nekonečný neperiodický desetinný rozvoj, tvoří nespočetnou množinu a nejsou uzavřená na + ani na ·.",
+      "number": 14,
+      "id": "4g-14"
+    },
+    {
+      "type": "choice",
+      "text": "Jaké axiomy přesně definují GRUPU (G, ∘)?",
+      "options": {
+        "A": "Uzavřenost a komutativita.",
+        "B": "Uzavřenost, asociativita, existence neutrálního prvku e a existence inverzního prvku a⁻¹ ke každému a ∈ G.",
+        "C": "Uzavřenost, asociativita a existence neutrálního prvku (bez inverzí).",
+        "D": "Uzavřenost, distributivita a idempotence."
+      },
+      "correct": ["B"],
+      "explanation": "Hierarchie: grupoid (uzavřenost) → pologrupa (+ asociativita) → monoid (+ neutrální prvek e) → grupa (+ inverze a⁻¹) → Abelova grupa (+ komutativita).",
+      "number": 15,
+      "id": "4g-15"
+    },
+    {
+      "type": "choice",
+      "text": "Jakou nejvyšší algebraickou strukturou je množina slov se zřetězením (Σ*, ·, ε) nad neprázdnou abecedou Σ?",
+      "options": {
+        "A": "Abelova grupa",
+        "B": "Grupa",
+        "C": "Nekomutativní monoid (uzavřená, asociativní, neutrální prvek ε, ale neprázdná slova nemají inverzní prvek)",
+        "D": "Pouze neasociativní grupoid"
+      },
+      "correct": ["C"],
+      "explanation": "Zřetězení je asociativní s neutrálním prvkem ε (u·ε = ε·u = u), ale pro |u| ≥ 1 neexistuje v s uv = ε; pro |Σ| ≥ 2 není ani komutativní (ab ≠ ba).",
+      "number": 16,
+      "id": "4g-16"
+    },
+    {
+      "type": "choice",
+      "text": "Která z následujících struktur NENÍ grupou?",
+      "options": {
+        "A": "(ℤ, +)",
+        "B": "(ℚ \\ {0}, ·)",
+        "C": "(ℚ, ·) — protože číslo 0 nemá multiplikativní inverzní prvek",
+        "D": "(ℝ, +)"
+      },
+      "correct": ["C"],
+      "explanation": "V (ℚ, ·) je neutrální prvek 1, ale pro a = 0 neexistuje žádné b ∈ ℚ splňující 0 · b = 1. Grupou je až (ℚ \\ {0}, ·).",
+      "number": 17,
+      "id": "4g-17"
+    },
+    {
+      "type": "choice",
+      "text": "Jak se v obecné (i nekomutativní) grupě (G, ∘) rovná inverzní prvek součinu (a ∘ b)⁻¹?",
+      "options": {
+        "A": "a⁻¹ ∘ b⁻¹",
+        "B": "b⁻¹ ∘ a⁻¹ (v obráceném pořadí!)",
+        "C": "a ∘ b⁻¹",
+        "D": "e"
+      },
+      "correct": ["B"],
+      "explanation": "(a ∘ b) ∘ (b⁻¹ ∘ a⁻¹) = a ∘ (b ∘ b⁻¹) ∘ a⁻¹ = a ∘ e ∘ a⁻¹ = e. V nekomutativní grupě (např. S₃) je pořadí faktorů zásadní.",
+      "number": 18,
+      "id": "4g-18"
+    },
+    {
+      "type": "input",
+      "text": "Jakou nejvyšší algebraickou strukturou je (ℤ, −) (celá čísla s odčítáním)?",
+      "hint": "jednoslovný název (grupoid, pologrupa, monoid nebo grupa)",
+      "answer": "grupoid",
+      "solution": "Odčítání na ℤ je uzavřené, ale není asociativní: (5 − 3) − 1 = 1 ≠ 5 − (3 − 1) = 3. Proto je (ℤ, −) pouze grupoid.",
+      "number": 19,
+      "id": "4g-19"
+    },
+    {
+      "type": "input",
+      "text": "Jakou nejvyšší algebraickou strukturou je (ℕ⁺, +) (kladná přirozená čísla {1, 2, 3, …} se sčítáním)?",
+      "hint": "grupoid, pologrupa, monoid nebo grupa",
+      "answer": "pologrupa",
+      "accept": ["pologrupa", "komutativní pologrupa", "komutativni pologrupa", "semigroup"],
+      "solution": "Sčítání na ℕ⁺ je uzavřené a asociativní (a komutativní), ale chybí neutrální prvek 0 ∉ ℕ⁺ — jde tedy o (komutativní) pologrupu.",
+      "number": 20,
+      "id": "4g-20"
+    },
+    {
+      "type": "input",
+      "text": "Patří zlomek 1/3 do množiny desetinných čísel 𝔻 = {k / 10ᵐ | k ∈ ℤ, m ∈ ℕ₀}?",
+      "hint": "ano nebo ne",
+      "answer": "ne",
+      "solution": "Ne. V základním tvaru má 1/3 ve jmenovateli prvočíslo 3 (mimo 2 a 5), takže nemá konečný desetinný rozvoj (0,333…); 1/3 ∈ ℚ \\ 𝔻.",
+      "number": 21,
+      "id": "4g-21"
+    },
+    {
+      "type": "input",
+      "text": "V obecné grupě (G, ∘) řeš rovnici a ∘ x = b pro neznámou x. (Zapiš bez mezer jako a^-1∘b nebo a^-1*b)",
+      "hint": "např. a^-1*b",
+      "answer": "a^-1*b",
+      "accept": ["a^-1*b", "a^-1∘b", "a⁻¹∘b", "a⁻¹*b", "a^(-1)∘b", "a^(-1)*b", "a^-1b"],
+      "solution": "Vynásobením rovnice a ∘ x = b prvkem a⁻¹ ZLEVA dostaneme a⁻¹ ∘ (a ∘ x) = a⁻¹ ∘ b, tedy e ∘ x = x = a⁻¹ ∘ b.",
+      "number": 22,
+      "id": "4g-22"
+    },
+    {
+      "type": "input",
+      "reveal": true,
+      "text": "Vyjmenuj všech 5 druhů definic a 6 typických chyb při vyslovování definic (s krátkým příkladem pro kruhem, příliš širokou a příliš úzkou definici).",
+      "solution": "5 druhů definic:\n1. Výčtová (extenzionální)\n2. Popisná / vlastností (intenzionální — rodový pojem + druhový rozdíl)\n3. Rekurentní / induktivní (n!, δ*, výrokové formule)\n4. Axiomatická / implicitní (grupa, Peanovy axiomy)\n5. Konstruktivní / genetická\n\n6 chyb při definování:\n1. Definice kruhem (rovnoběžky ↔ stejný směr)\n2. Příliš široká („čtverec je čtyřúhelník se shodnými stranami“ — zahrnuje kosočtverec)\n3. Příliš úzká („sudé číslo je kladné číslo dělitelné 2“ — vynechává 0 a záporná)\n4. Redundantní / přeplněná (rovnostranný trojúhelník + úhly 60°)\n5. Sporná / nekonzistentní („největší přirozené číslo“)\n6. Pouze záporná či nejasná / metaforická.",
+      "number": 23,
+      "id": "4g-23"
+    },
+    {
+      "type": "input",
+      "reveal": true,
+      "text": "Dokaž v libovolné grupě (G, ∘), že neutrální prvek e je jednoznačný a že platí (a ∘ b)⁻¹ = b⁻¹ ∘ a⁻¹.",
+      "solution": "1. Jednoznačnost e: Nechť e₁, e₂ ∈ G jsou neutrální prvky. Protože e₂ je neutrální, platí e₁ = e₁ ∘ e₂; protože e₁ je neutrální, platí e₁ ∘ e₂ = e₂. Odtud e₁ = e₂.\n2. Inverze součinu: (a ∘ b) ∘ (b⁻¹ ∘ a⁻¹) = a ∘ (b ∘ b⁻¹) ∘ a⁻¹ = a ∘ e ∘ a⁻¹ = a ∘ a⁻¹ = e, a z druhé strany (b⁻¹ ∘ a⁻¹) ∘ (a ∘ b) = b⁻¹ ∘ (a⁻¹ ∘ a) ∘ b = b⁻¹ ∘ e ∘ b = e. Protože inverzní prvek je v grupě jednoznačný, platí (a ∘ b)⁻¹ = b⁻¹ ∘ a⁻¹.",
+      "number": 24,
+      "id": "4g-24"
+    }
+  ]
+}

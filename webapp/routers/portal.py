@@ -41,7 +41,11 @@ def _compute_asset_version() -> str:
         "css/tokens.css",
         "css/portal.css",
         "css/engine.css",
+        "css/tzi_automat.css",
+        "css/tzi_gramatika.css",
         "js/tools/theory.js",
+        "js/tools/tzi_automat.js",
+        "js/tools/tzi_gramatika.js",
         "js/engine/katex_render.js",
     ):
         p = PUBLIC_DIR / rel
@@ -178,6 +182,28 @@ def _render_subject_page(request: Request, slug: str, *, is_code_route: bool) ->
     return get_public_templates().TemplateResponse(request, "subject.html", ctx)
 
 
+@router.get("/tzi", response_model=None)
+def tzi_shortcut_redirect(request: Request) -> Any:
+    """Fail-closed shortcut redirect /tzi -> /predmet/tzi when TZI is accessible."""
+    user = get_current_user(request)
+    admin = is_admin_user(user)
+    user_id = (
+        int(user["id"])
+        if user and user.get("is_authenticated") and user.get("id") is not None
+        else None
+    )
+    detail = get_subject_detail("tzi", user_id=user_id, is_admin=admin)
+    if detail is None:
+        raise HTTPException(status_code=404, detail="Not Found")
+    subject, _, _ = detail
+    if subject["kind"] == "external":
+        ext_url = subject.get("external_url")
+        if isinstance(ext_url, str) and ext_url.startswith("https://"):
+            return RedirectResponse(url=ext_url, status_code=302)
+        raise HTTPException(status_code=404, detail="Not Found")
+    return RedirectResponse(url="/predmet/tzi", status_code=302)
+
+
 @router.get("/predmet/{slug}", response_model=None)
 def subject_detail_page(request: Request, slug: str) -> Any:
     return _render_subject_page(request, slug, is_code_route=False)
@@ -186,6 +212,69 @@ def subject_detail_page(request: Request, slug: str) -> Any:
 @router.get("/predmet/{slug}/code", response_model=None)
 def subject_code_page(request: Request, slug: str) -> Any:
     return _render_subject_page(request, slug, is_code_route=True)
+
+
+def _render_tzi_tool_page(
+    request: Request,
+    slug: str,
+    *,
+    required_tool: str,
+    template_name: str,
+    title_suffix: str,
+    nav_prefix: str,
+) -> Any:
+    user = get_current_user(request)
+    admin = is_admin_user(user)
+    user_id = (
+        int(user["id"])
+        if user and user.get("is_authenticated") and user.get("id") is not None
+        else None
+    )
+
+    detail = get_subject_detail(slug, user_id=user_id, is_admin=admin)
+    if detail is None:
+        raise HTTPException(status_code=404, detail="Not Found")
+
+    subject, _, _ = detail
+    if subject["kind"] == "external":
+        raise HTTPException(status_code=404, detail="Not Found")
+    tools = subject.get("tools") or []
+    if required_tool not in tools:
+        raise HTTPException(status_code=404, detail="Not Found")
+
+    site = load_site_meta()
+    ctx = build_base_context(
+        request,
+        user=user,
+        page_title=f"{subject['code']} — {title_suffix} | {site['title']}",
+        active_nav=f"{nav_prefix}:{subject['slug']}",
+    )
+    ctx.update({"subject": subject})
+    return get_public_templates().TemplateResponse(request, template_name, ctx)
+
+
+@router.get("/predmet/{slug}/automat", response_model=None)
+def subject_automat_page(request: Request, slug: str) -> Any:
+    return _render_tzi_tool_page(
+        request,
+        slug,
+        required_tool="automata",
+        template_name="tzi_automat.html",
+        title_suffix="Návrhář automatů",
+        nav_prefix="automat",
+    )
+
+
+@router.get("/predmet/{slug}/gramatika", response_model=None)
+def subject_gramatika_page(request: Request, slug: str) -> Any:
+    return _render_tzi_tool_page(
+        request,
+        slug,
+        required_tool="grammar",
+        template_name="tzi_gramatika.html",
+        title_suffix="Návrhář gramatik",
+        nav_prefix="gramatika",
+    )
 
 
 @router.get("/predmet/{slug}/teorie", response_model=None)

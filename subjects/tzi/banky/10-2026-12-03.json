@@ -1,0 +1,306 @@
+{
+  "title": "Syntaktická analýza (BNF/EBNF, LL(1), LR(0)), Nerodova a Kleeneho věta",
+  "lecture": 10,
+  "date": "2026-12-03",
+  "questions": [
+    {
+      "type": "choice",
+      "text": "Co znamená zápis ⟨X⟩ ::= α₁ | α₂ | … | αₘ v Backusově–Naurově formě (BNF)?",
+      "options": {
+        "A": "Zkrácený zápis pravidel bezkontextové gramatiky se stejnou levou stranou X → α₁, …, X → αₘ, kde neterminály jsou ve špičatých závorkách.",
+        "B": "Definici přechodové funkce konečného automatu.",
+        "C": "Kontextové pravidlo s levým kontextem ⟨X⟩.",
+        "D": "Regulární výraz s povinným opakováním α₁ až αₘ za sebou."
+      },
+      "correct": ["A"],
+      "explanation": "BNF je standardní zkratka pro bezkontextová pravidla se stejnou levou stranou: ⟨X⟩ označuje neterminál X ∈ Π, symbol ::= nahrazuje šipku → a svislítko | odděluje alternativy.",
+      "number": 1,
+      "id": "10-1"
+    },
+    {
+      "type": "choice",
+      "text": "Jaký je přesný význam tří rozšíření EBNF z 10. přednášky: {α}, {α}ₙᵐ a [α]?",
+      "options": {
+        "A": "{α} = alespoň 1×, {α}ₙᵐ = n nebo m krát, [α] = povinná část",
+        "B": "{α} = iterace α* (0× i vícekrát), {α}ₙᵐ = nejméně n-krát a nejvýše m-krát, [α] = nepovinná část (0× nebo 1×, tj. {α}₀¹)",
+        "C": "{α} = právě jednou, {α}ₙᵐ = n·m krát, [α] = negace α",
+        "D": "{α} = prázdné slovo, {α}ₙᵐ = konečná množina, [α] = terminál"
+      },
+      "correct": ["B"],
+      "explanation": "V EBNF: {α} odpovídá Kleeneho iteraci α* (X → αX | ε), {α}ₙᵐ znamená n až m opakování (αⁿ | … | αᵐ) a [α] je nepovinný výskyt (X → α | ε).",
+      "number": 2,
+      "id": "10-2"
+    },
+    {
+      "type": "choice",
+      "text": "Který BNF zápis je ekvivalentní EBNF pravidlu z tabule: ⟨A⟩ ::= {α}₁³?",
+      "options": {
+        "A": "⟨A⟩ ::= ε | α | αα | ααα",
+        "B": "⟨A⟩ ::= α | αα | ααα",
+        "C": "⟨A⟩ ::= α | ααα",
+        "D": "⟨A⟩ ::= ααα"
+      },
+      "correct": ["B"],
+      "explanation": "Zápis {α}₁³ znamená nejméně 1krát a nejvýše 3krát, tedy přesně alternativy α | αα | ααα (prázdné slovo ε sem nepatří, protože dolní mez je 1).",
+      "number": 3,
+      "id": "10-3"
+    },
+    {
+      "type": "choice",
+      "text": "Zvyšuje rozšířená BNF (EBNF) třídu jazyků, které lze popsat oproti běžné BNF / bezkontextovým gramatikám?",
+      "options": {
+        "A": "Ano, EBNF umožňuje popsat všechny kontextové jazyky L₁.",
+        "B": "Ano, díky iteraci {α} popisuje i jazyky typu 0.",
+        "C": "Ne — každý zápis EBNF lze mechanicky přepsat na obyčejná pravidla bezkontextové gramatiky; EBNF je pouze pohodlnější zkratka.",
+        "D": "Ne, EBNF dokonce omezuje gramatiky jen na regulární jazyky L₃."
+      },
+      "correct": ["C"],
+      "explanation": "{α} přepíšeme na X → αX | ε, [α] na X → α | ε a {α}ₙᵐ na konečnou disjunkci αⁿ | … | αᵐ. Výpočetní síla zůstává přesně na třídě bezkontextových jazyků L₂.",
+      "number": 4,
+      "id": "10-4"
+    },
+    {
+      "type": "choice",
+      "text": "Jak jsou definovány levý rozbor a pravý rozbor slova w v bezkontextové gramatice?",
+      "options": {
+        "A": "Levý rozbor je posloupnost čísel pravidel levé derivace; pravý rozbor je posloupnost čísel pravidel pravé derivace POZPÁTKU.",
+        "B": "Oba rozbory vypisují čísla pravidel od kořene k listům v přímém pořadí.",
+        "C": "Levý rozbor je levá derivace pozpátku; pravý rozbor je pravá derivace v přímém pořadí.",
+        "D": "Levý rozbor obsahuje jen terminály a pravý rozbor jen neterminály."
+      },
+      "correct": ["A"],
+      "explanation": "Klíčový fakt (Chytil 4.3, 5.2.2): levý rozbor kopíruje pořadí pravidel levé derivace (analýza shora), kdežto pravý rozbor je posloupnost čísel pravidel pravé derivace v opačném pořadí (odpovídá redukcím při analýze zdola).",
+      "number": 5,
+      "id": "10-5"
+    },
+    {
+      "type": "choice",
+      "text": "Jaké DVA základní kroky provádí syntaktická analýza SHORA (top-down) a jaký je stav zásobníku na začátku a při přijetí?",
+      "options": {
+        "A": "Přesun (shift) a redukce (reduce); start prázdný ε, přijetí se zásobníkem S.",
+        "B": "Rozvinutí (expanze) a srovnání (krácení); start se zásobníkem S (vrchol vlevo), přijetí s prázdným zásobníkem ε.",
+        "C": "Rozvinutí a přesun; start se zásobníkem Z₀, přijetí v libovolném stavu.",
+        "D": "Redukce a srovnání; zásobník se v analýze shora nepoužívá."
+      },
+      "correct": ["B"],
+      "explanation": "Analýza shora odpovídá přesně 1-stavovému NPDA z Věty 4.5.1: na začátku je na zásobníku počáteční neterminál S, neterminál se rozvíjí pravidlem (expanze), terminál se srovnává se vstupem (krácení) a přijetí nastane při (ε, ε).",
+      "number": 6,
+      "id": "10-6"
+    },
+    {
+      "type": "choice",
+      "text": "Jaké DVA základní kroky provádí syntaktická analýza ZDOLA (bottom-up) a jaký je stav zásobníku na začátku a při přijetí?",
+      "options": {
+        "A": "Rozvinutí a srovnání; start S, přijetí ε.",
+        "B": "Přesun (shift) a redukce (reduce); start prázdný zásobník ε (vrchol vpravo), přijetí se zásobníkem obsahujícím pouze počáteční neterminál S.",
+        "C": "Přesun a rozvinutí; start ε, přijetí ε.",
+        "D": "Redukce a komprese; start w, přijetí ε."
+      },
+      "correct": ["B"],
+      "explanation": "Analýza zdola staví strom od listů ke kořeni (pravá derivace pozpátku): přesouvá znaky vstupu na vrchol (vpravo) zásobníku a nahrazuje pravou stranu ω pravidla D → ω neterminálem D (redukce), dokud nezůstane jen (S, ε).",
+      "number": 7,
+      "id": "10-7"
+    },
+    {
+      "type": "choice",
+      "text": "Které DVA požadavky přesně definují jednoduchou LL(1) gramatiku (Chytil Def. 5.1.2)?",
+      "options": {
+        "A": "1) Pravá strana každého pravidla začíná terminálem; 2) žádná dvě pravidla se stejnou levou stranou nezačínají stejným terminálem.",
+        "B": "1) Každé pravidlo má délku nejvýše 2; 2) gramatika má jediný neterminál S.",
+        "C": "1) Pravá strana každého pravidla začíná neterminálem; 2) gramatika obsahuje levou rekurzi.",
+        "D": "1) Gramatika je regulární; 2) neobsahuje prázdná pravidla."
+      },
+      "correct": ["A"],
+      "explanation": "U jednoduché LL(1) gramatiky stačí podívat se na vrchol zásobníku X a 1 další vstupní symbol a — díky oběma podmínkám je pravidlo pro X jednoznačně určeno.",
+      "number": 8,
+      "id": "10-8"
+    },
+    {
+      "type": "choice",
+      "text": "Která z následujících gramatik JE jednoduchou LL(1) gramatikou (Chytil 5.1.1 / 5.1.4)?",
+      "options": {
+        "A": "S → aSbS | aA, A → bA | a",
+        "B": "S → aSbS | Ab, A → bA | a",
+        "C": "A → A + B | B, B → B * C | C, C → (A) | a",
+        "D": "S → aSa | bSb | c"
+      },
+      "correct": ["D"],
+      "explanation": "V S → aSa | bSb | c začínají všechny tři pravé strany pro S různými terminály (a, b, c). V A kolidují dvě pravidla začínající 'a', v B začíná 'Ab' neterminálem a C má levou rekurzi A → A + B.",
+      "number": 9,
+      "id": "10-9"
+    },
+    {
+      "type": "choice",
+      "text": "Proč Chytilova gramatika aritmetických výrazů (A → A + B | B, B → B * C | C, C → (A) | a) NENÍ LL(1)?",
+      "options": {
+        "A": "Protože je nejednoznačná.",
+        "B": "Protože obsahuje levou rekurzi (A → A + B, B → B * C) a její pravé strany nezačínají terminály — analyzátor shora by se zacyklil.",
+        "C": "Protože generuje konečný jazyk.",
+        "D": "Protože obsahuje více než 5 pravidel."
+      },
+      "correct": ["B"],
+      "explanation": "Gramatika je jednoznačná, ale levá rekurze znemožňuje deterministickou analýzu shora (LL): z jednoho symbolu dopředu nelze poznat, kolikrát rozvinout A → A + B.",
+      "number": 10,
+      "id": "10-10"
+    },
+    {
+      "type": "choice",
+      "text": "Co znamená v LR(0) syntaktické analýze tzv. úplná položka X → γ. (s tečkou na samém konci)?",
+      "options": {
+        "A": "Celá pravá strana γ už leží na vrcholu zásobníku a nastal čas provést redukci podle pravidla X → γ.",
+        "B": "Z pravidla X → γ ještě nebyl přečten žádný symbol.",
+        "C": "Analýza narazila na syntaktickou chybu.",
+        "D": "Symbol γ je nutné okamžitě vymazat ze vstupu bez redukce."
+      },
+      "correct": ["A"],
+      "explanation": "Tečka v LR(0) položce X → α.β odděluje část pravidla už přítomnou v zásobníku (α) od dosud očekávané části (β). Úplná položka X → γ. signalizuje redukci γ na X.",
+      "number": 11,
+      "id": "10-11"
+    },
+    {
+      "type": "choice",
+      "text": "Jaký výpočetní model dokáže rozpoznat množinu platných LR(0) položek pro aktuální obsah zásobníku ω (Chytil 5.2.8)?",
+      "options": {
+        "A": "Pouze nelineární Turingův stroj.",
+        "B": "Konečný automat (jeho stavy odpovídají množinám platných položek).",
+        "C": "Pouze kontextová gramatika L₁.",
+        "D": "Žádný automat, problém je algoritmicky nerozhodnutelný."
+      },
+      "correct": ["B"],
+      "explanation": "Množina platných LR(0) položek pro obsah zásobníku je regulární vlastnost a počítá ji konečný automat (tzv. LR(0) automat).",
+      "number": 12,
+      "id": "10-12"
+    },
+    {
+      "type": "choice",
+      "text": "Co vyjadřuje Nerodova věta (Chytil Věta 1.3.3)?",
+      "options": {
+        "A": "Jazyk L je rozpoznatelný konečným automatem právě tehdy, když existuje pravá kongruence konečného indexu taková, že L je sjednocením některých jejích tříd.",
+        "B": "Každý bezkontextový jazyk je rozpoznatelný deterministickým zásobníkovým automatem.",
+        "C": "Každá gramatika typu 0 má ekvivalentní gramatiku typu 1.",
+        "D": "Pravá kongruence má vždy nekonečný index."
+      },
+      "correct": ["A"],
+      "explanation": "Nerodova věta přesně charakterizuje třídu F (regulárních jazyků): konečný počet tříd pravé kongruence odpovídá stavům kanonického konečného automatu.",
+      "number": 13,
+      "id": "10-13"
+    },
+    {
+      "type": "choice",
+      "text": "Jak zní definice pravé kongruence ~ na Σ* (Chytil 1.3)?",
+      "options": {
+        "A": "Ekvivalence ~ splňující u ~ v ⇒ ∀w ∈ Σ*: wu ~ wv.",
+        "B": "Ekvivalence ~ splňující u ~ v ⇒ ∀w ∈ Σ*: uw ~ vw.",
+        "C": "Jakékoli částečné uspořádání na Σ*.",
+        "D": "Relace, v níž jsou ekvivalentní jen slova stejné délky."
+      },
+      "correct": ["B"],
+      "explanation": "Pravá kongruence zachovává ekvivalenci při připsání libovolného stejného slova w zprava: z u ~ v plyne uw ~ vw (což přesně odpovídá deterministickému přechodu automatu δ*(q₀, uw) = δ*(δ*(q₀, u), w)).",
+      "number": 14,
+      "id": "10-14"
+    },
+    {
+      "type": "choice",
+      "text": "Jak se podle Věty 3.3.1 (Kleene — směr KA → L₃) sestrojí regulární gramatika z konečného automatu A = (Q, Σ, δ, q₀, F)?",
+      "options": {
+        "A": "Π = Q, S = q₀, P = {q → aq' | δ(q, a) = q'} ∪ {q → ε | q ∈ F}.",
+        "B": "Π = Σ, S = q₀, P = {a → q'q | δ(q, a) = q'}.",
+        "C": "Π = F, S = q₀, P = {q → a | q ∈ F}.",
+        "D": "Π = Q, S = q₀, P = {q' → aq | δ(q, a) = q'}."
+      },
+      "correct": ["A"],
+      "explanation": "Každý přechod δ(q, a) = q' dává pravidlo q → aq' a každý koncový stav q ∈ F přidává ukončovací pravidlo q → ε.",
+      "number": 15,
+      "id": "10-15"
+    },
+    {
+      "type": "choice",
+      "text": "Co znamená písmeno R a číslice 0 v označení LR(0) gramatiky?",
+      "options": {
+        "A": "Čtení vstupu zprava doprava (Right) a 0 stavů automatu.",
+        "B": "Vydávání pravého rozboru (Rightmost — pravé derivace pozpátku) při výhledu na 0 dalších vstupních symbolů (rozhoduje jen obsah zásobníku).",
+        "C": "Použití pouze regulárních pravidel a 0 neterminálů.",
+        "D": "Rekurzivní sestup s 0 pravidly."
+      },
+      "correct": ["B"],
+      "explanation": "L = Left-to-right (vstup se čte zleva doprava), R = Rightmost (pravý rozbor), (0) = počet symbolů výhledu dopředu.",
+      "number": 16,
+      "id": "10-16"
+    },
+    {
+      "type": "input",
+      "text": "V Chytilově gramatice výrazů ((1) A→A+B, (2) A→B, (3) B→B*C, (4) B→C, (5) C→(A), (6) C→a) má slovo a*(a+a) pravou derivaci s čísly pravidel 2,3,5,1,4,6,2,4,6,4,6. Zapiš jeho PRAVÝ ROZBOR jako čísla oddělená čárkami bez mezer.",
+      "hint": "pravá derivace pozpátku, např. 6,4,...",
+      "answer": "6,4,6,4,2,6,4,1,5,3,2",
+      "accept": ["6,4,6,4,2,6,4,1,5,3,2", "64642641532"],
+      "solution": "Pravý rozbor je posloupnost čísel pravidel pravé derivace pozpátku: obrácením 2,3,5,1,4,6,2,4,6,4,6 dostaneme 6,4,6,4,2,6,4,1,5,3,2.",
+      "number": 17,
+      "id": "10-17"
+    },
+    {
+      "type": "input",
+      "text": "V téže gramatice výrazů (1–6): jaký je LEVÝ ROZBOR slova a*(a+a)? Zapiš čísla pravidel oddělená čárkami bez mezer.",
+      "hint": "11 čísel pravidel levé derivace, např. 2,3,...",
+      "answer": "2,3,4,6,5,1,2,4,6,4,6",
+      "accept": ["2,3,4,6,5,1,2,4,6,4,6", "23465124646"],
+      "solution": "A ⇒(2) B ⇒(3) B*C ⇒(4) C*C ⇒(6) a*C ⇒(5) a*(A) ⇒(1) a*(A+B) ⇒(2) a*(B+B) ⇒(4) a*(C+B) ⇒(6) a*(a+B) ⇒(4) a*(a+C) ⇒(6) a*(a+a) → levý rozbor 2,3,4,6,5,1,2,4,6,4,6.",
+      "number": 18,
+      "id": "10-18"
+    },
+    {
+      "type": "input",
+      "text": "Jednoduchá LL(1) gramatika (Chytil 5.1.1) má pravidla (1) S → aSa, (2) S → bSb, (3) S → c. Napiš levý rozbor slova abcba (čísla pravidel oddělená čárkou bez mezer).",
+      "hint": "např. 1,2,3",
+      "answer": "1,2,3",
+      "accept": ["1,2,3", "123"],
+      "solution": "S ⇒(1) aSa ⇒(2) abSba ⇒(3) abcba, levý rozbor je 1,2,3.",
+      "number": 19,
+      "id": "10-19"
+    },
+    {
+      "type": "input",
+      "text": "Kolik pravidel má regulární gramatika sestrojená podle Věty 3.3.1 z úplného DKA se 3 stavy, 2znakou abecedou a 1 koncovým stavem (jako v tabulovém příkladu ze 7. přednášky)?",
+      "hint": "číslo (|Q|·|Σ| + |F|)",
+      "answer": "7",
+      "solution": "Každý přechod (3 · 2 = 6) dá jedno pravidlo q → aq' a každý koncový stav (|F| = 1) dá jedno pravidlo q → ε: celkem 6 + 1 = 7 pravidel.",
+      "number": 20,
+      "id": "10-20"
+    },
+    {
+      "type": "input",
+      "text": "Jaký EBNF operátor odpovídá zápisu {α}₀¹ (nepovinná část: 0× nebo 1×)?",
+      "hint": "závorky kolem α, např. [α] nebo [a]",
+      "answer": "[α]",
+      "accept": ["[α]", "[a]", "[alpha]", "[]"],
+      "solution": "Hranaté závorky [α] označují nepovinnou část (α se vyskytne buď jednou, nebo vůbec — ekvivalent {α}₀¹ a pravidel X → α | ε).",
+      "number": 21,
+      "id": "10-21"
+    },
+    {
+      "type": "input",
+      "text": "Jakou operací nad jazyky odpovídá EBNF zápis {α} (složené závorky bez mezí)?",
+      "hint": "jednoslovný název operace (např. iterace)",
+      "answer": "iterace",
+      "accept": ["iterace", "kleeneho iterace", "opakování", "opakovani"],
+      "solution": "Složené závorky {α} v EBNF vyjadřují iteraci α* (libovolný počet opakování včetně nuly; odpovídá BKG pravidlům X → αX | ε).",
+      "number": 22,
+      "id": "10-22"
+    },
+    {
+      "type": "input",
+      "reveal": true,
+      "text": "Porovnej syntaktickou analýzu SHORA (top-down) a ZDOLA (bottom-up) podle 6 hledisek: směr stavby stromu, použitá derivace, počáteční obsah zásobníku, koncový obsah zásobníku při přijetí, dvě operace analyzátoru a odpovídající deterministická třída gramatik.",
+      "solution": "• Stavba stromu: shora = od kořene k listům; zdola = od listů ke kořeni.\n• Derivace / výstup: shora = levá derivace (levý rozbor); zdola = pravá derivace pozpátku (pravý rozbor).\n• Zásobník na začátku: shora = počáteční neterminál S (vrchol vlevo); zdola = prázdný ε (vrchol vpravo).\n• Zásobník při přijetí: shora = prázdný ε; zdola = počáteční neterminál S.\n• Operace: shora = rozvinutí (expanze) a srovnání (krácení); zdola = přesun (shift) a redukce (reduce).\n• Deterministická třída: shora = LL(1) gramatiky (bez levé rekurze); zdola = LR(0) gramatiky.",
+      "number": 23,
+      "id": "10-23"
+    },
+    {
+      "type": "input",
+      "reveal": true,
+      "text": "Dokaž pomocí Nerodovy věty (Chytil Příklad 1.3.6), že jazyk L = {0ⁿ1ⁿ; n ≥ 1} není rozpoznatelný žádným konečným automatem (L ∉ F).",
+      "solution": "1. Pro spor předpokládejme L ∈ F. Podle Nerodovy věty existuje pravá kongruence ~ na {0, 1}* konečného indexu n₀ taková, že L je sjednocením některých jejích tříd.\n2. Uvažujme n₀ + 1 slov 0¹, 0², …, 0^(n₀+1). Podle Dirichletova principu musí alespoň dvě různá slova 0ⁱ a 0ʲ (1 ≤ i < j) padnout do téže třídy: 0ⁱ ~ 0ʲ.\n3. Protože ~ je pravá kongruence, připojíme zprava stejné slovo 1ⁱ a dostaneme 0ⁱ1ⁱ ~ 0ʲ1ⁱ.\n4. Obě slova tedy leží v téže třídě, takže buď obě patří do L, nebo žádné. Jenže 0ⁱ1ⁱ ∈ L a zároveň 0ʲ1ⁱ ∉ L (protože i ≠ j) — spor.\n5. Závěr: L = {0ⁿ1ⁿ; n ≥ 1} ∉ F.",
+      "number": 24,
+      "id": "10-24"
+    }
+  ]
+}
