@@ -40,8 +40,12 @@
         "body": "Spolehlivá metoda hledání kořene na $[a, b]$ při $f(a)\\cdot f(b) < 0$. Konverguje lineárně (1 bit za krok) s jistotou z Bolzanovy věty."
       },
       {
-        "term": "Regula falsi",
-        "body": "Ohraničená metoda sečen: nahrazuje graf sečnou mezi kraji s opačnými znaménky. Konvergence je zaručena, ale jeden kraj může uvíznout."
+        "term": "Metoda regula falsi",
+        "body": "Ohraničená metoda sečen: nahrazuje graf sečnou mezi kraji s opačnými znaménky $f(a)\\cdot f(b) < 0$. Konvergence je zaručena, ale při jednostranném uvíznutí platí $b_i - a_i \\not\\to 0$ — iteraci proto ukončujte podle $|f(x_k)| \\le \\delta$ nebo $|x_k - x_{k-1}| \\le \\varepsilon$."
+      },
+      {
+        "term": "Metoda sečen",
+        "body": "Otevřená iterační metoda bez potřeby derivace využívající vždy dva poslední odhady $x_k, x_{k-1}$; pro jednoduché kořeny má superlineární řád konvergence $\\varphi \\approx 1{,}618$, ale na rozdíl od bisekce a regula falsi může divergovat."
       },
       {
         "term": "Metoda prostých iterací",
@@ -118,12 +122,40 @@
       {
         "term": "Rungeho fenomén",
         "body": "Silné kmitání interpolačního polynomu vysokého stupně u krajů intervalu na ekvidistantních uzlech. Řeší se po částech interpolací nebo Čebyševovými uzly."
+      },
+      {
+        "term": "Vandermondova matice",
+        "body": "Čtvercová matice soustavy $V_{ij} = x_i^j$ pro přímý výpočet koeficientů interpolačního polynomu $a_0 + a_1 x + \\dots + a_n x^n$; pro vyšší stupeň $n$ či blízké uzly je silně špatně podmíněná."
+      },
+      {
+        "term": "Poměrné diference",
+        "body": "Rekurentně definované koeficienty $f[x_i, \\dots, x_{i+k}] = \\frac{f[x_{i+1}, \\dots, x_{i+k}] - f[x_i, \\dots, x_{i+k-1}]}{x_{i+k} - x_i}$ tvořící bázi Newtonova interpolačního polynomu a umožňující inkrementální přidávání uzlů."
       }
     ],
     "04b-aproximace-mnc": [
       {
         "term": "Metoda nejmenších čtverců (MNC)",
         "body": "Aproximace zašuměných dat minimalizující součet čtverců svislých odchylek řešením normálních rovnic $A^T A \\vec{c} = A^T \\vec{y}$ (příp. přes QR/SVD)."
+      },
+      {
+        "term": "Normální soustava MNC",
+        "body": "Sestavením matice plánu $A$ (řádek $i$ obsahuje hodnoty bázových funkcí $\\psi_0(x_i), \\dots, \\psi_p(x_i)$) a položením parciálních derivací $\\frac{\\partial S}{\\partial c_k} = 0$ vznikne lineární soustava $A^T A \\vec{c} = A^T \\vec{y}$."
+      },
+      {
+        "term": "QR rozklad",
+        "body": "Rozklad matice plánu $A = QR$ vede na soustavu $R\\vec{c} = Q^T \\vec{y}$; vyhýbá se násobení $A^T A$, při němž se číslo podmíněnosti umocňuje na druhou ($\\kappa(A^T A) = \\kappa(A)^2$)."
+      },
+      {
+        "term": "Linearizace nelineárních modelů",
+        "body": "Převod vybraných nelineárních závislostí na lineární MNC transformací souřadnic, např. $y = a e^{bx} \\implies \\ln y = \\ln a + bx$ či $y = a x^b \\implies \\ln y = \\ln a + b \\ln x$ (pozor: minimalizuje se chyba v transformovaných souřadnicích a po fitu je nutné dopočítat $a = e^{\\tilde{a}}$)."
+      },
+      {
+        "term": "Přeučení (overfitting)",
+        "body": "Proložení $m$ měřených bodů polynomem stupně $m - 1$ přejde z aproximace v přesnou interpolaci se všemi riziky kopírování šumu."
+      },
+      {
+        "term": "Nelineární regrese (MNC)",
+        "body": "Přímá minimalizace součtu čtverců odchylek $S(\\theta) = \\sum (y_i - f(x_i; \\theta))^2$ v původních souřadnicích u modelů nelineárních v parametrech (např. Langmuirova izoterma $a(p) = a_m \\frac{bp}{1+bp}$) pomocí mřížkového hledání nebo iteračních metod."
       }
     ],
     "04c-derivovani-integrace": [
@@ -138,12 +170,44 @@
       {
         "term": "Rombergova kvadratura",
         "body": "Kombinace složeného lichoběžníkového pravidla s Richardsonovou extrapolací $R_{k,j} = \\frac{4^j R_{k,j-1} - R_{k-1,j-1}}{4^j - 1}$, postupně rušící chyby $O(h^2), O(h^4), O(h^6), \\dots$"
+      },
+      {
+        "term": "Dvojný přepočet a Richardsonova extrapolace",
+        "body": "Odhad přesnější hodnoty integrálu z výpočtů na krocích $2h$ a $h$: u metody řádu $p$ eliminuje hlavní člen chyby vztah $I_1(h) = I(h) + \\frac{I(h) - I(2h)}{2^p - 1}$."
+      },
+      {
+        "term": "Složené obdélníkové (midpoint) pravidlo",
+        "body": "Kvadraturní vzorec $M_n = h\\sum_{i=1}^{n} f(a + (i - 0{,}5)h)$ vyhodnocující funkci pouze ve středech podintervalů; má chybu $O(h^2)$, je přesný pro lineární funkce a nevyžaduje hodnoty na krajích $[a, b]$."
       }
     ],
     "04d-odr": [
       {
-        "term": "Eulerova metoda, Heun (RK2) a RK4",
-        "body": "Jednokrokové metody pro ODR $y' = f(x, y)$: explicitní Euler má globální chybu $O(h)$, Heunova metoda (RK2) má $O(h^2)$ a klasická Runge–Kutta 4. řádu (RK4) má chybu $O(h^4)$."
+        "term": "Cauchyova počáteční úloha",
+        "body": "Úloha pro obyčejnou diferenciální rovnici $y'(x) = f(x, y(x))$ se zadanou počáteční podmínkou $y(x_0) = y_0$; řešení se krokují vpřed po síti $x_{k+1} = x_k + h$."
+      },
+      {
+        "term": "Lokální vs. globální chyba",
+        "body": "Lokální chyba vznikne v jednom kroku (za předpokladu přesného vstupu) a pro metodu řádu $p$ je $O(h^{p+1})$. Kumulací přes $n = \\frac{b-a}{h}$ kroků na intervalu $[a, b]$ vzniká globální chyba $O(h^p)$."
+      },
+      {
+        "term": "Explicitní Eulerova metoda",
+        "body": "Jednokroková metoda $y_{k+1} = y_k + h\\,f(x_k, y_k)$ s 1 vyhodnocením $f$ na krok. Má globální chybu $O(h)$ a na testovací rovnici $y' = \\lambda y$ ($\\lambda < 0$) je stabilní pouze při $|1 + h\\lambda| \\le 1$ ($h \\le \\frac{2}{|\\lambda|}$)."
+      },
+      {
+        "term": "Heunova metoda (RK2)",
+        "body": "Jednokroková dvoustupňová metoda 2. řádu: $k_1 = f(x_k, y_k)$, $k_2 = f(x_k + h, y_k + h k_1)$, $y_{k+1} = y_k + \\frac{h}{2}(k_1 + k_2)$. Průměruje sklon na začátku a v predikovaném konci kroku a má globální chybu $O(h^2)$."
+      },
+      {
+        "term": "Středová metoda (Euler IIa)",
+        "body": "Jednokroková metoda RK2 řádu $O(h^2)$ počítající nejprve odhad v polovině kroku $(x_k + \\frac{h}{2},\\, y_k + \\frac{h}{2}f(x_k, y_k))$ a z jeho směrnice krok $y_{k+1} = y_k + h\\,f(x_k + \\frac{h}{2},\\, y_k + \\frac{h}{2}f(x_k, y_k))$."
+      },
+      {
+        "term": "Runge–Kutta 4. řádu (RK4)",
+        "body": "Klasická jednokroková metoda se 4 vyhodnoceními $f$ za krok s vahami $(1, 2, 2, 1)/6$: $y_{k+1} = y_k + \\frac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4)$, kde $k_3$ využívá $k_2$ a $k_4$ se počítá v $x_k + h$ s $k_3$. Dosahuje globální chyby $O(h^4)$."
+      },
+      {
+        "term": "Tuhé (stiff) rovnice",
+        "body": "Diferenciální rovnice, u nichž explicitní metody (např. explicitní Euler při $h > \\frac{2}{|\\lambda|}$) ztrácejí stabilitu a rozkmitají se; vyžadují nepodmíněně stabilní implicitní metody."
       }
     ],
     "05-r-code-tasks": [

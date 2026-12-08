@@ -222,10 +222,10 @@ def test_real_catalog_subjects_valid_html5(
             "Vicher, M.",
             "VONDRÁK, V.",
             "KUBEN, J.",
-            "vicher_nm1.pdf",
+            "okruhy.pdf",
             "FINALNI_VERZE_CD.pdf",
-            "script_num.pdf",
-            "nm.pdf",
+            "nmFelcman.pdf",
+            "NewtonHorner.pdf",
             "NUMER.PDF",
             "/predmet/num/teorie",
         ):
@@ -380,7 +380,7 @@ def test_real_catalog_subjects_valid_html5(
         r_code_q = tc.get("/api/num/questions?mode=practice&type=code_task&limit=50")
         assert r_code_q.status_code == 200
         q_list = r_code_q.json().get("questions", [])
-        assert len(q_list) == 15
+        assert len(q_list) == 27
         for item in q_list:
             assert "solution_code" not in item
             assert "hidden_tests" not in item

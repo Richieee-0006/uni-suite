@@ -36,7 +36,7 @@
         {
           "name": "Regula falsi a metoda sečen",
           "latex": "x_{k+1} = x_k - f(x_k)\\frac{x_k - x_{k-1}}{f(x_k) - f(x_{k-1})}",
-          "note": "Bez derivace; regula falsi hlídá změnu znaménka, metoda sečen má řád $\\varphi \\approx 1{,}618$."
+          "note": "Bez derivace; regula falsi hlídá změnu znaménka, ale při jednostranném uvíznutí platí $b_i - a_i \\not\\to 0$ (ukončujte podle $|f(x_i)| \\le \\delta$ či $|x_k - x_{k-1}| \\le \\varepsilon$). Metoda sečen má řád $\\varphi \\approx 1{,}618$, ale může divergovat."
         },
         {
           "name": "Prosté iterace (Banachova podmínka)",
@@ -106,7 +106,7 @@
         {
           "name": "Dopředná a centrální diference",
           "latex": "f'(x) \\approx \\frac{f(x+h)-f(x)}{h} + O(h), \\qquad f'(x) \\approx \\frac{f(x+h)-f(x-h)}{2h} + O(h^2)",
-          "note": "Centrální diference ruší člen $h^2 f''(x)$ a má optimální krok $h \\approx \\varepsilon_M^{1/3}$."
+          "note": "Centrální diference ruší sudé členy Taylorova rozvoje: přesný zbytek 1. diference je $-\\frac{h^2}{6}f'''(\\xi)$ (pro 2. diferenci $-\\frac{h^2}{12}f^{(4)}(\\xi)$); optimální krok je $h \\approx \\varepsilon_M^{1/3}$."
         },
         {
           "name": "Složené lichoběžníkové pravidlo",
@@ -116,7 +116,7 @@
         {
           "name": "Složené Simpsonovo pravidlo",
           "latex": "S_n = \\frac{h}{3}\\left(f(x_0) + 4\\sum_{i\\text{ lichá}} f(x_i) + 2\\sum_{i\\text{ sudá}} f(x_i) + f(x_n)\\right), \\qquad E_S = O(h^4)",
-          "note": "Vyžaduje sudé $n$; přesné pro polynomy až do 3. stupně!"
+          "note": "Vyžaduje sudé $n$; přesné pro polynomy až do 3. stupně s přesným zbytkem $-\\frac{b-a}{180}h^4 f^{(4)}(\\xi)$."
         },
         {
           "name": "Rombergova kvadratura (Richardsonova extrapolace)",
@@ -127,6 +127,11 @@
           "name": "Gaussova 2bodová kvadratura a transformace na [−1, 1]",
           "latex": "\\int_a^b f(x)\\,dx = \\frac{b-a}{2}\\int_{-1}^{1} f\\!\\left(\\frac{b-a}{2}t + \\frac{a+b}{2}\\right)dt \\approx \\frac{b-a}{2}\\left[f(x_1) + f(x_2)\\right]",
           "note": "Uzly na $[-1, 1]$ jsou $t_{1,2} = \\pm 1/\\sqrt{3}$ s vahami $w_1 = w_2 = 1$; přesné pro polynomy do st. $2n-1 = 3$."
+        },
+        {
+          "name": "Gaussova 3bodová kvadratura na [−1, 1]",
+          "latex": "\\int_{-1}^{1} g(t)\\,dt \\approx \\frac{5}{9}g\\!\\left(-\\sqrt{\\frac{3}{5}}\\right) + \\frac{8}{9}g(0) + \\frac{5}{9}g\\!\\left(\\sqrt{\\frac{3}{5}}\\right)",
+          "note": "Uzly $t_{1,3} = \\pm\\sqrt{3/5}$, $t_2 = 0$ s vahami $(\\frac{5}{9}, \\frac{8}{9}, \\frac{5}{9})$; přesné pro polynomy až do stupně $2n - 1 = 5$."
         }
       ]
     },
@@ -142,6 +147,11 @@
           "name": "Heunova metoda (RK2)",
           "latex": "k_1 = f(x_k, y_k), \\quad k_2 = f(x_k + h, y_k + h k_1), \\quad y_{k+1} = y_k + \\frac{h}{2}(k_1 + k_2)",
           "note": "Jednokroková metoda řádu $O(h^2)$ (prediktor–korektor s průměrem sklonů)."
+        },
+        {
+          "name": "Středová metoda (Euler IIa / RK2)",
+          "latex": "y_{k+1} = y_k + h\\,f\\!\\left(x_k + \\frac{h}{2},\\; y_k + \\frac{h}{2}f(x_k, y_k)\\right)",
+          "note": "Jednokroková metoda řádu $O(h^2)$ využívající odhad sklonu v polovině kroku."
         },
         {
           "name": "Runge–Kutta 4. řádu (RK4)",
