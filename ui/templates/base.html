@@ -3,7 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+{%- set _prefs = prefs or {} %}
+{%- set _theme = _prefs.get('theme', 'graphite') %}
+{%- if _theme == 'light' %}
+  <meta name="theme-color" content="#f5f6f8">
+{%- elif _theme == 'amoled' %}
+  <meta name="theme-color" content="#000000">
+{%- elif _theme == 'catppuccin' %}
+  <meta name="theme-color" content="#1e1e2e">
+{%- elif _theme == 'auto' %}
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f6f8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121315">
+{%- else %}
   <meta name="theme-color" content="#121315">
+{%- endif %}
   <meta name="csrf-token" content="{{ csrf_token or '' }}">
   <title>{{ page_title or (site.title if site else 'UNI Suite') }}</title>
   <link rel="icon" type="image/svg+xml" href="/static/icon.svg">
@@ -17,8 +30,6 @@
 </head>
 <body>
 {%- set _site = site or {'title': 'UNI Suite', 'domain': 'uni.rutterle.eu', 'subtitle': 'Neoficiální studentská studijní platforma a sandbox'} %}
-{%- set _prefs = prefs or {} %}
-{%- set _theme = _prefs.get('theme', 'graphite') %}
 {%- set _accent = _prefs.get('accent', 'sky') %}
 {%- set _density = _prefs.get('density', 'default') %}
 {%- set _font_scale = _prefs.get('font_scale', 100) %}
@@ -686,13 +697,13 @@
     'user': {'username': user.username, 'is_authenticated': user.is_authenticated} if user else None,
     'prefs': _prefs
   } | tojson }}{% endblock %}</script>
-  <script src="/static/js/dom.js" defer></script>
-  <script src="/static/js/nav_drawer.js" defer></script>
-  <script src="/static/js/customizer.js" defer></script>
-  <script src="/static/js/cmd_palette.js" defer></script>
-  <script src="/static/js/scratchpad.js" defer></script>
-  <script src="/static/js/feedback.js" defer></script>
-  <script src="/static/js/portal.js" defer></script>
+  <script src="/static/js/dom.js?v={{ asset_v or '1' }}" defer></script>
+  <script src="/static/js/nav_drawer.js?v={{ asset_v or '1' }}" defer></script>
+  <script src="/static/js/customizer.js?v={{ asset_v or '1' }}" defer></script>
+  <script src="/static/js/cmd_palette.js?v={{ asset_v or '1' }}" defer></script>
+  <script src="/static/js/scratchpad.js?v={{ asset_v or '1' }}" defer></script>
+  <script src="/static/js/feedback.js?v={{ asset_v or '1' }}" defer></script>
+  <script src="/static/js/portal.js?v={{ asset_v or '1' }}" defer></script>
 {%- block extra_scripts %}{% endblock %}
 </body>
 </html>

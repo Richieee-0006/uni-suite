@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -38,6 +39,39 @@ def _run_html_validate(files: list[str]) -> None:
     assert proc.returncode == 0, f"html-validate errors:\n{proc.stdout}\n{proc.stderr}"
 
 
+def _assert_versioned_static_assets(html: str, label: str) -> None:
+    urls = re.findall(r'(?:src|href)="(/static/(?:css|js)/[^"]+)"', html)
+    assert urls, f"Expected /static/css or /static/js assets in {label}"
+    for url in urls:
+        assert "?v=" in url, f"Unversioned static asset {url} in {label}"
+
+
+def _assert_nav_rail_aria_current(
+    html: str, label: str, *, expected: int | None = None
+) -> None:
+    match = re.search(r'<aside id="nav-rail"[^>]*>.*?</aside>', html, re.DOTALL)
+    assert match is not None, f"Missing #nav-rail in {label}"
+    count = match.group(0).count('aria-current="page"')
+    assert count <= 1, (
+        f"Duplicate aria-current='page' ({count}) in #nav-rail of {label}"
+    )
+    if expected is not None:
+        assert count == expected, (
+            f"Expected {expected} aria-current='page' in #nav-rail "
+            f"of {label}, got {count}"
+        )
+
+
+def test_quizz_css_renamed_on_disk() -> None:
+    css_dir = BASE_DIR / "ui" / "public" / "css"
+    assert (css_dir / "quizz.css").is_file(), (
+        "Expected ui/public/css/quizz.css on disk"
+    )
+    assert not (css_dir / "engine.css").exists(), (
+        "Legacy ui/public/css/engine.css must not exist"
+    )
+
+
 def test_rendered_ssr_pages_valid_html5_and_zero_leakage(
     client: TestClient, isolated_env: dict[str, Any], tmp_path: Path
 ) -> None:
@@ -54,12 +88,26 @@ def test_rendered_ssr_pages_valid_html5_and_zero_leakage(
         resp = client.get(route)
         assert resp.status_code == 200, f"{route} returned {resp.status_code}"
         html = resp.text
+        assert html.startswith("<!DOCTYPE html>"), (
+            f"Leading whitespace before DOCTYPE on {route}"
+        )
         lowered = html.lower()
-        assert "<!doctype html>" in lowered
+        assert '<meta name="theme-color"' in lowered, (
+            f"Missing theme-color meta on {route}"
+        )
+        _assert_versioned_static_assets(html, route)
+        _assert_nav_rail_aria_current(
+            html,
+            route,
+            expected=0 if route in {"/login", "/register"} else 1,
+        )
+        assert "engine.css" not in lowered, f"Stale engine.css ref on {route}"
         assert "/admin" not in lowered, f"Leaked /admin on {route}"
         assert "obsidian" not in lowered, f"Leaked obsidian on {route}"
         assert "draft_secret" not in lowered, f"Leaked draft subject on {route}"
-        assert str(Path.home()).lower() not in lowered, f"Leaked personal path on {route}"
+        assert str(Path.home()).lower() not in lowered, (
+            f"Leaked personal path on {route}"
+        )
         assert "c:\\users\\" not in lowered, f"Leaked Windows path on {route}"
         assert "onclick=" not in lowered, f"Inline onclick on {route}"
         assert 'style="' not in lowered, f"Inline style= on {route}"
@@ -83,6 +131,16 @@ def test_rendered_ssr_pages_valid_html5_and_zero_leakage(
     assert r_login.status_code == 303
     resp_admin = client.get("/admin")
     assert resp_admin.status_code == 200
+    assert resp_admin.text.startswith("<!DOCTYPE html>"), (
+        "Leading whitespace before DOCTYPE on /admin"
+    )
+    assert '<meta name="theme-color"' in resp_admin.text.lower()
+    _assert_versioned_static_assets(resp_admin.text, "/admin")
+    assert (
+        "?v=" in resp_admin.text
+        and "admin.css?v=" in resp_admin.text
+        and "admin.js?v=" in resp_admin.text
+    )
     admin_out = tmp_path / "admin.html"
     admin_out.write_text(resp_admin.text, encoding="utf-8")
     written.append(str(admin_out))
@@ -116,13 +174,48 @@ def test_real_catalog_subjects_valid_html5(
         for fname, route in routes.items():
             resp = tc.get(route)
             assert resp.status_code == 200, f"{route} returned {resp.status_code}"
+            assert resp.text.startswith("<!DOCTYPE html>"), (
+                f"Leading whitespace before DOCTYPE on {route}"
+            )
             assert "obsidian" not in resp.text.lower()
+            if fname != "real_tzi_automat.html":
+                _assert_versioned_static_assets(resp.text, route)
+                _assert_nav_rail_aria_current(resp.text, route, expected=1)
+            # Note: M4 owns ui/templates/tzi_automat.html; keep engine.css check
+            # scoped to M2/M5 pages until M4 lands.
+            if fname in {
+                "real_num.html",
+                "real_num_code.html",
+                "real_num_teorie.html",
+                "real_pas.html",
+                "real_pas_code.html",
+                "real_pas_teorie.html",
+                "real_tzi.html",
+                "real_tzi_teorie.html",
+                "real_tzi_gramatika.html",
+            }:
+                assert "/static/css/quizz.css?v=" in resp.text, (
+                    f"Missing quizz.css?v= on {route}"
+                )
+                assert "engine.css" not in resp.text.lower(), (
+                    f"Stale engine.css ref on {route}"
+                )
             out = tmp_path / fname
             out.write_text(resp.text, encoding="utf-8")
             written.append(str(out))
 
+        # Verify neutral sandbox SSR on /predmet/pas/code
+        # (no NUM trapezoid / Faze 2 leakage)
+        pas_code_html = (tmp_path / "real_pas_code.html").read_text(encoding="utf-8")
+        assert "Faze 2" not in pas_code_html
+        assert "trapezoid" not in pas_code_html
+        assert "tab-strip-wrap" in pas_code_html
+
         # Verify official KI/NUM syllabus & dual R/Python sandbox non-leakage
         num_html = (tmp_path / "real_num.html").read_text(encoding="utf-8")
+        assert "Všechny okruhy" in num_html
+        assert 'data-filter-type="multi_step"' in num_html
+        assert 'data-filter-type="generated"' in num_html
         for token in (
             "Praktický test",
             "Rombergova kvadratura",
@@ -139,7 +232,9 @@ def test_real_catalog_subjects_valid_html5(
             assert token in num_html, f"Missing NUM syllabus content: {token}"
 
         # Verify NUM & PAS structured theory pages & PAS syllabus
-        num_theory_html = (tmp_path / "real_num_teorie.html").read_text(encoding="utf-8")
+        num_theory_html = (tmp_path / "real_num_teorie.html").read_text(
+            encoding="utf-8"
+        )
         for token in (
             "Katastrofické krácení",
             "Newtonova metoda tečen",
@@ -161,9 +256,14 @@ def test_real_catalog_subjects_valid_html5(
 
         pas_html = (tmp_path / "real_pas.html").read_text(encoding="utf-8")
         assert "Okruh I" in pas_html
+        assert "Všechny okruhy" in pas_html
+        assert 'data-filter-type="multi_step"' in pas_html
+        assert 'data-filter-type="generated"' in pas_html
         assert "/predmet/pas/teorie" in pas_html
 
-        pas_theory_html = (tmp_path / "real_pas_teorie.html").read_text(encoding="utf-8")
+        pas_theory_html = (tmp_path / "real_pas_teorie.html").read_text(
+            encoding="utf-8"
+        )
         for token in (
             "Sturgesovo a Scottovo pravidlo",
             "Jádrový odhad hustoty",
@@ -246,6 +346,10 @@ def test_real_catalog_subjects_valid_html5(
             assert token in tzi_html, f"Missing TZI syllabus/tool content: {token}"
         assert "/predmet/tzi/code" not in tzi_html
         assert "KUŘIL" not in tzi_html.upper()
+        assert "Všechny okruhy" in tzi_html
+        assert "Otevřít plný Návrhář automatů" in tzi_html
+        assert 'data-filter-type="input_exact"' in tzi_html
+        assert 'data-filter-type="input_numeric"' not in tzi_html
 
         tzi_theory_html = (tmp_path / "real_tzi_teorie.html").read_text(
             encoding="utf-8"

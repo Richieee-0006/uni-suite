@@ -11,7 +11,7 @@
 
 {%- block extra_head %}
   <link rel="stylesheet" href="/static/vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="/static/css/engine.css?v={{ asset_v or '1' }}">
+  <link rel="stylesheet" href="/static/css/quizz.css?v={{ asset_v or '1' }}">
 {%- endblock %}
 
 {%- block rail_content %}
@@ -106,7 +106,7 @@
 {%- for item in (subjects or []) %}
 {%- set is_ext = item.kind == 'external' and item.url %}
                 <li>
-                  <a href="{{ item.url if is_ext else '/predmet/' ~ item.slug ~ '/teorie' }}" class="rail-item"{% if is_ext %} target="_blank" rel="noopener noreferrer"{% endif %}{% if item.slug == _subj.slug %} aria-current="page"{% endif %}>
+                  <a href="{{ item.url if is_ext else '/predmet/' ~ item.slug ~ '/teorie' }}" class="rail-item{{ ' is-active' if item.slug == _subj.slug else '' }}"{% if is_ext %} target="_blank" rel="noopener noreferrer"{% endif %}>
                     <span class="status-dot {{ 'status-dot-info' if item.slug == _subj.slug else ('status-dot-active' if item.status == 'active' else 'status-dot-preparing') }}" aria-hidden="true"></span>
                     <span class="rail-subject-code">{{ item.short or item.code }}</span>
                     <span class="rail-subject-title">{{ item.title }}</span>

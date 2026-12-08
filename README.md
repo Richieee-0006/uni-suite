@@ -4,9 +4,9 @@ Neoficiální studentská studijní platforma a sandbox pro procvičování vyso
 
 ## Předměty
 
-- **NUM** — Numerické metody (parametrizované úlohy, tahák, vzorce, Python/R sandbox)
-- **PAS** — Pravděpodobnost a statistika (distribuční tabulky, generátor příkladů, vzorce)
-- **TZI** — Teoretické základy informatiky (banky otázek, doplňovačky, glosář, automaty)
+- **NUM** — Numerické metody (parametrizované úlohy, teorie, tahák, vzorce, R/Python sandbox)
+- **PAS** — Pravděpodobnost a statistika (distribuční tabulky, teorie, generátor příkladů, vzorce, R sandbox)
+- **TZI** — Teoretické základy informatiky (banky otázek, doplňovačky, teorie, glosář, automaty, gramatiky)
 
 ## Co platforma umí
 
