@@ -360,8 +360,8 @@
         {
           "name": "Stejné 3 skupiny: ANOVA p-hodnota velmi malá (< 0.0001)",
           "code": "anova_summary(c(10, 11, 12, 20, 21, 22, 30, 31, 32), c('A','A','A','B','B','B','C','C','C'))$p_value",
-          "expected": 9.811e-07,
-          "tolerance": 1e-5
+          "expected": 9.7059015e-07,
+          "tolerance": 1e-7
         },
         {
           "name": "Shodné průměry napříč skupinami -> F = 0",

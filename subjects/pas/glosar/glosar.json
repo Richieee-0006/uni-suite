@@ -14,6 +14,10 @@
         "body": "Obrácení podmínky: $P(A \\mid B) = \\frac{P(B \\mid A)P(A)}{P(B)}$. U vzácných jevů varuje před převahou falešných poplachů."
       },
       {
+        "term": "Senzitivita a specificita testu",
+        "body": "Senzitivita = $P(\\text{test +} \\mid \\text{nemocný})$, specificita = $P(\\text{test -} \\mid \\text{zdravý})$; pravděpodobnost nemoci při pozitivním testu určí Bayesova věta."
+      },
+      {
         "term": "Průměr, medián a IQR",
         "body": "Průměr $\\bar{x}$ je citlivý na odlehlé hodnoty; medián ($Q_2$) a mezikvartilové rozpětí $\\text{IQR} = Q_3 - Q_1$ jsou robustní."
       },
@@ -44,12 +48,20 @@
         "body": "Gaussova křivka určená střední hodnotou $\\mu$ a rozptylem $\\sigma^2$. Pozor: R funkce `pnorm`/`qnorm` berou $\\sigma = \\sqrt{\\sigma^2}$!"
       },
       {
-        "term": "Studentovo rozdělení t_ν",
+        "term": "Studentovo rozdělení $t_\\nu$",
         "body": "Symetrické rozdělení s těžšími chvosty než $N(0, 1)$, vznikající při nahrazení neznámého $\\sigma$ výběrovou odchylkou $s$ ($\\nu = n - 1$)."
       },
       {
         "term": "Centrální limitní věta (CLV)",
         "body": "Výběrový průměr $\\bar{X}$ ze $n$ nezávislých měření se pro větší $n$ chová přibližně jako $N(\\mu, \\sigma^2 / n)$."
+      },
+      {
+        "term": "Hypergeometrické, geometrické a lognormální rozdělení",
+        "body": "Hypergeometrické (`dhyper`) modeluje výběr bez vracení, geometrické (`dgeom`) počet neúspěchů do 1. úspěchu, lognormální (`plnorm`) kladná šikmá data s $\\ln X \\sim N$."
+      },
+      {
+        "term": "Informační kritéria AIC a BIC",
+        "body": "$\\mathrm{AIC} = 2k - 2\\ln L$ a $\\mathrm{BIC} = k\\ln n - 2\\ln L$: porovnávají kvalitu modelů/rozdělení s penalizací za počet parametrů $k$ (nižší hodnota je lepší)."
       }
     ],
     "03-odhady-a-intervaly-spolehlivosti": [
@@ -59,7 +71,7 @@
       },
       {
         "term": "Směrodatná chyba průměru (SE)",
-        "body": "Nejiskota odhadu průměru $\\text{SE} = s / \\sqrt{n}$. Zmenšení chyby na polovinu vyžaduje $4\\times$ větší vzorek."
+        "body": "Nejistota odhadu průměru $\\text{SE} = s / \\sqrt{n}$. Zmenšení chyby na polovinu vyžaduje $4\\times$ větší vzorek."
       },
       {
         "term": "Interval spolehlivosti (IS)",
@@ -94,18 +106,6 @@
       {
         "term": "Korelace a koeficient determinace R²",
         "body": "Pearsonův $r$ měří lineární vazbu, Spearmanův $\\rho$ monotónní vazbu; $R^2$ vyjadřuje podíl vysvětlené variability v lineární regresi."
-      },
-      {
-        "term": "Senzitivita a specificita testu",
-        "body": "Senzitivita = $P(\\text{test +} \\mid \\text{nemocný})$, specificita = $P(\\text{test -} \\mid \\text{zdravý})$; pravděpodobnost nemoci při pozitivním testu určí Bayesova věta."
-      },
-      {
-        "term": "Hypergeometrické, geometrické a lognormální rozdělení",
-        "body": "Hypergeometrické (`dhyper`) modeluje výběr bez vracení, geometrické (`dgeom`) počet neúspěchů do 1. úspěchu, lognormální (`plnorm`) kladná šikmá data s $\\ln X \\sim N$."
-      },
-      {
-        "term": "Informační kritéria AIC a BIC",
-        "body": "$\\mathrm{AIC} = 2k - 2\\ln L$ a $\\mathrm{BIC} = k\\ln n - 2\\ln L$: porovnávají kvalitu modelů/rozdělení s penalizací za počet parametrů $k$ (nižší hodnota je lepší)."
       },
       {
         "term": "Analýza rozptylu (ANOVA), Bartlett a Tukey HSD",

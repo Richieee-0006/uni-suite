@@ -161,7 +161,7 @@
         "Krok 2: Vydělte $n = 100$: $0{,}24 / 100 = 0{,}0024$.",
         "Vysvětlení: $\\sqrt{0{,}0024} \\approx 0{,}04899 \\approx 0{,}049$."
       ],
-      "explanation": "Směrodatná chyba výběrového podílu je $\\sqrt{\\frac{0{,}6 \\cdot 0{,}4}{100}} = \\sqrt{0{,}0024} \\approx 0{,}049$ (Walduv $95\\,\\%$ IS pak je $0{,}60 \\pm 1{,}96\\cdot 0{,}049 \\approx [0{,}504;\\; 0{,}696]$)."
+      "explanation": "Směrodatná chyba výběrového podílu je $\\sqrt{\\frac{0{,}6 \\cdot 0{,}4}{100}} = \\sqrt{0{,}0024} \\approx 0{,}049$ (Waldův $95\\,\\%$ IS pak je $0{,}60 \\pm 1{,}96\\cdot 0{,}049 \\approx [0{,}504;\\; 0{,}696]$)."
     },
     {
       "id": "pas-03-q09",
