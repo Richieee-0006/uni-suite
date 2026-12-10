@@ -995,13 +995,6 @@
       color: HighlightText;
     }
 
-    .grm-step-btn[aria-current="step"] .grm-tok-replaced,
-    .grm-step-btn[aria-current="step"] .grm-tok-inserted {
-      background-color: Canvas;
-      color: CanvasText;
-      border-color: HighlightText;
-    }
-
     .grm-type-badge,
     .grm-mini-tag,
     .grm-verdict,
@@ -1014,6 +1007,13 @@
 
     .grm-tok-inserted {
       text-decoration: underline;
+    }
+
+    .grm-step-btn[aria-current="step"] .grm-tok-replaced,
+    .grm-step-btn[aria-current="step"] .grm-tok-inserted {
+      background-color: Canvas;
+      color: CanvasText;
+      border-color: HighlightText;
     }
 
     .grm-svg-edge {
