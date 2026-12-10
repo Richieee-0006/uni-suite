@@ -190,9 +190,9 @@
 
               <nav class="theory-toc-mobile" aria-label="Rychlé skoky v teorii">
 {%- for ch in _chapters %}
-                <a href="#kapitola-{{ ch.id }}" class="theory-jump-pill" data-theory-jump="kapitola-{{ ch.id }}">
-                  <span class="mono">{{ '%02d' | format(loop.index) }}</span>
-                  <span>{{ ch.title }}</span>
+                <a href="#kapitola-{{ ch.id }}" class="theory-jump-pill" data-theory-jump="kapitola-{{ ch.id }}" title="{{ ch.title }}">
+                  <span class="mono theory-jump-idx">{{ '%02d' | format(loop.index) }}</span>
+                  <span class="theory-jump-label">{{ ch.title }}</span>
                 </a>
 {%- endfor %}
 {%- if _formulas %}
@@ -342,8 +342,8 @@
                       <a href="/predmet/{{ _subj.slug }}?mode=blocks&amp;topic={{ ch.topic_id | urlencode }}" class="btn btn-secondary btn-sm">
                         Procvičit tento okruh →
                       </a>
-                      <a href="/predmet/{{ _subj.slug }}?mode=study_then_test&amp;topic={{ ch.topic_id | urlencode }}" class="btn btn-ghost btn-sm">
-                        Studuj, pak testuj
+                      <a href="/predmet/{{ _subj.slug }}?mode=study_then_test&amp;topic={{ ch.topic_id | urlencode }}" class="btn btn-secondary btn-sm">
+                        Studuj, pak testuj →
                       </a>
                     </div>
 {%- endif %}
