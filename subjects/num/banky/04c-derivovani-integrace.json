@@ -88,7 +88,7 @@
       "hints": [
         "Krok 1: Napište Taylorův rozvoj pro $f(x+h)$ a $f(x-h)$ do členu s $h^3$.",
         "Krok 2: Odečtěte oba rozvoje — členy s $f(x)$ a $\\frac{h^2}{2}f''(x)$ mají stejné znaménko, takže zmizí!",
-        "Vysvětlení: Po vydělení $2h$ zbývá první chybový člen $\\frac{h^2}{6}f'''(x) = O(h^2)$."
+        "Vysvětlení: Po vydělení $2h$ zbývá první chybový člen $-\\frac{h^2}{6}f'''(\\xi) = O(h^2)$."
       ],
       "explanation": "Symetrický rozdíl $f(x+h) - f(x-h)$ ruší kvadratický člen Taylorova rozvoje, čímž zvyšuje řád přesnosti numerické derivace z $O(h)$ na $O(h^2)$."
     },
@@ -141,7 +141,7 @@
         "Krok 2: Dosaďte do vzorce s $h^2 = 0{,}25$: $\\frac{3{,}375 - 2 + 0{,}125}{0{,}25}$.",
         "Vysvětlení: $\\frac{1{,}5}{0{,}25} = 6{,}0$ (shoduje se přesně s analytickou derivací $f''(x) = 6x$, protože chyba je $O(h^2 f^{(4)})$ a $f^{(4)} \\equiv 0$)."
       ],
-      "explanation": "Centrální diference pro 2. derivaci má chybu $\\frac{h^2}{12} f^{(4)}(\\xi) = O(h^2)$, takže pro kubiku $x^3$ je zcela přesná: $\\frac{3{,}375 - 2 + 0{,}125}{0{,}25} = 6$."
+      "explanation": "Centrální diference pro 2. derivaci má chybu $-\\frac{h^2}{12} f^{(4)}(\\xi) = O(h^2)$, takže pro kubiku $x^3$ je zcela přesná: $\\frac{3{,}375 - 2 + 0{,}125}{0{,}25} = 6$."
     },
     {
       "id": "num-06-q04",

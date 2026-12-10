@@ -12,9 +12,9 @@
 
 {%- block extra_head %}
   <link rel="stylesheet" href="/static/vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="/static/css/engine.css">
+  <link rel="stylesheet" href="/static/css/quizz.css?v={{ asset_v or '1' }}">
 {%- if _is_code or _has_sandbox %}
-  <link rel="stylesheet" href="/static/css/sandbox.css">
+  <link rel="stylesheet" href="/static/css/sandbox.css?v={{ asset_v or '1' }}">
 {%- endif %}
 {%- endblock %}
 
@@ -110,7 +110,7 @@
 {%- for item in (subjects or []) %}
 {%- set is_ext = item.kind == 'external' and item.url %}
                 <li>
-                  <a href="{{ item.url if is_ext else '/predmet/' ~ item.slug }}" class="rail-item"{% if is_ext %} target="_blank" rel="noopener noreferrer"{% endif %}{% if item.slug == _subj.slug %} aria-current="page"{% endif %}>
+                  <a href="{{ item.url if is_ext else '/predmet/' ~ item.slug }}" class="rail-item{{ ' is-active' if item.slug == _subj.slug else '' }}"{% if is_ext %} target="_blank" rel="noopener noreferrer"{% endif %}>
                     <span class="status-dot {{ 'status-dot-info' if item.slug == _subj.slug else ('status-dot-active' if item.status == 'active' else 'status-dot-preparing') }}" aria-hidden="true"></span>
                     <span class="rail-subject-code">{{ item.short or item.code }}</span>
                     <span class="rail-subject-title">{{ item.title }}</span>
@@ -183,35 +183,39 @@
           <button type="button" class="tab-pill" role="tab" aria-selected="false" data-sandbox-pane-tab="output">Výstup</button>
         </div>
 
+{%- set _sbx = _subj.get('sandbox') if _subj.get('sandbox') is mapping else {} %}
+{%- set _sbx_langs = _sbx.get('languages') or ['r'] %}
+{%- set _sbx_timeout_s = ((_sbx.get('timeout_ms') or 5000) // 1000) %}
+{%- set _sbx_primary = _sbx_langs[0] | lower %}
+{%- set _sbx_runtime_text = 'Pyodide WASM · izolováno' if _sbx_primary == 'python' else 'WebR WASM · izolováno' %}
+{%- set _sbx_filename = 'solution.py' if _sbx_primary == 'python' else 'solution.R' %}
         <section class="sandbox-shell" aria-label="Code Sandbox">
           <article class="card sandbox-pane" data-sandbox-pane="task" data-mobile-hidden="false">
             <div class="card-header">
               <span class="eyebrow">Zadání · {{ _subj.code }}</span>
               <span class="status-inline">
                 <span class="status-dot status-dot-active" aria-hidden="true"></span>
-                <span id="sandbox-runtime-label">WebR WASM · izolováno</span>
+                <span id="sandbox-runtime-label">{{ _sbx_runtime_text }}</span>
               </span>
             </div>
             <div id="sandbox-lang-picker" class="tab-strip" role="group" aria-label="Volba jazyka sandboxu" hidden></div>
-            <div id="sandbox-task-picker" class="tab-strip" role="group" aria-label="Výběr programovací úlohy"></div>
+            <div id="sandbox-task-picker" class="tab-strip tab-strip-wrap" role="group" aria-label="Výběr programovací úlohy"></div>
             <h2 id="sandbox-task-title">Interaktivní laboratoř</h2>
-            <p id="sandbox-task-desc" class="page-subtitle">Vyber cvičnou úlohu a ověř řešení v lokálním WASM sandboxu bez odesílání kódu na server.</p>
-            <section id="sandbox-task-formula" class="formula-box" tabindex="0" aria-label="Ukázkový vzorec">
-              I ≈ (h / 2) · [f(a) + 2 · Σ f(x_i) + f(b)]
-            </section>
+            <p id="sandbox-task-desc" class="page-subtitle">Načítám seznam úloh pro {{ _subj.code }} v lokálním WASM sandboxu…</p>
+            <section id="sandbox-task-formula" class="formula-box" tabindex="0" aria-label="Ukázkový vzorec" hidden></section>
             <details class="disclosure-box">
               <summary>Nápověda a vzorec</summary>
               <div id="sandbox-task-hints" class="disclosure-body">
-                <p>Rozděl interval na n podintervalů délky h = (b − a) / n, spočítej funkční hodnoty v uzlech a sečti krajní body s vahou 1 a vnitřní body s vahou 2.</p>
+                <p>Po načtení úlohy se zde zobrazí nápověda a postup.</p>
               </div>
             </details>
-            <p id="sandbox-meta-line" class="daily-meta">Jazyk: R (WebR) · Limit: 5 s · Síť: izolováno</p>
+            <p id="sandbox-meta-line" class="daily-meta">Jazyk: {% for l in _sbx_langs %}{{ 'R (WebR)' if l == 'r' else ('Python (Pyodide)' if l == 'python' else l) }}{{ ' / ' if not loop.last else '' }}{% endfor %} · Limit: {{ _sbx_timeout_s }} s · Síť: izolováno</p>
           </article>
 
           <div class="subject-col">
             <article class="card sandbox-pane" data-sandbox-pane="code" data-mobile-hidden="true">
               <div class="code-editor-header">
-                <h2 id="sandbox-filename" class="mono">solution.R</h2>
+                <h2 id="sandbox-filename" class="mono">{{ _sbx_filename }}</h2>
                 <div class="page-tools">
                   <button type="button" id="sandbox-reset-btn" class="btn btn-ghost btn-sm">Reset kódu</button>
                   <button type="button" id="sandbox-run-btn" class="btn btn-secondary btn-sm">Spustit kód</button>
@@ -220,19 +224,13 @@
               </div>
               <div id="code-editor-host" class="field">
                 <label for="code-textarea" class="visually-hidden">Editor kódu</label>
-                <textarea id="code-textarea" class="code-textarea" rows="10" spellcheck="false" autocapitalize="none" lang="en"># Pripraveno pro WebR WASM runner (Faze 2)
-trapezoid &lt;- function(f, a, b, n) {
-  h &lt;- (b - a) / n
-  x &lt;- seq(a, b, length.out = n + 1)
-  y &lt;- f(x)
-  (h / 2) * (y[1] + 2 * sum(y[2:n]) + y[n + 1])
-}
+                <textarea id="code-textarea" class="code-textarea" rows="10" spellcheck="false" autocapitalize="none" lang="en"># Načítám cvičnou úlohu pro sandbox…
 </textarea>
               </div>
             </article>
 
             <article class="card sandbox-pane" data-sandbox-pane="output" data-mobile-hidden="true">
-              <h3 class="visually-hidden">Výstup spuštění</h3>
+              <h2 class="visually-hidden">Výstup spuštění</h2>
               <div class="tab-strip" role="tablist" aria-label="Záložky výstupu">
                 <button type="button" class="tab-pill" role="tab" aria-selected="true" data-output-tab="tests">Testy</button>
                 <button type="button" class="tab-pill" role="tab" aria-selected="false" data-output-tab="console">Konzole</button>
@@ -272,6 +270,21 @@ trapezoid &lt;- function(f, a, b, n) {
               </div>
 {%- if _topics %}
               <ul class="topic-list">
+                <li class="topic-item">
+                  <button
+                    type="button"
+                    class="topic-row"
+                    data-topic-select=""
+                    data-topic-label="Všechny okruhy · {{ _subj.total_items or 0 }} otázek"
+                    aria-pressed="true"
+                  >
+                    <span class="topic-index">00</span>
+                    <span class="topic-title">Všechny okruhy</span>
+                    <span class="topic-meta">
+                      <span class="topic-count">{{ _subj.total_items or 0 }}</span>
+                    </span>
+                  </button>
+                </li>
 {%- for topic in _topics %}
 {%- set t_idx = '%02d' | format(loop.index) %}
 {%- set t_count = topic.count if topic.count is defined else (topic.question_count if topic.question_count is defined else 0) %}
@@ -282,7 +295,7 @@ trapezoid &lt;- function(f, a, b, n) {
                     class="topic-row"
                     data-topic-select="{{ topic.id or loop.index }}"
                     data-topic-label="Okruh {{ t_idx }} · {{ t_count }} otázek"
-                    aria-pressed="{{ 'true' if loop.first else 'false' }}"
+                    aria-pressed="false"
                   >
                     <span class="topic-index">{{ t_idx }}</span>
                     <span class="topic-title">{{ t_title }}</span>
@@ -327,20 +340,37 @@ trapezoid &lt;- function(f, a, b, n) {
           </div>
 
           <div class="subject-col">
+{%- set _engines = _subj.get('engines') or [] %}
+{%- set _generators = generators or [] %}
             <div class="tab-strip" role="group" aria-label="Filtr typu úloh">
               <button type="button" class="tab-pill" data-filter-type="all" aria-pressed="true">Vše</button>
+{%- if 'choice' in _engines %}
               <button type="button" class="tab-pill" data-filter-type="choice" aria-pressed="false">Teorie (A/B/C/D)</button>
+{%- endif %}
+{%- if 'input_numeric' in _engines %}
               <button type="button" class="tab-pill" data-filter-type="input_numeric" aria-pressed="false">Výpočty (ε)</button>
+{%- endif %}
+{%- if 'input_exact' in _engines %}
+              <button type="button" class="tab-pill" data-filter-type="input_exact" aria-pressed="false">Krátká odpověď</button>
+{%- endif %}
+{%- if 'recall' in _engines %}
               <button type="button" class="tab-pill" data-filter-type="recall" aria-pressed="false">Doplňovačka</button>
-{%- if _has_sandbox %}
+{%- endif %}
+{%- if 'multi_step' in _engines %}
+              <button type="button" class="tab-pill" data-filter-type="multi_step" aria-pressed="false">Vícekrokové</button>
+{%- endif %}
+{%- if _has_sandbox or 'code_task' in _engines %}
               <button type="button" class="tab-pill" data-filter-type="code_task" aria-pressed="false">Kód</button>
+{%- endif %}
+{%- if _generators %}
+              <button type="button" class="tab-pill" data-filter-type="generated" aria-pressed="false">Generované</button>
 {%- endif %}
             </div>
 
             <button type="button" id="start-practice-btn" class="cta-hero" data-start-mode="blocks">
               <span>
                 <span class="cta-hero-title">Pokračovat v procvičování</span>
-                <span id="subject-cta-sub" class="cta-hero-sub">{% if _topics %}Okruh 01 · {{ _topics[0].title or _topics[0].name }}{% else %}Režim po blocích ({{ _block_size }} otázek){% endif %}</span>
+                <span id="subject-cta-sub" class="cta-hero-sub">{% if _topics %}Všechny okruhy · {{ _subj.total_items or 0 }} otázek{% else %}Režim po blocích ({{ _block_size }} otázek){% endif %}</span>
               </span>
               <span aria-hidden="true">→</span>
             </button>
@@ -476,6 +506,12 @@ trapezoid &lt;- function(f, a, b, n) {
         <div id="mini-lab-host" data-lab-kind="{{ 'pas' if 'dist_tables' in _tools else 'num' }}"></div>
 {%- endif %}
 {%- if 'automata' in _tools %}
+        <article class="card" aria-label="Návrhář automatů">
+          <div class="card-header">
+            <h2>Rychlý simulátor automatů</h2>
+            <a href="/predmet/{{ _subj.slug }}/automat" class="btn btn-primary btn-sm">Otevřít plný Návrhář automatů →</a>
+          </div>
+        </article>
         <div id="automata-host"></div>
 {%- endif %}
 {%- endif %}
@@ -490,24 +526,24 @@ trapezoid &lt;- function(f, a, b, n) {
 
 {%- block extra_scripts %}
   <script src="/static/vendor/katex/katex.min.js" defer></script>
-  <script src="/static/js/engine/katex_render.js" defer></script>
-  <script src="/static/js/engine/hints.js" defer></script>
-  <script src="/static/js/engine/modes.js" defer></script>
-  <script src="/static/js/engine/renderers/choice.js" defer></script>
-  <script src="/static/js/engine/renderers/exact.js" defer></script>
-  <script src="/static/js/engine/renderers/numeric.js" defer></script>
-  <script src="/static/js/engine/renderers/recall.js" defer></script>
-  <script src="/static/js/engine/renderers/multi_step.js" defer></script>
-  <script src="/static/js/engine/renderers/code_lab.js" defer></script>
-  <script src="/static/js/engine/host.js" defer></script>
-  <script src="/static/js/tools/reference_drawer.js" defer></script>
+  <script src="/static/js/engine/katex_render.js?v={{ asset_v or '1' }}" defer></script>
+  <script src="/static/js/engine/hints.js?v={{ asset_v or '1' }}" defer></script>
+  <script src="/static/js/engine/modes.js?v={{ asset_v or '1' }}" defer></script>
+  <script src="/static/js/engine/renderers/choice.js?v={{ asset_v or '1' }}" defer></script>
+  <script src="/static/js/engine/renderers/exact.js?v={{ asset_v or '1' }}" defer></script>
+  <script src="/static/js/engine/renderers/numeric.js?v={{ asset_v or '1' }}" defer></script>
+  <script src="/static/js/engine/renderers/recall.js?v={{ asset_v or '1' }}" defer></script>
+  <script src="/static/js/engine/renderers/multi_step.js?v={{ asset_v or '1' }}" defer></script>
+  <script src="/static/js/engine/renderers/code_lab.js?v={{ asset_v or '1' }}" defer></script>
+  <script src="/static/js/engine/host.js?v={{ asset_v or '1' }}" defer></script>
+  <script src="/static/js/tools/reference_drawer.js?v={{ asset_v or '1' }}" defer></script>
 {%- if 'numeric_lab' in _tools or 'dist_tables' in _tools %}
-  <script src="/static/js/tools/mini_lab.js" defer></script>
+  <script src="/static/js/tools/mini_lab.js?v={{ asset_v or '1' }}" defer></script>
 {%- endif %}
 {%- if 'automata' in _tools %}
-  <script src="/static/js/tools/automata.js" defer></script>
+  <script src="/static/js/tools/automata.js?v={{ asset_v or '1' }}" defer></script>
 {%- endif %}
 {%- if _is_code or _has_sandbox %}
-  <script type="module" src="/static/js/sandbox/sandbox_page.js"></script>
+  <script type="module" src="/static/js/sandbox/sandbox_page.js?v={{ asset_v or '1' }}"></script>
 {%- endif %}
 {%- endblock %}

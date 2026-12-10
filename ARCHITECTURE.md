@@ -20,10 +20,10 @@ uni-suite/
 │   │   └── fsrs.py                # Native FSRS spaced repetition + Chybovník (error log & leech detection)
 │   ├── generators/                # Deterministic seeded parameterized problem generators (NUM, PAS)
 │   ├── verifiers/                 # choice, exact, numeric_eps, recall_lev1, code_sandbox
-│   ├── tools/                     # glossary, formulas, numeric_lab, dist_tables, automata
+│   ├── tools/                     # glossary, formulas, numeric_lab, dist_tables, automata, theory
 │   ├── sandbox/                   # Pluggable LanguageDriver (Tier 2 ephemeral Docker drivers: R, C# .NET)
 │   └── routers/
-│       ├── portal.py              # /, /predmet/{slug}, /predmet/{slug}/code, /api/portal, /api/search
+│       ├── portal.py              # /, /tzi, /predmet/{slug}[/code|/teorie|/automat|/gramatika], /api/{portal,subjects,search}, /health
 │       ├── auth.py                # /login, /register, /trial, POST /logout
 │       ├── preferences.py         # GET/PUT /api/preferences
 │       ├── study.py               # /api/{slug}/{sources,questions,verify,progress,fsrs,errors,drill,tools}
@@ -38,7 +38,7 @@ uni-suite/
 ├── ui/
 │   ├── templates/                 # Jinja2 auto-escaped HTML5 SSR templates (outside /static)
 │   ├── admin/                     # Isolated admin HTML/CSS/JS (never mounted on /static)
-│   └── public/                    # Mounted at /static (CSS3 @layer, DOM-safe JS, WASM workers, KaTeX vendor, PWA)
+│   └── public/                    # Mounted at /static (CSS3 @layer: tokens.css, portal.css, quizz.css, sandbox.css, tzi_automat.css, tzi_gramatika.css; DOM-safe JS, WASM workers, KaTeX vendor, PWA)
 ├── scripts/                       # Obsidian sync, TZI upstream sync, TZI DB migration
 ├── docker/                        # Ephemeral Tier 2 sandbox Dockerfiles (C# .NET)
 └── tests/                         # Pytest API, security, HTML5/CSS3 validation, Playwright + axe-core E2E

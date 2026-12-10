@@ -793,7 +793,7 @@
       "type": "code_task",
       "language": "r",
       "title": "Rombergova kvadratura",
-      "text": "Implementujte funkci `romberg_int(f, a, b, max_level=5)`, která sestaví Rombergovu tabulku o `max_level` řádcích (od $n = 1$ po $n = 2^{\text{max\\_level}-1}$ dílků) pomocí složeného lichoběžníkového pravidla a Richardsonovy extrapolace a vrátí nejpřesnější prvek $R_{\text{max\\_level}, \text{max\\_level}}$.",
+      "text": "Implementujte funkci `romberg_int(f, a, b, max_level=5)`, která sestaví Rombergovu tabulku o `max_level` řádcích (od $n = 1$ po $n = 2^{\\text{max\\_level}-1}$ dílků) pomocí složeného lichoběžníkového pravidla a Richardsonovy extrapolace a vrátí nejpřesnější prvek $R_{\\text{max\\_level}, \\text{max\\_level}}$.",
       "formula": "R_{k,j} = \\frac{4^j R_{k,j-1} - R_{k-1,j-1}}{4^j - 1}",
       "starter_code": "romberg_int <- function(f, a, b, max_level = 5) {\n  R <- matrix(0, nrow = max_level, ncol = max_level)\n  # Vyplňte 1. sloupec lichoběžníkovým pravidlem a extrapolujte další sloupce\n  \n  R[max_level, max_level]\n}\n",
       "solution_code": "romberg_int <- function(f, a, b, max_level = 5) {\n  R <- matrix(0, nrow = max_level, ncol = max_level)\n  h <- b - a\n  R[1, 1] <- 0.5 * h * (f(a) + f(b))\n  if (max_level > 1) {\n    for (k in 2:max_level) {\n      h <- h / 2\n      n_new <- 2^(k - 2)\n      mid_pts <- a + (2 * seq_len(n_new) - 1) * h\n      R[k, 1] <- 0.5 * R[k - 1, 1] + h * sum(vapply(mid_pts, f, numeric(1)))\n      for (j in 2:k) {\n        factor <- 4^(j - 1)\n        R[k, j] <- (factor * R[k, j - 1] - R[k - 1, j - 1]) / (factor - 1)\n      }\n    }\n  }\n  R[max_level, max_level]\n}\n",
@@ -893,7 +893,7 @@
         }
       },
       "hints": [
-        "Krok 1: První sloupec tvoří lichoběžníkové pravidlo se zjemněním kroku `h = h / 2`: stačí přičíst jen nové lichoběžníkové středy (`0.5 * R[k-1, 0] + h * sum(...)`).",
+        "Krok 1: První sloupec tvoří lichoběžníkové pravidlo se zjemněním kroku `h = h / 2`: stačí přičíst jen nové lichoběžníkové středy (`0.5 * R[k - 1, 1] + h * sum(...)` v R, resp. `0.5 * R[k - 1][0] + h * sum(...)` v Pythonu).",
         "Krok 2: Další sloupce spočítáte Richardsonovým vzorcem `(4^j * R[k, j-1] - R[k-1, j-1]) / (4^j - 1)`.",
         "Vysvětlení: Už 5 řádků Rombergovy tabulky (pouhých 17 vyhodnocení funkce!) dosahuje přesnosti přes 8 desetinných míst."
       ],
@@ -1682,6 +1682,1362 @@
         "Vysvětlení: Po vyřešení tridiagonální soustavy Thomasovým algoritmem najděte interval $[x_i, x_{i+1}]$ obsahující `x0` a vyhodnoťte kubický vzorec."
       ],
       "explanation": "Přirozený kubický spline řeší tridiagonální soustavu v čase $O(n)$, zaručuje hladkost $C^2$ a na rozdíl od globálního interpolačního polynomu netrpí Rungeho oscilacemi."
+    },
+    {
+      "id": "num-code-16",
+      "number": 16,
+      "type": "code_task",
+      "language": "r",
+      "topic_id": "02-hledani-korenu",
+      "title": "Metoda regula falsi",
+      "text": "Implementujte funkci `regula_falsi(f, a, b, tol=1e-6, max_iter=100)`, která hledá kořen spojité funkce `f` na intervalu `[a, b]` se změnou znaménka `f(a) * f(b) <= 0`. Nový odhad počítejte průsečíkem sečny s osou $x$ a iteraci ukončete při `abs(f(x_new)) == 0` nebo (od 2. kroku) při `abs(x_new - x_prev) <= tol`.",
+      "formula": "x_k = a_k - \\frac{b_k - a_k}{f(b_k) - f(a_k)} f(a_k)",
+      "starter_code": "regula_falsi <- function(f, a, b, tol = 1e-6, max_iter = 100) {\n  # Zkontrolujte znaménka a implementujte metodu regula falsi\n  \n}\n",
+      "solution_code": "regula_falsi <- function(f, a, b, tol = 1e-6, max_iter = 100) {\n  fa <- f(a)\n  fb <- f(b)\n  if (fa * fb > 0) stop(\"Interval neobsahuje zmenu znamenka\")\n  if (fa == 0) return(a)\n  if (fb == 0) return(b)\n  x_prev <- a\n  for (i in seq_len(max_iter)) {\n    if (abs(fb - fa) < 1e-15) return((a + b) / 2)\n    x_new <- a - (b - a) * fa / (fb - fa)\n    fx <- f(x_new)\n    if (abs(fx) == 0 || (i > 1 && abs(x_new - x_prev) <= tol)) return(x_new)\n    if (fa * fx < 0) {\n      b <- x_new\n      fb <- fx\n    } else {\n      a <- x_new\n      fa <- fx\n    }\n    x_prev <- x_new\n  }\n  x_prev\n}\n",
+      "produces_plot": false,
+      "visible_tests": [
+        {
+          "name": "Kořen x^2 - 2 = 0 na [1, 2]",
+          "code": "regula_falsi(function(x) x^2 - 2, 1, 2, tol = 1e-7)",
+          "expected": 1.41421356,
+          "tolerance": 1e-5
+        },
+        {
+          "name": "Kořen x^3 - x - 2 = 0 na [1, 2]",
+          "code": "regula_falsi(function(x) x^3 - x - 2, 1, 2, tol = 1e-7)",
+          "expected": 1.52137971,
+          "tolerance": 1e-5
+        }
+      ],
+      "hidden_tests": [
+        {
+          "name": "Kořen cos(x) - x = 0 na [0, 1]",
+          "code": "regula_falsi(function(x) cos(x) - x, 0, 1, tol = 1e-7)",
+          "expected": 0.73908513,
+          "tolerance": 1e-5
+        },
+        {
+          "name": "Kořen exp(x) - 3*x = 0 na [0, 1]",
+          "code": "regula_falsi(function(x) exp(x) - 3 * x, 0, 1, tol = 1e-7)",
+          "expected": 0.61906129,
+          "tolerance": 1e-5
+        }
+      ],
+      "languages": {
+        "r": {
+          "starter_code": "regula_falsi <- function(f, a, b, tol = 1e-6, max_iter = 100) {\n  # Zkontrolujte znaménka a implementujte metodu regula falsi\n  \n}\n",
+          "solution_code": "regula_falsi <- function(f, a, b, tol = 1e-6, max_iter = 100) {\n  fa <- f(a)\n  fb <- f(b)\n  if (fa * fb > 0) stop(\"Interval neobsahuje zmenu znamenka\")\n  if (fa == 0) return(a)\n  if (fb == 0) return(b)\n  x_prev <- a\n  for (i in seq_len(max_iter)) {\n    if (abs(fb - fa) < 1e-15) return((a + b) / 2)\n    x_new <- a - (b - a) * fa / (fb - fa)\n    fx <- f(x_new)\n    if (abs(fx) == 0 || (i > 1 && abs(x_new - x_prev) <= tol)) return(x_new)\n    if (fa * fx < 0) {\n      b <- x_new\n      fb <- fx\n    } else {\n      a <- x_new\n      fa <- fx\n    }\n    x_prev <- x_new\n  }\n  x_prev\n}\n",
+          "visible_tests": [
+            {
+              "name": "Kořen x^2 - 2 = 0 na [1, 2]",
+              "code": "regula_falsi(function(x) x^2 - 2, 1, 2, tol = 1e-7)",
+              "expected": 1.41421356,
+              "tolerance": 1e-5
+            },
+            {
+              "name": "Kořen x^3 - x - 2 = 0 na [1, 2]",
+              "code": "regula_falsi(function(x) x^3 - x - 2, 1, 2, tol = 1e-7)",
+              "expected": 1.52137971,
+              "tolerance": 1e-5
+            }
+          ],
+          "hidden_tests": [
+            {
+              "name": "Kořen cos(x) - x = 0 na [0, 1]",
+              "code": "regula_falsi(function(x) cos(x) - x, 0, 1, tol = 1e-7)",
+              "expected": 0.73908513,
+              "tolerance": 1e-5
+            },
+            {
+              "name": "Kořen exp(x) - 3*x = 0 na [0, 1]",
+              "code": "regula_falsi(function(x) exp(x) - 3 * x, 0, 1, tol = 1e-7)",
+              "expected": 0.61906129,
+              "tolerance": 1e-5
+            }
+          ]
+        },
+        "python": {
+          "starter_code": "import math\n\ndef regula_falsi(f, a, b, tol=1e-6, max_iter=100):\n    # Zkontrolujte znaménka a implementujte metodu regula falsi\n    pass\n",
+          "solution_code": "import math\n\ndef regula_falsi(f, a, b, tol=1e-6, max_iter=100):\n    fa = float(f(a))\n    fb = float(f(b))\n    if fa * fb > 0:\n        raise ValueError('Interval neobsahuje zmenu znamenka')\n    if fa == 0:\n        return float(a)\n    if fb == 0:\n        return float(b)\n    x_prev = float(a)\n    for i in range(max_iter):\n        if abs(fb - fa) < 1e-15:\n            return 0.5 * (a + b)\n        x_new = a - (b - a) * fa / (fb - fa)\n        fx = float(f(x_new))\n        if fx == 0.0 or (i > 0 and abs(x_new - x_prev) <= tol):\n            return x_new\n        if fa * fx < 0:\n            b = x_new\n            fb = fx\n        else:\n            a = x_new\n            fa = fx\n        x_prev = x_new\n    return x_prev\n",
+          "visible_tests": [
+            {
+              "name": "Kořen x^2 - 2 = 0 na [1, 2]",
+              "code": "regula_falsi(lambda x: x**2 - 2, 1, 2, tol=1e-7)",
+              "expected": 1.41421356,
+              "tolerance": 1e-5
+            },
+            {
+              "name": "Kořen x^3 - x - 2 = 0 na [1, 2]",
+              "code": "regula_falsi(lambda x: x**3 - x - 2, 1, 2, tol=1e-7)",
+              "expected": 1.52137971,
+              "tolerance": 1e-5
+            }
+          ],
+          "hidden_tests": [
+            {
+              "name": "Kořen cos(x) - x = 0 na [0, 1]",
+              "code": "regula_falsi(lambda x: math.cos(x) - x, 0, 1, tol=1e-7)",
+              "expected": 0.73908513,
+              "tolerance": 1e-5
+            },
+            {
+              "name": "Kořen exp(x) - 3*x = 0 na [0, 1]",
+              "code": "regula_falsi(lambda x: math.exp(x) - 3 * x, 0, 1, tol=1e-7)",
+              "expected": 0.61906129,
+              "tolerance": 1e-5
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Krok 1: Spočítejte průsečík sečny s osou $x$: `x_new = a - (b - a) * fa / (fb - fa)`.",
+        "Krok 2: Neukončujte podle délky intervalu `b - a` (jeden kraj může uvíznout!), ale podle `abs(x_new - x_prev) <= tol`.",
+        "Vysvětlení: Pokud `fa * fx < 0`, posuňte pravý kraj `b = x_new`; jinak posuňte levý kraj `a = x_new`."
+      ],
+      "explanation": "Regula falsi kombinuje bezpečnost ohraničení změnou znaménka s lineární interpolací sečnou, což ji na hladkých funkcích často zrychluje oproti bisekci."
+    },
+    {
+      "id": "num-code-17",
+      "number": 17,
+      "type": "code_task",
+      "language": "r",
+      "topic_id": "02-hledani-korenu",
+      "title": "Metoda prostých iterací (Fixed-point)",
+      "text": "Implementujte funkci `fixed_point(g, x0, tol=1e-6, max_iter=100)`, která hledá pevný bod `x = g(x)` posloupností `x_new = g(x)` počínaje `x0` a končí při `abs(x_new - x) <= tol`.",
+      "formula": "x_{k+1} = g(x_k), \\qquad |g'(x)| \\le q < 1",
+      "starter_code": "fixed_point <- function(g, x0, tol = 1e-6, max_iter = 100) {\n  # Implementujte cyklus prosté iterace x <- g(x)\n  \n}\n",
+      "solution_code": "fixed_point <- function(g, x0, tol = 1e-6, max_iter = 100) {\n  x <- x0\n  for (i in seq_len(max_iter)) {\n    x_new <- g(x)\n    if (abs(x_new - x) <= tol) return(x_new)\n    x <- x_new\n  }\n  x\n}\n",
+      "produces_plot": false,
+      "visible_tests": [
+        {
+          "name": "Pevný bod cos(x) = x z x0 = 0.5",
+          "code": "fixed_point(cos, 0.5, tol = 1e-8)",
+          "expected": 0.73908513,
+          "tolerance": 1e-5
+        },
+        {
+          "name": "Babylonská odmocnina (x + 2/x)/2 z x0 = 1.5",
+          "code": "fixed_point(function(x) (x + 2 / x) / 2, 1.5, tol = 1e-8)",
+          "expected": 1.41421356,
+          "tolerance": 1e-5
+        }
+      ],
+      "hidden_tests": [
+        {
+          "name": "Kontrakce -sqrt(exp(x) + 1) z x0 = -1.1",
+          "code": "fixed_point(function(x) -sqrt(exp(x) + 1), -1.1, tol = 1e-8)",
+          "expected": -1.14775763,
+          "tolerance": 1e-5
+        },
+        {
+          "name": "Pevný bod exp(-x) = x z x0 = 0.5",
+          "code": "fixed_point(function(x) exp(-x), 0.5, tol = 1e-8)",
+          "expected": 0.56714329,
+          "tolerance": 1e-5
+        }
+      ],
+      "languages": {
+        "r": {
+          "starter_code": "fixed_point <- function(g, x0, tol = 1e-6, max_iter = 100) {\n  # Implementujte cyklus prosté iterace x <- g(x)\n  \n}\n",
+          "solution_code": "fixed_point <- function(g, x0, tol = 1e-6, max_iter = 100) {\n  x <- x0\n  for (i in seq_len(max_iter)) {\n    x_new <- g(x)\n    if (abs(x_new - x) <= tol) return(x_new)\n    x <- x_new\n  }\n  x\n}\n",
+          "visible_tests": [
+            {
+              "name": "Pevný bod cos(x) = x z x0 = 0.5",
+              "code": "fixed_point(cos, 0.5, tol = 1e-8)",
+              "expected": 0.73908513,
+              "tolerance": 1e-5
+            },
+            {
+              "name": "Babylonská odmocnina (x + 2/x)/2 z x0 = 1.5",
+              "code": "fixed_point(function(x) (x + 2 / x) / 2, 1.5, tol = 1e-8)",
+              "expected": 1.41421356,
+              "tolerance": 1e-5
+            }
+          ],
+          "hidden_tests": [
+            {
+              "name": "Kontrakce -sqrt(exp(x) + 1) z x0 = -1.1",
+              "code": "fixed_point(function(x) -sqrt(exp(x) + 1), -1.1, tol = 1e-8)",
+              "expected": -1.14775763,
+              "tolerance": 1e-5
+            },
+            {
+              "name": "Pevný bod exp(-x) = x z x0 = 0.5",
+              "code": "fixed_point(function(x) exp(-x), 0.5, tol = 1e-8)",
+              "expected": 0.56714329,
+              "tolerance": 1e-5
+            }
+          ]
+        },
+        "python": {
+          "starter_code": "import math\n\ndef fixed_point(g, x0, tol=1e-6, max_iter=100):\n    # Implementujte cyklus prosté iterace x = g(x)\n    pass\n",
+          "solution_code": "import math\n\ndef fixed_point(g, x0, tol=1e-6, max_iter=100):\n    x = float(x0)\n    for _ in range(max_iter):\n        x_new = float(g(x))\n        if abs(x_new - x) <= tol:\n            return x_new\n        x = x_new\n    return x\n",
+          "visible_tests": [
+            {
+              "name": "Pevný bod cos(x) = x z x0 = 0.5",
+              "code": "fixed_point(math.cos, 0.5, tol=1e-8)",
+              "expected": 0.73908513,
+              "tolerance": 1e-5
+            },
+            {
+              "name": "Babylonská odmocnina (x + 2/x)/2 z x0 = 1.5",
+              "code": "fixed_point(lambda x: (x + 2.0 / x) / 2.0, 1.5, tol=1e-8)",
+              "expected": 1.41421356,
+              "tolerance": 1e-5
+            }
+          ],
+          "hidden_tests": [
+            {
+              "name": "Kontrakce -sqrt(exp(x) + 1) z x0 = -1.1",
+              "code": "fixed_point(lambda x: -math.sqrt(math.exp(x) + 1.0), -1.1, tol=1e-8)",
+              "expected": -1.14775763,
+              "tolerance": 1e-5
+            },
+            {
+              "name": "Pevný bod exp(-x) = x z x0 = 0.5",
+              "code": "fixed_point(lambda x: math.exp(-x), 0.5, tol=1e-8)",
+              "expected": 0.56714329,
+              "tolerance": 1e-5
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Krok 1: V každém průchodu smyčkou spočítejte `x_new = g(x)`.",
+        "Krok 2: Pokud `abs(x_new - x) <= tol`, vraťte `x_new`, jinak aktualizujte `x = x_new`.",
+        "Vysvětlení: Parametr `max_iter` chrání výpočet před zacyklením, pokud $|g'(x)| \\ge 1$ a posloupnost diverguje."
+      ],
+      "explanation": "Metoda prostých iterací řeší tvar pevného bodu $x = g(x)$ a podle Banachovy věty konverguje pro kontrakční zobrazení s $|g'(x)| \\le q < 1$."
+    },
+    {
+      "id": "num-code-18",
+      "number": 18,
+      "type": "code_task",
+      "language": "r",
+      "topic_id": "03-soustavy-a-matice",
+      "title": "Gaussova eliminace (GEM s částečnou pivotací)",
+      "text": "Implementujte funkci `gem_pivot(A, b)`, která vyřeší regulární soustavu `A * x = b` Gaussovou eliminační metodou s částečnou pivotací (v každém kroku `k` vybere řádek `p >= k` s největším `|A[p, k]|`, prohodí řádky v `A` i `b`, eliminuje prvky pod diagonálou a provede zpětnou substituci). Nepoužívejte `solve()` ani `np.linalg.solve()`.",
+      "formula": "p = \\arg\\max_{r \\ge k} |a_{rk}|, \\qquad x_i = \\frac{b_i - \\sum_{j=i+1}^n a_{ij} x_j}{a_{ii}}",
+      "starter_code": "gem_pivot <- function(A, b) {\n  # Implementujte přímý chod s částečnou pivotací a zpětnou substituci\n  \n}\n",
+      "solution_code": "gem_pivot <- function(A, b) {\n  n <- nrow(A)\n  M <- cbind(A, as.numeric(b))\n  for (k in seq_len(n - 1)) {\n    p <- k - 1 + which.max(abs(M[k:n, k]))\n    if (p != k) {\n      tmp <- M[k, ]\n      M[k, ] <- M[p, ]\n      M[p, ] <- tmp\n    }\n    if (abs(M[k, k]) < 1e-15) stop(\"Singularni matice\")\n    for (i in (k + 1):n) {\n      factor <- M[i, k] / M[k, k]\n      M[i, k:(n + 1)] <- M[i, k:(n + 1)] - factor * M[k, k:(n + 1)]\n    }\n  }\n  if (abs(M[n, n]) < 1e-15) stop(\"Singularni matice\")\n  x <- numeric(n)\n  for (i in n:1) {\n    s <- if (i < n) sum(M[i, (i + 1):n] * x[(i + 1):n]) else 0\n    x[i] <- (M[i, n + 1] - s) / M[i, i]\n  }\n  x\n}\n",
+      "produces_plot": false,
+      "visible_tests": [
+        {
+          "name": "3x3 soustava s řešením [2, 3, -1]",
+          "code": "gem_pivot(matrix(c(2, 1, -1, -3, -1, 2, -2, 1, 2), nrow = 3, byrow = TRUE), c(8, -11, -3))",
+          "expected": [2.0, 3.0, -1.0],
+          "tolerance": 1e-6
+        },
+        {
+          "name": "Soustava s nulou na a[1,1] vyžadující pivotaci -> [1, 2, 3]",
+          "code": "gem_pivot(matrix(c(0, 2, 1, 1, -1, 2, 2, 1, -1), nrow = 3, byrow = TRUE), c(7, 5, 1))",
+          "expected": [1.0, 2.0, 3.0],
+          "tolerance": 1e-6
+        }
+      ],
+      "hidden_tests": [
+        {
+          "name": "3x3 soustava s pivotací a nulou v prvním řádku -> [1, 2, 3]",
+          "code": "gem_pivot(matrix(c(0, 1, 2, 2, 4, -2, 1, 1, 1), nrow = 3, byrow = TRUE), c(8, 4, 6))",
+          "expected": [1.0, 2.0, 3.0],
+          "tolerance": 1e-6
+        },
+        {
+          "name": "Malý diagonální prvek 1e-12 bez ztráty přesnosti -> [1, 1]",
+          "code": "gem_pivot(matrix(c(1e-12, 1, 1, 1), nrow = 2, byrow = TRUE), c(1, 2))",
+          "expected": [1.0, 1.0],
+          "tolerance": 1e-6
+        }
+      ],
+      "languages": {
+        "r": {
+          "starter_code": "gem_pivot <- function(A, b) {\n  # Implementujte přímý chod s částečnou pivotací a zpětnou substituci\n  \n}\n",
+          "solution_code": "gem_pivot <- function(A, b) {\n  n <- nrow(A)\n  M <- cbind(A, as.numeric(b))\n  for (k in seq_len(n - 1)) {\n    p <- k - 1 + which.max(abs(M[k:n, k]))\n    if (p != k) {\n      tmp <- M[k, ]\n      M[k, ] <- M[p, ]\n      M[p, ] <- tmp\n    }\n    if (abs(M[k, k]) < 1e-15) stop(\"Singularni matice\")\n    for (i in (k + 1):n) {\n      factor <- M[i, k] / M[k, k]\n      M[i, k:(n + 1)] <- M[i, k:(n + 1)] - factor * M[k, k:(n + 1)]\n    }\n  }\n  if (abs(M[n, n]) < 1e-15) stop(\"Singularni matice\")\n  x <- numeric(n)\n  for (i in n:1) {\n    s <- if (i < n) sum(M[i, (i + 1):n] * x[(i + 1):n]) else 0\n    x[i] <- (M[i, n + 1] - s) / M[i, i]\n  }\n  x\n}\n",
+          "visible_tests": [
+            {
+              "name": "3x3 soustava s řešením [2, 3, -1]",
+              "code": "gem_pivot(matrix(c(2, 1, -1, -3, -1, 2, -2, 1, 2), nrow = 3, byrow = TRUE), c(8, -11, -3))",
+              "expected": [2.0, 3.0, -1.0],
+              "tolerance": 1e-6
+            },
+            {
+              "name": "Soustava s nulou na a[1,1] vyžadující pivotaci -> [1, 2, 3]",
+              "code": "gem_pivot(matrix(c(0, 2, 1, 1, -1, 2, 2, 1, -1), nrow = 3, byrow = TRUE), c(7, 5, 1))",
+              "expected": [1.0, 2.0, 3.0],
+              "tolerance": 1e-6
+            }
+          ],
+          "hidden_tests": [
+            {
+              "name": "3x3 soustava s pivotací a nulou v prvním řádku -> [1, 2, 3]",
+              "code": "gem_pivot(matrix(c(0, 1, 2, 2, 4, -2, 1, 1, 1), nrow = 3, byrow = TRUE), c(8, 4, 6))",
+              "expected": [1.0, 2.0, 3.0],
+              "tolerance": 1e-6
+            },
+            {
+              "name": "Malý diagonální prvek 1e-12 bez ztráty přesnosti -> [1, 1]",
+              "code": "gem_pivot(matrix(c(1e-12, 1, 1, 1), nrow = 2, byrow = TRUE), c(1, 2))",
+              "expected": [1.0, 1.0],
+              "tolerance": 1e-6
+            }
+          ]
+        },
+        "python": {
+          "starter_code": "def gem_pivot(A, b):\n    # Implementujte přímý chod s částečnou pivotací a zpětnou substituci\n    pass\n",
+          "solution_code": "def gem_pivot(A, b):\n    n = len(A)\n    M = [list(map(float, row)) + [float(b[i])] for i, row in enumerate(A)]\n    for k in range(n - 1):\n        p = max(range(k, n), key=lambda r: abs(M[r][k]))\n        if p != k:\n            M[k], M[p] = M[p], M[k]\n        if abs(M[k][k]) < 1e-15:\n            raise ValueError('Singularni matice')\n        for i in range(k + 1, n):\n            factor = M[i][k] / M[k][k]\n            for j in range(k, n + 1):\n                M[i][j] -= factor * M[k][j]\n    if abs(M[n - 1][n - 1]) < 1e-15:\n        raise ValueError('Singularni matice')\n    x = [0.0] * n\n    for i in range(n - 1, -1, -1):\n        s = sum(M[i][j] * x[j] for j in range(i + 1, n))\n        x[i] = (M[i][n] - s) / M[i][i]\n    return x\n",
+          "visible_tests": [
+            {
+              "name": "3x3 soustava s řešením [2, 3, -1]",
+              "code": "gem_pivot([[2, 1, -1], [-3, -1, 2], [-2, 1, 2]], [8, -11, -3])",
+              "expected": [2.0, 3.0, -1.0],
+              "tolerance": 1e-6
+            },
+            {
+              "name": "Soustava s nulou na A[0][0] vyžadující pivotaci -> [1, 2, 3]",
+              "code": "gem_pivot([[0, 2, 1], [1, -1, 2], [2, 1, -1]], [7, 5, 1])",
+              "expected": [1.0, 2.0, 3.0],
+              "tolerance": 1e-6
+            }
+          ],
+          "hidden_tests": [
+            {
+              "name": "3x3 soustava s pivotací a nulou v prvním řádku -> [1, 2, 3]",
+              "code": "gem_pivot([[0, 1, 2], [2, 4, -2], [1, 1, 1]], [8, 4, 6])",
+              "expected": [1.0, 2.0, 3.0],
+              "tolerance": 1e-6
+            },
+            {
+              "name": "Malý diagonální prvek 1e-12 bez ztráty přesnosti -> [1, 1]",
+              "code": "gem_pivot([[1e-12, 1], [1, 1]], [1, 2])",
+              "expected": [1.0, 1.0],
+              "tolerance": 1e-6
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Krok 1: Spojte matici `A` a vektor `b` do rozšířené matice `M` (v R `cbind(A, b)`). V každém kroku `k` najděte index řádku `p >= k` s maximálním `abs(M[p, k])`.",
+        "Krok 2: Prohoďte řádky `k` a `p` a odečítejte násobky `factor = M[i, k] / M[k, k]` od řádků `i > k`.",
+        "Vysvětlení: Nakonec proběhne zpětná substituce od posledního řádku `n` směrem k `1`."
+      ],
+      "explanation": "Částečná pivotace zabraňuje dělení nulou i růstu zaokrouhlovacích chyb při malých diagonálních prvcích, aniž by měnila řešení soustavy."
+    },
+    {
+      "id": "num-code-19",
+      "number": 19,
+      "type": "code_task",
+      "language": "r",
+      "topic_id": "03-soustavy-a-matice",
+      "title": "LU rozklad (Doolittleův rozklad a řešení soustavy)",
+      "text": "Implementujte funkci `lu_solve(A, b)`, která rozloží matici `A` na dolní trojúhelníkovou matici `L` (s jedničkami na diagonále) a horní trojúhelníkovou matici `U` (`A = L * U`), a poté vyřeší soustavu dopřednou substitucí `L * y = b` a zpětnou substitucí `U * x = y`. Nepoužívejte vestavěné `solve()` ani `np.linalg.solve()`.",
+      "formula": "A = LU \\; (l_{ii} = 1), \\qquad L\\vec{y} = \\vec{b}, \\quad U\\vec{x} = \\vec{y}",
+      "starter_code": "lu_solve <- function(A, b) {\n  # Sestavte matice L a U (Doolittle) a proveďte dopřednou a zpětnou substituci\n  \n}\n",
+      "solution_code": "lu_solve <- function(A, b) {\n  n <- nrow(A)\n  L <- diag(n)\n  U <- matrix(0, n, n)\n  for (i in seq_len(n)) {\n    for (j in i:n) {\n      s <- if (i > 1) sum(L[i, 1:(i - 1)] * U[1:(i - 1), j]) else 0\n      U[i, j] <- A[i, j] - s\n    }\n    if (i < n) {\n      for (j in (i + 1):n) {\n        s <- if (i > 1) sum(L[j, 1:(i - 1)] * U[1:(i - 1), i]) else 0\n        L[j, i] <- (A[j, i] - s) / U[i, i]\n      }\n    }\n  }\n  y <- numeric(n)\n  for (i in seq_len(n)) {\n    s <- if (i > 1) sum(L[i, 1:(i - 1)] * y[1:(i - 1)]) else 0\n    y[i] <- b[i] - s\n  }\n  x <- numeric(n)\n  for (i in n:1) {\n    s <- if (i < n) sum(U[i, (i + 1):n] * x[(i + 1):n]) else 0\n    x[i] <- (y[i] - s) / U[i, i]\n  }\n  x\n}\n",
+      "produces_plot": false,
+      "visible_tests": [
+        {
+          "name": "3x3 soustava s jednotkovým řešením [1, 1, 1]",
+          "code": "lu_solve(matrix(c(-1, -3, 2, -6, -19, 10, 3, 9, -5), nrow = 3, byrow = TRUE), c(-2, -15, 7))",
+          "expected": [1.0, 1.0, 1.0],
+          "tolerance": 1e-6
+        },
+        {
+          "name": "3x3 soustava s řešením [2, 3, -1]",
+          "code": "lu_solve(matrix(c(2, 1, -1, -3, -1, 2, -2, 1, 2), nrow = 3, byrow = TRUE), c(8, -11, -3))",
+          "expected": [2.0, 3.0, -1.0],
+          "tolerance": 1e-6
+        }
+      ],
+      "hidden_tests": [
+        {
+          "name": "2x2 soustava [[4, 3], [6, 3]] * x = [10, 12] -> [1, 2]",
+          "code": "lu_solve(matrix(c(4, 3, 6, 3), nrow = 2, byrow = TRUE), c(10, 12))",
+          "expected": [1.0, 2.0],
+          "tolerance": 1e-6
+        },
+        {
+          "name": "3x3 soustava s řešením [1, 2, 3]",
+          "code": "lu_solve(matrix(c(1, 2, 3, 2, 5, 2, 6, -3, 1), nrow = 3, byrow = TRUE), c(14, 18, 3))",
+          "expected": [1.0, 2.0, 3.0],
+          "tolerance": 1e-6
+        }
+      ],
+      "languages": {
+        "r": {
+          "starter_code": "lu_solve <- function(A, b) {\n  # Sestavte matice L a U (Doolittle) a proveďte dopřednou a zpětnou substituci\n  \n}\n",
+          "solution_code": "lu_solve <- function(A, b) {\n  n <- nrow(A)\n  L <- diag(n)\n  U <- matrix(0, n, n)\n  for (i in seq_len(n)) {\n    for (j in i:n) {\n      s <- if (i > 1) sum(L[i, 1:(i - 1)] * U[1:(i - 1), j]) else 0\n      U[i, j] <- A[i, j] - s\n    }\n    if (i < n) {\n      for (j in (i + 1):n) {\n        s <- if (i > 1) sum(L[j, 1:(i - 1)] * U[1:(i - 1), i]) else 0\n        L[j, i] <- (A[j, i] - s) / U[i, i]\n      }\n    }\n  }\n  y <- numeric(n)\n  for (i in seq_len(n)) {\n    s <- if (i > 1) sum(L[i, 1:(i - 1)] * y[1:(i - 1)]) else 0\n    y[i] <- b[i] - s\n  }\n  x <- numeric(n)\n  for (i in n:1) {\n    s <- if (i < n) sum(U[i, (i + 1):n] * x[(i + 1):n]) else 0\n    x[i] <- (y[i] - s) / U[i, i]\n  }\n  x\n}\n",
+          "visible_tests": [
+            {
+              "name": "3x3 soustava s jednotkovým řešením [1, 1, 1]",
+              "code": "lu_solve(matrix(c(-1, -3, 2, -6, -19, 10, 3, 9, -5), nrow = 3, byrow = TRUE), c(-2, -15, 7))",
+              "expected": [1.0, 1.0, 1.0],
+              "tolerance": 1e-6
+            },
+            {
+              "name": "3x3 soustava s řešením [2, 3, -1]",
+              "code": "lu_solve(matrix(c(2, 1, -1, -3, -1, 2, -2, 1, 2), nrow = 3, byrow = TRUE), c(8, -11, -3))",
+              "expected": [2.0, 3.0, -1.0],
+              "tolerance": 1e-6
+            }
+          ],
+          "hidden_tests": [
+            {
+              "name": "2x2 soustava [[4, 3], [6, 3]] * x = [10, 12] -> [1, 2]",
+              "code": "lu_solve(matrix(c(4, 3, 6, 3), nrow = 2, byrow = TRUE), c(10, 12))",
+              "expected": [1.0, 2.0],
+              "tolerance": 1e-6
+            },
+            {
+              "name": "3x3 soustava s řešením [1, 2, 3]",
+              "code": "lu_solve(matrix(c(1, 2, 3, 2, 5, 2, 6, -3, 1), nrow = 3, byrow = TRUE), c(14, 18, 3))",
+              "expected": [1.0, 2.0, 3.0],
+              "tolerance": 1e-6
+            }
+          ]
+        },
+        "python": {
+          "starter_code": "def lu_solve(A, b):\n    # Sestavte matice L a U (Doolittle) a proveďte dopřednou a zpětnou substituci\n    pass\n",
+          "solution_code": "def lu_solve(A, b):\n    n = len(A)\n    L = [[1.0 if i == j else 0.0 for j in range(n)] for i in range(n)]\n    U = [[0.0] * n for _ in range(n)]\n    for i in range(n):\n        for j in range(i, n):\n            s = sum(L[i][k] * U[k][j] for k in range(i))\n            U[i][j] = A[i][j] - s\n        for j in range(i + 1, n):\n            s = sum(L[j][k] * U[k][i] for k in range(i))\n            L[j][i] = (A[j][i] - s) / U[i][i]\n    y = [0.0] * n\n    for i in range(n):\n        y[i] = b[i] - sum(L[i][k] * y[k] for k in range(i))\n    x = [0.0] * n\n    for i in range(n - 1, -1, -1):\n        x[i] = (y[i] - sum(U[i][j] * x[j] for j in range(i + 1, n))) / U[i][i]\n    return x\n",
+          "visible_tests": [
+            {
+              "name": "3x3 soustava s jednotkovým řešením [1, 1, 1]",
+              "code": "lu_solve([[-1, -3, 2], [-6, -19, 10], [3, 9, -5]], [-2, -15, 7])",
+              "expected": [1.0, 1.0, 1.0],
+              "tolerance": 1e-6
+            },
+            {
+              "name": "3x3 soustava s řešením [2, 3, -1]",
+              "code": "lu_solve([[2, 1, -1], [-3, -1, 2], [-2, 1, 2]], [8, -11, -3])",
+              "expected": [2.0, 3.0, -1.0],
+              "tolerance": 1e-6
+            }
+          ],
+          "hidden_tests": [
+            {
+              "name": "2x2 soustava [[4, 3], [6, 3]] * x = [10, 12] -> [1, 2]",
+              "code": "lu_solve([[4, 3], [6, 3]], [10, 12])",
+              "expected": [1.0, 2.0],
+              "tolerance": 1e-6
+            },
+            {
+              "name": "3x3 soustava s řešením [1, 2, 3]",
+              "code": "lu_solve([[1, 2, 3], [2, 5, 2], [6, -3, 1]], [14, 18, 3])",
+              "expected": [1.0, 2.0, 3.0],
+              "tolerance": 1e-6
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Krok 1: Pro každý řádek `i` nejprve spočtěte prvky horní matice `U[i, j]` (`j >= i`) a poté prvky dolní matice `L[j, i]` (`j > i`).",
+        "Krok 2: Dopřednou substitucí najděte `y` z `L * y = b` (diagonála `L` je 1) a zpětnou substitucí `x` z `U * x = y`.",
+        "Vysvětlení: Jakmile je rozklad `A = L * U` spočtený v čase $O(n^3)$, každou další pravou stranu vyřešíte už jen v čase $O(n^2)$."
+      ],
+      "explanation": "Doolittleův rozklad ukládá eliminační násobky do matice $L$ a horní trojúhelníkový výsledek do matice $U$, což šetří čas při opakovaném řešení pro různá $\\vec{b}$."
+    },
+    {
+      "id": "num-code-20",
+      "number": 20,
+      "type": "code_task",
+      "language": "r",
+      "topic_id": "04-interpolace-integrace-aproximace",
+      "title": "Po částech lineární interpolace",
+      "text": "Implementujte funkci `piecewise_linear(x, y, xout)`, která pro vzestupně seřazené uzly `x`, hodnoty `y` a vektor/seznam bodů `xout` najde pro každé `t` z `xout` příslušný interval `[x[i], x[i+1]]` a vrátí hodnoty lomené čáry. Nepoužívejte vestavěné `approx()` ani `np.interp()`.",
+      "formula": "s_1(t) = y_i + \\frac{y_{i+1} - y_i}{x_{i+1} - x_i}(t - x_i), \\quad t \\in [x_i, x_{i+1}]",
+      "starter_code": "piecewise_linear <- function(x, y, xout) {\n  # Pro každý bod z xout najděte interval a proveďte lineární interpolaci\n  \n}\n",
+      "solution_code": "piecewise_linear <- function(x, y, xout) {\n  n <- length(x)\n  vapply(xout, function(t) {\n    idx <- max(1, min(n - 1, findInterval(t, x, rightmost.closed = TRUE)))\n    y[idx] + (y[idx + 1] - y[idx]) / (x[idx + 1] - x[idx]) * (t - x[idx])\n  }, numeric(1))\n}\n",
+      "produces_plot": false,
+      "visible_tests": [
+        {
+          "name": "Uzly [-2, -1, 1, 2] -> [10, 4, 6, 3] v bodech [-1.5, 0, 1.5]",
+          "code": "piecewise_linear(c(-2, -1, 1, 2), c(10, 4, 6, 3), c(-1.5, 0, 1.5))",
+          "expected": [7.0, 5.0, 4.5],
+          "tolerance": 1e-6
+        },
+        {
+          "name": "Přesný průchod samotnými uzly [-2, 1, 2]",
+          "code": "piecewise_linear(c(-2, -1, 1, 2), c(10, 4, 6, 3), c(-2, 1, 2))",
+          "expected": [10.0, 6.0, 3.0],
+          "tolerance": 1e-6
+        }
+      ],
+      "hidden_tests": [
+        {
+          "name": "Středy intervalů pro [0, 2, 6] -> [1, 5, 13]",
+          "code": "piecewise_linear(c(0, 2, 6), c(1, 5, 13), c(1, 4))",
+          "expected": [3.0, 9.0],
+          "tolerance": 1e-6
+        },
+        {
+          "name": "Krajní body a střed [0, 1, 3] -> [0, 2, 8]",
+          "code": "piecewise_linear(c(0, 1, 3), c(0, 2, 8), c(0.5, 2.0))",
+          "expected": [1.0, 5.0],
+          "tolerance": 1e-6
+        }
+      ],
+      "languages": {
+        "r": {
+          "starter_code": "piecewise_linear <- function(x, y, xout) {\n  # Pro každý bod z xout najděte interval a proveďte lineární interpolaci\n  \n}\n",
+          "solution_code": "piecewise_linear <- function(x, y, xout) {\n  n <- length(x)\n  vapply(xout, function(t) {\n    idx <- max(1, min(n - 1, findInterval(t, x, rightmost.closed = TRUE)))\n    y[idx] + (y[idx + 1] - y[idx]) / (x[idx + 1] - x[idx]) * (t - x[idx])\n  }, numeric(1))\n}\n",
+          "visible_tests": [
+            {
+              "name": "Uzly [-2, -1, 1, 2] -> [10, 4, 6, 3] v bodech [-1.5, 0, 1.5]",
+              "code": "piecewise_linear(c(-2, -1, 1, 2), c(10, 4, 6, 3), c(-1.5, 0, 1.5))",
+              "expected": [7.0, 5.0, 4.5],
+              "tolerance": 1e-6
+            },
+            {
+              "name": "Přesný průchod samotnými uzly [-2, 1, 2]",
+              "code": "piecewise_linear(c(-2, -1, 1, 2), c(10, 4, 6, 3), c(-2, 1, 2))",
+              "expected": [10.0, 6.0, 3.0],
+              "tolerance": 1e-6
+            }
+          ],
+          "hidden_tests": [
+            {
+              "name": "Středy intervalů pro [0, 2, 6] -> [1, 5, 13]",
+              "code": "piecewise_linear(c(0, 2, 6), c(1, 5, 13), c(1, 4))",
+              "expected": [3.0, 9.0],
+              "tolerance": 1e-6
+            },
+            {
+              "name": "Krajní body a střed [0, 1, 3] -> [0, 2, 8]",
+              "code": "piecewise_linear(c(0, 1, 3), c(0, 2, 8), c(0.5, 2.0))",
+              "expected": [1.0, 5.0],
+              "tolerance": 1e-6
+            }
+          ]
+        },
+        "python": {
+          "starter_code": "def piecewise_linear(x, y, xout):\n    # Pro každý bod z xout najděte interval a proveďte lineární interpolaci\n    pass\n",
+          "solution_code": "def piecewise_linear(x, y, xout):\n    n = len(x)\n    out = []\n    for t in xout:\n        idx = n - 2\n        for i in range(n - 1):\n            if t <= x[i + 1]:\n                idx = i\n                break\n        val = y[idx] + (y[idx + 1] - y[idx]) / (x[idx + 1] - x[idx]) * (t - x[idx])\n        out.append(float(val))\n    return out\n",
+          "visible_tests": [
+            {
+              "name": "Uzly [-2, -1, 1, 2] -> [10, 4, 6, 3] v bodech [-1.5, 0, 1.5]",
+              "code": "piecewise_linear([-2, -1, 1, 2], [10, 4, 6, 3], [-1.5, 0.0, 1.5])",
+              "expected": [7.0, 5.0, 4.5],
+              "tolerance": 1e-6
+            },
+            {
+              "name": "Přesný průchod samotnými uzly [-2, 1, 2]",
+              "code": "piecewise_linear([-2, -1, 1, 2], [10, 4, 6, 3], [-2, 1, 2])",
+              "expected": [10.0, 6.0, 3.0],
+              "tolerance": 1e-6
+            }
+          ],
+          "hidden_tests": [
+            {
+              "name": "Středy intervalů pro [0, 2, 6] -> [1, 5, 13]",
+              "code": "piecewise_linear([0, 2, 6], [1, 5, 13], [1, 4])",
+              "expected": [3.0, 9.0],
+              "tolerance": 1e-6
+            },
+            {
+              "name": "Krajní body a střed [0, 1, 3] -> [0, 2, 8]",
+              "code": "piecewise_linear([0, 1, 3], [0, 2, 8], [0.5, 2.0])",
+              "expected": [1.0, 5.0],
+              "tolerance": 1e-6
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Krok 1: Pro každý bod `t` z `xout` vyhledejte index `i`, pro který platí `x[i] <= t <= x[i+1]` (v R např. přes `findInterval(t, x, rightmost.closed = TRUE)`).",
+        "Krok 2: Použijte rovnici přímky mezi dvěma sousedními uzly: `y[i] + (y[i+1] - y[i]) / (x[i+1] - x[i]) * (t - x[i])`.",
+        "Vysvětlení: Po částech lineární interpolace je lokální, má hladkost $C^0$ a nikdy netrpí Rungeho oscilacemi."
+      ],
+      "explanation": "Lomená čára spojuje sousední uzly úsečkami v čase $O(1)$ na vyhodnocení po nalezení intervalu a zachovává monotonii dat."
+    },
+    {
+      "id": "num-code-21",
+      "number": 21,
+      "type": "code_task",
+      "language": "r",
+      "topic_id": "04-interpolace-integrace-aproximace",
+      "title": "Newtonův interpolační polynom (poměrné diference)",
+      "text": "Implementujte funkci `newton_interp(x, y, t)`, která z uzlů `(x, y)` spočítá koeficienty poměrných diferencí $c_k = f[x_0, \\dots, x_k]$ a následně vyhodnotí Newtonův interpolační polynom v bodech vektoru/seznamu `t` pomocí zobecněného Hornerova schématu.",
+      "formula": "P_n(t) = (\\dots(c_n(t - x_{n-1}) + c_{n-1})\\dots)(t - x_0) + c_0",
+      "starter_code": "newton_interp <- function(x, y, t) {\n  # Spočítejte poměrné diference a vyhodnoťte polynom v bodech t\n  \n}\n",
+      "solution_code": "newton_interp <- function(x, y, t) {\n  n <- length(x)\n  c <- y\n  if (n > 1) {\n    for (j in 2:n) {\n      for (i in n:j) {\n        c[i] <- (c[i] - c[i - 1]) / (x[i] - x[i - j + 1])\n      }\n    }\n  }\n  vapply(t, function(val) {\n    acc <- c[n]\n    if (n > 1) {\n      for (k in (n - 1):1) {\n        acc <- acc * (val - x[k]) + c[k]\n      }\n    }\n    acc\n  }, numeric(1))\n}\n",
+      "produces_plot": false,
+      "visible_tests": [
+        {
+          "name": "Uzly [-2, -1, 1, 2] -> [10, 4, 6, 3] v [0, 1]",
+          "code": "newton_interp(c(-2, -1, 1, 2), c(10, 4, 6, 3), c(0, 1))",
+          "expected": [4.5, 6.0],
+          "tolerance": 1e-6
+        },
+        {
+          "name": "Uzly [0, 1, 2] -> [1, 2, 0] v [0.5, 1.5]",
+          "code": "newton_interp(c(0, 1, 2), c(1, 2, 0), c(0.5, 1.5))",
+          "expected": [1.875, 1.375],
+          "tolerance": 1e-6
+        }
+      ],
+      "hidden_tests": [
+        {
+          "name": "Kubický polynom x^3 z uzlů [-1, 0, 1, 2] v [-0.5, 3]",
+          "code": "newton_interp(c(-1, 0, 1, 2), c(-1, 0, 1, 8), c(-0.5, 3))",
+          "expected": [-0.125, 27.0],
+          "tolerance": 1e-6
+        },
+        {
+          "name": "Přesný průchod uzly [-2, -1, 2]",
+          "code": "newton_interp(c(-2, -1, 1, 2), c(10, 4, 6, 3), c(-2, -1, 2))",
+          "expected": [10.0, 4.0, 3.0],
+          "tolerance": 1e-6
+        }
+      ],
+      "languages": {
+        "r": {
+          "starter_code": "newton_interp <- function(x, y, t) {\n  # Spočítejte poměrné diference a vyhodnoťte polynom v bodech t\n  \n}\n",
+          "solution_code": "newton_interp <- function(x, y, t) {\n  n <- length(x)\n  c <- y\n  if (n > 1) {\n    for (j in 2:n) {\n      for (i in n:j) {\n        c[i] <- (c[i] - c[i - 1]) / (x[i] - x[i - j + 1])\n      }\n    }\n  }\n  vapply(t, function(val) {\n    acc <- c[n]\n    if (n > 1) {\n      for (k in (n - 1):1) {\n        acc <- acc * (val - x[k]) + c[k]\n      }\n    }\n    acc\n  }, numeric(1))\n}\n",
+          "visible_tests": [
+            {
+              "name": "Uzly [-2, -1, 1, 2] -> [10, 4, 6, 3] v [0, 1]",
+              "code": "newton_interp(c(-2, -1, 1, 2), c(10, 4, 6, 3), c(0, 1))",
+              "expected": [4.5, 6.0],
+              "tolerance": 1e-6
+            },
+            {
+              "name": "Uzly [0, 1, 2] -> [1, 2, 0] v [0.5, 1.5]",
+              "code": "newton_interp(c(0, 1, 2), c(1, 2, 0), c(0.5, 1.5))",
+              "expected": [1.875, 1.375],
+              "tolerance": 1e-6
+            }
+          ],
+          "hidden_tests": [
+            {
+              "name": "Kubický polynom x^3 z uzlů [-1, 0, 1, 2] v [-0.5, 3]",
+              "code": "newton_interp(c(-1, 0, 1, 2), c(-1, 0, 1, 8), c(-0.5, 3))",
+              "expected": [-0.125, 27.0],
+              "tolerance": 1e-6
+            },
+            {
+              "name": "Přesný průchod uzly [-2, -1, 2]",
+              "code": "newton_interp(c(-2, -1, 1, 2), c(10, 4, 6, 3), c(-2, -1, 2))",
+              "expected": [10.0, 4.0, 3.0],
+              "tolerance": 1e-6
+            }
+          ]
+        },
+        "python": {
+          "starter_code": "def newton_interp(x, y, t):\n    # Spočítejte poměrné diference a vyhodnoťte polynom v bodech t\n    pass\n",
+          "solution_code": "def newton_interp(x, y, t):\n    n = len(x)\n    c = list(map(float, y))\n    for j in range(1, n):\n        for i in range(n - 1, j - 1, -1):\n            c[i] = (c[i] - c[i - 1]) / (x[i] - x[i - j])\n    res = []\n    for val in t:\n        acc = c[-1]\n        for k in range(n - 2, -1, -1):\n            acc = acc * (val - x[k]) + c[k]\n        res.append(float(acc))\n    return res\n",
+          "visible_tests": [
+            {
+              "name": "Uzly [-2, -1, 1, 2] -> [10, 4, 6, 3] v [0, 1]",
+              "code": "newton_interp([-2, -1, 1, 2], [10, 4, 6, 3], [0.0, 1.0])",
+              "expected": [4.5, 6.0],
+              "tolerance": 1e-6
+            },
+            {
+              "name": "Uzly [0, 1, 2] -> [1, 2, 0] v [0.5, 1.5]",
+              "code": "newton_interp([0, 1, 2], [1, 2, 0], [0.5, 1.5])",
+              "expected": [1.875, 1.375],
+              "tolerance": 1e-6
+            }
+          ],
+          "hidden_tests": [
+            {
+              "name": "Kubický polynom x^3 z uzlů [-1, 0, 1, 2] v [-0.5, 3]",
+              "code": "newton_interp([-1, 0, 1, 2], [-1, 0, 1, 8], [-0.5, 3.0])",
+              "expected": [-0.125, 27.0],
+              "tolerance": 1e-6
+            },
+            {
+              "name": "Přesný průchod uzly [-2, -1, 2]",
+              "code": "newton_interp([-2, -1, 1, 2], [10, 4, 6, 3], [-2.0, -1.0, 2.0])",
+              "expected": [10.0, 4.0, 3.0],
+              "tolerance": 1e-6
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Krok 1: Inicializujte vektor koeficientů `c = y` a pro `j` od nižších k vyšším řádům přepisujte `c[i]` pozpátku od konce: `(c[i] - c[i-1]) / (x[i] - x[i - offset])`.",
+        "Krok 2: Výsledné hodnoty `c` jsou přesně horní diagonála tabulky poměrných diferencí.",
+        "Vysvětlení: Zobecněným Hornerem pak vyhodnotíte $P(t)$ shora dolů v čase $O(n)$ na každý bod `t`."
+      ],
+      "explanation": "Newtonův interpolační tvar přes poměrné diference umožňuje inkrementální přidávání dalších uzlů bez přepočtu stávajících koeficientů."
+    },
+    {
+      "id": "num-code-22",
+      "number": 22,
+      "type": "code_task",
+      "language": "r",
+      "topic_id": "04c-derivovani-integrace",
+      "title": "Numerické derivování (dopředná a centrální diference)",
+      "text": "Implementujte funkci `num_diff(f, x, h=1e-4, method='central')`, která odhadne první derivaci funkce `f` v bodě `x` s krokem `h` buď dopřednou diferencí (`method == 'forward'`), nebo centrální diferencí (`method == 'central'`).",
+      "formula": "f'_+(x) \\approx \\frac{f(x+h)-f(x)}{h}, \\qquad f'_c(x) \\approx \\frac{f(x+h)-f(x-h)}{2h}",
+      "starter_code": "num_diff <- function(f, x, h = 1e-4, method = \"central\") {\n  # Vraťte dopřednou nebo centrální diferenci podle parametru method\n  \n}\n",
+      "solution_code": "num_diff <- function(f, x, h = 1e-4, method = \"central\") {\n  if (method == \"forward\") {\n    return((f(x + h) - f(x)) / h)\n  }\n  (f(x + h) - f(x - h)) / (2 * h)\n}\n",
+      "produces_plot": false,
+      "visible_tests": [
+        {
+          "name": "Dopředná diference sin(x) v x = 1, h = 0.01",
+          "code": "num_diff(sin, 1, h = 0.01, method = \"forward\")",
+          "expected": 0.53608598,
+          "tolerance": 1e-5
+        },
+        {
+          "name": "Centrální diference sin(x) v x = 1, h = 0.01",
+          "code": "num_diff(sin, 1, h = 0.01, method = \"central\")",
+          "expected": 0.5402933,
+          "tolerance": 1e-5
+        }
+      ],
+      "hidden_tests": [
+        {
+          "name": "Centrální diference exp(x) v x = 0, h = 1e-4",
+          "code": "num_diff(exp, 0, h = 1e-4, method = \"central\")",
+          "expected": 1.0000000017,
+          "tolerance": 1e-5
+        },
+        {
+          "name": "Centrální diference x^2 je přesná pro libovolné h",
+          "code": "num_diff(function(x) x^2, 3, h = 0.5, method = \"central\")",
+          "expected": 6.0,
+          "tolerance": 1e-8
+        }
+      ],
+      "languages": {
+        "r": {
+          "starter_code": "num_diff <- function(f, x, h = 1e-4, method = \"central\") {\n  # Vraťte dopřednou nebo centrální diferenci podle parametru method\n  \n}\n",
+          "solution_code": "num_diff <- function(f, x, h = 1e-4, method = \"central\") {\n  if (method == \"forward\") {\n    return((f(x + h) - f(x)) / h)\n  }\n  (f(x + h) - f(x - h)) / (2 * h)\n}\n",
+          "visible_tests": [
+            {
+              "name": "Dopředná diference sin(x) v x = 1, h = 0.01",
+              "code": "num_diff(sin, 1, h = 0.01, method = \"forward\")",
+              "expected": 0.53608598,
+              "tolerance": 1e-5
+            },
+            {
+              "name": "Centrální diference sin(x) v x = 1, h = 0.01",
+              "code": "num_diff(sin, 1, h = 0.01, method = \"central\")",
+              "expected": 0.5402933,
+              "tolerance": 1e-5
+            }
+          ],
+          "hidden_tests": [
+            {
+              "name": "Centrální diference exp(x) v x = 0, h = 1e-4",
+              "code": "num_diff(exp, 0, h = 1e-4, method = \"central\")",
+              "expected": 1.0000000017,
+              "tolerance": 1e-5
+            },
+            {
+              "name": "Centrální diference x^2 je přesná pro libovolné h",
+              "code": "num_diff(function(x) x^2, 3, h = 0.5, method = \"central\")",
+              "expected": 6.0,
+              "tolerance": 1e-8
+            }
+          ]
+        },
+        "python": {
+          "starter_code": "import math\n\ndef num_diff(f, x, h=1e-4, method='central'):\n    # Vraťte dopřednou nebo centrální diferenci podle parametru method\n    pass\n",
+          "solution_code": "import math\n\ndef num_diff(f, x, h=1e-4, method='central'):\n    if method == 'forward':\n        return (f(x + h) - f(x)) / h\n    return (f(x + h) - f(x - h)) / (2.0 * h)\n",
+          "visible_tests": [
+            {
+              "name": "Dopředná diference sin(x) v x = 1, h = 0.01",
+              "code": "num_diff(math.sin, 1.0, h=0.01, method='forward')",
+              "expected": 0.53608598,
+              "tolerance": 1e-5
+            },
+            {
+              "name": "Centrální diference sin(x) v x = 1, h = 0.01",
+              "code": "num_diff(math.sin, 1.0, h=0.01, method='central')",
+              "expected": 0.5402933,
+              "tolerance": 1e-5
+            }
+          ],
+          "hidden_tests": [
+            {
+              "name": "Centrální diference exp(x) v x = 0, h = 1e-4",
+              "code": "num_diff(math.exp, 0.0, h=1e-4, method='central')",
+              "expected": 1.0000000017,
+              "tolerance": 1e-5
+            },
+            {
+              "name": "Centrální diference x^2 je přesná pro libovolné h",
+              "code": "num_diff(lambda x: x**2, 3.0, h=0.5, method='central')",
+              "expected": 6.0,
+              "tolerance": 1e-8
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Krok 1: Dopředná diference bere krok pouze doprava: `(f(x + h) - f(x)) / h` (chyba $O(h)$).",
+        "Krok 2: Centrální diference bere symetrické body `x - h` a `x + h` a dělí vzdáleností `2 * h`.",
+        "Vysvětlení: Centrální diference ruší sudé členy Taylorova rozvoje, takže má chybu $O(h^2)$ (zbytek $-\\frac{h^2}{6}f'''(\\xi)$)."
+      ],
+      "explanation": "Symetrická centrální diference dosahuje řádu $O(h^2)$ a pro kvadratické polynomy je dokonce zcela přesná bez ohledu na velikost kroku $h$."
+    },
+    {
+      "id": "num-code-23",
+      "number": 23,
+      "type": "code_task",
+      "language": "r",
+      "topic_id": "04c-derivovani-integrace",
+      "title": "Složené Simpsonovo pravidlo",
+      "text": "Implementujte funkci `simpson_int(f, a, b, n=100)`, která vypočítá určitý integrál funkce `f` na `[a, b]` pomocí složeného Simpsonova pravidla pro sudý počet podintervalů `n >= 2`. Pro liché `n` nebo `n < 2` vyvolejte chybu.",
+      "formula": "S_n = \\frac{h}{3}\\left(f_0 + 4\\sum_{i\\text{ lichá}} f_i + 2\\sum_{i\\text{ sudá}} f_i + f_n\\right), \\quad h = \\frac{b - a}{n}",
+      "starter_code": "simpson_int <- function(f, a, b, n = 100) {\n  # Ověřte sudé n >= 2 a spočítejte složené Simpsonovo pravidlo\n  \n}\n",
+      "solution_code": "simpson_int <- function(f, a, b, n = 100) {\n  if (n < 2 || n %% 2 != 0) stop(\"n musi byt sude >= 2\")\n  h <- (b - a) / n\n  x <- seq(a, b, length.out = n + 1)\n  y <- vapply(x, f, numeric(1))\n  idx_odd <- seq(2, n, by = 2)\n  idx_even <- if (n > 2) seq(3, n - 1, by = 2) else integer(0)\n  (h / 3) * (y[1] + 4 * sum(y[idx_odd]) + 2 * sum(y[idx_even]) + y[n + 1])\n}\n",
+      "produces_plot": false,
+      "visible_tests": [
+        {
+          "name": "int_0^pi x^2 * sin(x) dx pro n = 100 (= pi^2 - 4)",
+          "code": "simpson_int(function(x) x^2 * sin(x), 0, pi, n = 100)",
+          "expected": 5.8696044,
+          "tolerance": 1e-6
+        },
+        {
+          "name": "int_0^2 x^3 dx pro n = 2 (přesné pro polynom 3. st. = 4.0)",
+          "code": "simpson_int(function(x) x^3, 0, 2, n = 2)",
+          "expected": 4.0,
+          "tolerance": 1e-8
+        }
+      ],
+      "hidden_tests": [
+        {
+          "name": "int_-1^1 exp(x) dx pro n = 8",
+          "code": "simpson_int(exp, -1, 1, n = 8)",
+          "expected": 2.35045302,
+          "tolerance": 1e-6
+        },
+        {
+          "name": "int_0^1 (3*x^2 + 1) dx pro n = 4 (= 2.0)",
+          "code": "simpson_int(function(x) 3 * x^2 + 1, 0, 1, n = 4)",
+          "expected": 2.0,
+          "tolerance": 1e-8
+        }
+      ],
+      "languages": {
+        "r": {
+          "starter_code": "simpson_int <- function(f, a, b, n = 100) {\n  # Ověřte sudé n >= 2 a spočítejte složené Simpsonovo pravidlo\n  \n}\n",
+          "solution_code": "simpson_int <- function(f, a, b, n = 100) {\n  if (n < 2 || n %% 2 != 0) stop(\"n musi byt sude >= 2\")\n  h <- (b - a) / n\n  x <- seq(a, b, length.out = n + 1)\n  y <- vapply(x, f, numeric(1))\n  idx_odd <- seq(2, n, by = 2)\n  idx_even <- if (n > 2) seq(3, n - 1, by = 2) else integer(0)\n  (h / 3) * (y[1] + 4 * sum(y[idx_odd]) + 2 * sum(y[idx_even]) + y[n + 1])\n}\n",
+          "visible_tests": [
+            {
+              "name": "int_0^pi x^2 * sin(x) dx pro n = 100 (= pi^2 - 4)",
+              "code": "simpson_int(function(x) x^2 * sin(x), 0, pi, n = 100)",
+              "expected": 5.8696044,
+              "tolerance": 1e-6
+            },
+            {
+              "name": "int_0^2 x^3 dx pro n = 2 (přesné pro polynom 3. st. = 4.0)",
+              "code": "simpson_int(function(x) x^3, 0, 2, n = 2)",
+              "expected": 4.0,
+              "tolerance": 1e-8
+            }
+          ],
+          "hidden_tests": [
+            {
+              "name": "int_-1^1 exp(x) dx pro n = 8",
+              "code": "simpson_int(exp, -1, 1, n = 8)",
+              "expected": 2.35045302,
+              "tolerance": 1e-6
+            },
+            {
+              "name": "int_0^1 (3*x^2 + 1) dx pro n = 4 (= 2.0)",
+              "code": "simpson_int(function(x) 3 * x^2 + 1, 0, 1, n = 4)",
+              "expected": 2.0,
+              "tolerance": 1e-8
+            }
+          ]
+        },
+        "python": {
+          "starter_code": "import math\n\ndef simpson_int(f, a, b, n=100):\n    # Ověřte sudé n >= 2 a spočítejte složené Simpsonovo pravidlo\n    pass\n",
+          "solution_code": "import math\n\ndef simpson_int(f, a, b, n=100):\n    if n < 2 or n % 2 != 0:\n        raise ValueError('n musi byt sude >= 2')\n    h = (b - a) / n\n    total = f(a) + f(b)\n    for i in range(1, n):\n        total += (4.0 if i % 2 == 1 else 2.0) * f(a + i * h)\n    return total * h / 3.0\n",
+          "visible_tests": [
+            {
+              "name": "int_0^pi x^2 * sin(x) dx pro n = 100 (= pi^2 - 4)",
+              "code": "simpson_int(lambda x: x**2 * math.sin(x), 0.0, math.pi, n=100)",
+              "expected": 5.8696044,
+              "tolerance": 1e-6
+            },
+            {
+              "name": "int_0^2 x^3 dx pro n = 2 (přesné pro polynom 3. st. = 4.0)",
+              "code": "simpson_int(lambda x: x**3, 0.0, 2.0, n=2)",
+              "expected": 4.0,
+              "tolerance": 1e-8
+            }
+          ],
+          "hidden_tests": [
+            {
+              "name": "int_-1^1 exp(x) dx pro n = 8",
+              "code": "simpson_int(math.exp, -1.0, 1.0, n=8)",
+              "expected": 2.35045302,
+              "tolerance": 1e-6
+            },
+            {
+              "name": "int_0^1 (3*x^2 + 1) dx pro n = 4 (= 2.0)",
+              "code": "simpson_int(lambda x: 3 * x**2 + 1, 0.0, 1.0, n=4)",
+              "expected": 2.0,
+              "tolerance": 1e-8
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Krok 1: Zkontrolujte `n >= 2` a sudost `n`; při `n == 2` nejsou žádné vnitřní sudé uzly (jen krajní a prostřední s vahou 4).",
+        "Krok 2: Liché uzly `i = 1, 3, ..., n-1` mají váhu `4`, sudé vnitřní uzly `i = 2, 4, ..., n-2` váhu `2`.",
+        "Vysvětlení: V R pozor na indexování od 1 — prvek `y[2]` odpovídá uzlu $x_1$ s vahou 4."
+      ],
+      "explanation": "Složené Simpsonovo pravidlo nahrazuje graf po dvojicích intervalů parabolami, díky čemuž dosahuje chyby $O(h^4)$ a je přesné až pro kubické polynomy."
+    },
+    {
+      "id": "num-code-24",
+      "number": 24,
+      "type": "code_task",
+      "language": "r",
+      "topic_id": "04d-odr",
+      "title": "Explicitní Eulerova metoda pro ODR",
+      "text": "Implementujte funkci `euler_ode(f, x0, y0, h, n)`, která pro Cauchyovu úlohu $y' = f(x, y),\\; y(x_0) = y_0$ provede `n` kroků délky `h` explicitní Eulerovou metodou a vrátí vektor/seznam hodnot `[y_0, y_1, ..., y_n]` délky `n + 1`.",
+      "formula": "y_{k+1} = y_k + h\\,f(x_k, y_k), \\qquad x_{k+1} = x_k + h",
+      "starter_code": "euler_ode <- function(f, x0, y0, h, n) {\n  # Vraťte vektor délky n + 1 s hodnotami řešení explicitní Eulerovou metodou\n  \n}\n",
+      "solution_code": "euler_ode <- function(f, x0, y0, h, n) {\n  y <- numeric(n + 1)\n  y[1] <- y0\n  x <- x0\n  for (i in seq_len(n)) {\n    y[i + 1] <- y[i] + h * f(x, y[i])\n    x <- x + h\n  }\n  y\n}\n",
+      "produces_plot": false,
+      "visible_tests": [
+        {
+          "name": "y' = x^2 - 0.2*y, y(-2) = -1, h = 1, n = 5",
+          "code": "euler_ode(function(x, y) x^2 - 0.2 * y, -2, -1, 1, 5)",
+          "expected": [-1.0, 3.2, 3.56, 2.848, 3.2784, 6.62272],
+          "tolerance": 1e-5
+        },
+        {
+          "name": "y' = y, y(0) = 1, h = 0.5, n = 1 -> [1.0, 1.5]",
+          "code": "euler_ode(function(x, y) y, 0, 1, 0.5, 1)",
+          "expected": [1.0, 1.5],
+          "tolerance": 1e-6
+        }
+      ],
+      "hidden_tests": [
+        {
+          "name": "y' = y, y(0) = 1, h = 0.5, n = 2 -> [1.0, 1.5, 2.25]",
+          "code": "euler_ode(function(x, y) y, 0, 1, 0.5, 2)",
+          "expected": [1.0, 1.5, 2.25],
+          "tolerance": 1e-6
+        },
+        {
+          "name": "Konstantní pravá strana y' = 3, y(0) = 2, h = 0.5, n = 3",
+          "code": "euler_ode(function(x, y) 3, 0, 2, 0.5, 3)",
+          "expected": [2.0, 3.5, 5.0, 6.5],
+          "tolerance": 1e-6
+        }
+      ],
+      "languages": {
+        "r": {
+          "starter_code": "euler_ode <- function(f, x0, y0, h, n) {\n  # Vraťte vektor délky n + 1 s hodnotami řešení explicitní Eulerovou metodou\n  \n}\n",
+          "solution_code": "euler_ode <- function(f, x0, y0, h, n) {\n  y <- numeric(n + 1)\n  y[1] <- y0\n  x <- x0\n  for (i in seq_len(n)) {\n    y[i + 1] <- y[i] + h * f(x, y[i])\n    x <- x + h\n  }\n  y\n}\n",
+          "visible_tests": [
+            {
+              "name": "y' = x^2 - 0.2*y, y(-2) = -1, h = 1, n = 5",
+              "code": "euler_ode(function(x, y) x^2 - 0.2 * y, -2, -1, 1, 5)",
+              "expected": [-1.0, 3.2, 3.56, 2.848, 3.2784, 6.62272],
+              "tolerance": 1e-5
+            },
+            {
+              "name": "y' = y, y(0) = 1, h = 0.5, n = 1 -> [1.0, 1.5]",
+              "code": "euler_ode(function(x, y) y, 0, 1, 0.5, 1)",
+              "expected": [1.0, 1.5],
+              "tolerance": 1e-6
+            }
+          ],
+          "hidden_tests": [
+            {
+              "name": "y' = y, y(0) = 1, h = 0.5, n = 2 -> [1.0, 1.5, 2.25]",
+              "code": "euler_ode(function(x, y) y, 0, 1, 0.5, 2)",
+              "expected": [1.0, 1.5, 2.25],
+              "tolerance": 1e-6
+            },
+            {
+              "name": "Konstantní pravá strana y' = 3, y(0) = 2, h = 0.5, n = 3",
+              "code": "euler_ode(function(x, y) 3, 0, 2, 0.5, 3)",
+              "expected": [2.0, 3.5, 5.0, 6.5],
+              "tolerance": 1e-6
+            }
+          ]
+        },
+        "python": {
+          "starter_code": "def euler_ode(f, x0, y0, h, n):\n    # Vraťte seznam délky n + 1 s hodnotami řešení explicitní Eulerovou metodou\n    pass\n",
+          "solution_code": "def euler_ode(f, x0, y0, h, n):\n    y = [float(y0)]\n    x = float(x0)\n    for _ in range(n):\n        y.append(y[-1] + h * f(x, y[-1]))\n        x += h\n    return y\n",
+          "visible_tests": [
+            {
+              "name": "y' = x^2 - 0.2*y, y(-2) = -1, h = 1, n = 5",
+              "code": "euler_ode(lambda x, y: x**2 - 0.2 * y, -2, -1, 1, 5)",
+              "expected": [-1.0, 3.2, 3.56, 2.848, 3.2784, 6.62272],
+              "tolerance": 1e-5
+            },
+            {
+              "name": "y' = y, y(0) = 1, h = 0.5, n = 1 -> [1.0, 1.5]",
+              "code": "euler_ode(lambda x, y: y, 0, 1, 0.5, 1)",
+              "expected": [1.0, 1.5],
+              "tolerance": 1e-6
+            }
+          ],
+          "hidden_tests": [
+            {
+              "name": "y' = y, y(0) = 1, h = 0.5, n = 2 -> [1.0, 1.5, 2.25]",
+              "code": "euler_ode(lambda x, y: y, 0, 1, 0.5, 2)",
+              "expected": [1.0, 1.5, 2.25],
+              "tolerance": 1e-6
+            },
+            {
+              "name": "Konstantní pravá strana y' = 3, y(0) = 2, h = 0.5, n = 3",
+              "code": "euler_ode(lambda x, y: 3, 0, 2, 0.5, 3)",
+              "expected": [2.0, 3.5, 5.0, 6.5],
+              "tolerance": 1e-6
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Krok 1: Začněte výsledný vektor počáteční hodnotou `y0` (délka výsledku bude `n + 1`).",
+        "Krok 2: V každém kroku přičtěte `h * f(x, y_curr)` a posuňte `x = x + h`.",
+        "Vysvětlení: Explicitní Eulerova metoda je metoda 1. řádu ($O(h)$) s jedním vyhodnocením pravé strany za krok."
+      ],
+      "explanation": "Explicitní Eulerova metoda posouvá řešení po tečně ze začátku kroku; je jednoduchá, ale vyžaduje malý krok $h$ pro přesnost i stabilitu."
+    },
+    {
+      "id": "num-code-25",
+      "number": 25,
+      "type": "code_task",
+      "language": "r",
+      "topic_id": "04d-odr",
+      "title": "Heunova metoda (RK2) pro ODR",
+      "text": "Implementujte funkci `heun_ode(f, x0, y0, h, n)`, která pro Cauchyovu úlohu $y' = f(x, y),\\; y(x_0) = y_0$ provede `n` kroků délky `h` Heunovou metodou (RK2) a vrátí vektor/seznam `[y_0, y_1, ..., y_n]` délky `n + 1`.",
+      "formula": "k_1 = f(x_i, y_i), \\quad k_2 = f(x_i + h, y_i + h k_1), \\quad y_{i+1} = y_i + \\frac{h}{2}(k_1 + k_2)",
+      "starter_code": "heun_ode <- function(f, x0, y0, h, n) {\n  # Vraťte vektor délky n + 1 s hodnotami řešení Heunovou metodou (RK2)\n  \n}\n",
+      "solution_code": "heun_ode <- function(f, x0, y0, h, n) {\n  y <- numeric(n + 1)\n  y[1] <- y0\n  x <- x0\n  for (i in seq_len(n)) {\n    k1 <- f(x, y[i])\n    k2 <- f(x + h, y[i] + h * k1)\n    y[i + 1] <- y[i] + (h / 2) * (k1 + k2)\n    x <- x + h\n  }\n  y\n}\n",
+      "produces_plot": false,
+      "visible_tests": [
+        {
+          "name": "y' = x^2 - 0.2*y, y(-2) = -1, h = 1, n = 5",
+          "code": "heun_ode(function(x, y) x^2 - 0.2 * y, -2, -1, 1, 5)",
+          "expected": [-1.0, 1.28, 1.4496, 1.688672, 3.78471072, 9.20346313],
+          "tolerance": 1e-5
+        },
+        {
+          "name": "y' = y, y(0) = 1, h = 0.5, n = 1 -> [1.0, 1.625]",
+          "code": "heun_ode(function(x, y) y, 0, 1, 0.5, 1)",
+          "expected": [1.0, 1.625],
+          "tolerance": 1e-6
+        }
+      ],
+      "hidden_tests": [
+        {
+          "name": "y' = x + y, y(0) = 1, h = 0.2, n = 1 -> [1.0, 1.24]",
+          "code": "heun_ode(function(x, y) x + y, 0, 1, 0.2, 1)",
+          "expected": [1.0, 1.24],
+          "tolerance": 1e-6
+        },
+        {
+          "name": "Lineární směrnice y' = 2*x, y(0) = 0, h = 0.5, n = 2 (přesné x^2 = [0, 0.25, 1.0])",
+          "code": "heun_ode(function(x, y) 2 * x, 0, 0, 0.5, 2)",
+          "expected": [0.0, 0.25, 1.0],
+          "tolerance": 1e-6
+        }
+      ],
+      "languages": {
+        "r": {
+          "starter_code": "heun_ode <- function(f, x0, y0, h, n) {\n  # Vraťte vektor délky n + 1 s hodnotami řešení Heunovou metodou (RK2)\n  \n}\n",
+          "solution_code": "heun_ode <- function(f, x0, y0, h, n) {\n  y <- numeric(n + 1)\n  y[1] <- y0\n  x <- x0\n  for (i in seq_len(n)) {\n    k1 <- f(x, y[i])\n    k2 <- f(x + h, y[i] + h * k1)\n    y[i + 1] <- y[i] + (h / 2) * (k1 + k2)\n    x <- x + h\n  }\n  y\n}\n",
+          "visible_tests": [
+            {
+              "name": "y' = x^2 - 0.2*y, y(-2) = -1, h = 1, n = 5",
+              "code": "heun_ode(function(x, y) x^2 - 0.2 * y, -2, -1, 1, 5)",
+              "expected": [-1.0, 1.28, 1.4496, 1.688672, 3.78471072, 9.20346313],
+              "tolerance": 1e-5
+            },
+            {
+              "name": "y' = y, y(0) = 1, h = 0.5, n = 1 -> [1.0, 1.625]",
+              "code": "heun_ode(function(x, y) y, 0, 1, 0.5, 1)",
+              "expected": [1.0, 1.625],
+              "tolerance": 1e-6
+            }
+          ],
+          "hidden_tests": [
+            {
+              "name": "y' = x + y, y(0) = 1, h = 0.2, n = 1 -> [1.0, 1.24]",
+              "code": "heun_ode(function(x, y) x + y, 0, 1, 0.2, 1)",
+              "expected": [1.0, 1.24],
+              "tolerance": 1e-6
+            },
+            {
+              "name": "Lineární směrnice y' = 2*x, y(0) = 0, h = 0.5, n = 2 (přesné x^2 = [0, 0.25, 1.0])",
+              "code": "heun_ode(function(x, y) 2 * x, 0, 0, 0.5, 2)",
+              "expected": [0.0, 0.25, 1.0],
+              "tolerance": 1e-6
+            }
+          ]
+        },
+        "python": {
+          "starter_code": "def heun_ode(f, x0, y0, h, n):\n    # Vraťte seznam délky n + 1 s hodnotami řešení Heunovou metodou (RK2)\n    pass\n",
+          "solution_code": "def heun_ode(f, x0, y0, h, n):\n    y = [float(y0)]\n    x = float(x0)\n    for _ in range(n):\n        k1 = f(x, y[-1])\n        k2 = f(x + h, y[-1] + h * k1)\n        y.append(y[-1] + 0.5 * h * (k1 + k2))\n        x += h\n    return y\n",
+          "visible_tests": [
+            {
+              "name": "y' = x^2 - 0.2*y, y(-2) = -1, h = 1, n = 5",
+              "code": "heun_ode(lambda x, y: x**2 - 0.2 * y, -2, -1, 1, 5)",
+              "expected": [-1.0, 1.28, 1.4496, 1.688672, 3.78471072, 9.20346313],
+              "tolerance": 1e-5
+            },
+            {
+              "name": "y' = y, y(0) = 1, h = 0.5, n = 1 -> [1.0, 1.625]",
+              "code": "heun_ode(lambda x, y: y, 0, 1, 0.5, 1)",
+              "expected": [1.0, 1.625],
+              "tolerance": 1e-6
+            }
+          ],
+          "hidden_tests": [
+            {
+              "name": "y' = x + y, y(0) = 1, h = 0.2, n = 1 -> [1.0, 1.24]",
+              "code": "heun_ode(lambda x, y: x + y, 0, 1, 0.2, 1)",
+              "expected": [1.0, 1.24],
+              "tolerance": 1e-6
+            },
+            {
+              "name": "Lineární směrnice y' = 2*x, y(0) = 0, h = 0.5, n = 2 (přesné x^2 = [0, 0.25, 1.0])",
+              "code": "heun_ode(lambda x, y: 2 * x, 0, 0, 0.5, 2)",
+              "expected": [0.0, 0.25, 1.0],
+              "tolerance": 1e-6
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Krok 1: Spočítejte sklon na začátku kroku `k1 = f(x, y_curr)` a predikovanou hodnotu na konci kroku `y_curr + h * k1`.",
+        "Krok 2: Vyhodnoťte sklon v predikovaném konci `k2 = f(x + h, y_curr + h * k1)` a vezměte průměr `0.5 * (k1 + k2)`.",
+        "Vysvětlení: Heunova metoda je jednokroková dvoustupňová metoda 2. řádu s globální chybou $O(h^2)$."
+      ],
+      "explanation": "Heunova metoda průměruje směrnice na začátku a na konci kroku (obdoba lichoběžníkového pravidla pro ODR), čímž snižuje globální chybu z $O(h)$ na $O(h^2)$."
+    },
+    {
+      "id": "num-code-26",
+      "number": 26,
+      "type": "code_task",
+      "language": "r",
+      "topic_id": "04c-derivovani-integrace",
+      "title": "Zkoušková úloha: Vnořená Simpsonova kvadratura a bisekce",
+      "text": "Implementujte funkci `nested_simpson_bisection(target=1.31848, a=0, b=20, n=100, tol=1e-6)`, která najde horní mez $p \\in [a, b]$ tak, aby platilo $\\int_0^p \\int_0^{2\\pi} e^{-\\alpha x}\\sin(x)\\,dx\\,d\\alpha = \\text{target}$, pomocí vnořeného složeného Simpsonova pravidla (`n` dílků pro vnitřní i vnější integrál) a bisekce.",
+      "formula": "F(p) = \\int_0^p \\left(\\int_0^{2\\pi} e^{-\\alpha x}\\sin(x)\\,dx\\right)d\\alpha - \\text{target} = 0",
+      "starter_code": "nested_simpson_bisection <- function(target = 1.31848, a = 0, b = 20, n = 100, tol = 1e-6) {\n  # Napište pomocnou Simpsonovu kvadraturu a řešte F(p) = 0 bisekcí\n  \n}\n",
+      "solution_code": "nested_simpson_bisection <- function(target = 1.31848, a = 0, b = 20, n = 100, tol = 1e-6) {\n  simp <- function(f, lo, hi, m) {\n    h <- (hi - lo) / m\n    x <- seq(lo, hi, length.out = m + 1)\n    y <- f(x)\n    idx_odd <- seq(2, m, by = 2)\n    idx_even <- if (m > 2) seq(3, m - 1, by = 2) else integer(0)\n    (h / 3) * (y[1] + 4 * sum(y[idx_odd]) + 2 * sum(y[idx_even]) + y[m + 1])\n  }\n  g <- function(p) {\n    if (p == 0) return(-target)\n    simp(\n      function(alphas) vapply(alphas, function(al) simp(function(x) exp(-al * x) * sin(x), 0, 2 * pi, n), numeric(1)),\n      0, p, n\n    ) - target\n  }\n  fa <- g(a)\n  for (i in seq_len(100)) {\n    mid <- 0.5 * (a + b)\n    fmid <- g(mid)\n    if (abs(fmid) < tol || 0.5 * (b - a) < tol) return(mid)\n    if (fa * fmid < 0) {\n      b <- mid\n    } else {\n      a <- mid\n      fa <- fmid\n    }\n  }\n  0.5 * (a + b)\n}\n",
+      "produces_plot": false,
+      "visible_tests": [
+        {
+          "name": "Zkoušková hodnota target = 1.31848 při n = 100 (~ 10.0195)",
+          "code": "nested_simpson_bisection(1.31848, 0, 20, n = 100, tol = 1e-6)",
+          "expected": 10.01953125,
+          "tolerance": 1e-4
+        },
+        {
+          "name": "Menší cílový integrál target = 1.0 při n = 100",
+          "code": "nested_simpson_bisection(1.0, 0, 20, n = 100, tol = 1e-6)",
+          "expected": 2.2504425,
+          "tolerance": 1e-4
+        }
+      ],
+      "hidden_tests": [
+        {
+          "name": "Vyšší přesnost sítě n = 200 pro target = 1.31848",
+          "code": "nested_simpson_bisection(1.31848, 0, 20, n = 200, tol = 1e-6)",
+          "expected": 10.00091553,
+          "tolerance": 1e-4
+        },
+        {
+          "name": "Cílový integrál target = 0.5 při n = 60",
+          "code": "nested_simpson_bisection(0.5, 0, 20, n = 60, tol = 1e-6)",
+          "expected": 0.7632494,
+          "tolerance": 1e-4
+        }
+      ],
+      "languages": {
+        "r": {
+          "starter_code": "nested_simpson_bisection <- function(target = 1.31848, a = 0, b = 20, n = 100, tol = 1e-6) {\n  # Napište pomocnou Simpsonovu kvadraturu a řešte F(p) = 0 bisekcí\n  \n}\n",
+          "solution_code": "nested_simpson_bisection <- function(target = 1.31848, a = 0, b = 20, n = 100, tol = 1e-6) {\n  simp <- function(f, lo, hi, m) {\n    h <- (hi - lo) / m\n    x <- seq(lo, hi, length.out = m + 1)\n    y <- f(x)\n    idx_odd <- seq(2, m, by = 2)\n    idx_even <- if (m > 2) seq(3, m - 1, by = 2) else integer(0)\n    (h / 3) * (y[1] + 4 * sum(y[idx_odd]) + 2 * sum(y[idx_even]) + y[m + 1])\n  }\n  g <- function(p) {\n    if (p == 0) return(-target)\n    simp(\n      function(alphas) vapply(alphas, function(al) simp(function(x) exp(-al * x) * sin(x), 0, 2 * pi, n), numeric(1)),\n      0, p, n\n    ) - target\n  }\n  fa <- g(a)\n  for (i in seq_len(100)) {\n    mid <- 0.5 * (a + b)\n    fmid <- g(mid)\n    if (abs(fmid) < tol || 0.5 * (b - a) < tol) return(mid)\n    if (fa * fmid < 0) {\n      b <- mid\n    } else {\n      a <- mid\n      fa <- fmid\n    }\n  }\n  0.5 * (a + b)\n}\n",
+          "visible_tests": [
+            {
+              "name": "Zkoušková hodnota target = 1.31848 při n = 100 (~ 10.0195)",
+              "code": "nested_simpson_bisection(1.31848, 0, 20, n = 100, tol = 1e-6)",
+              "expected": 10.01953125,
+              "tolerance": 1e-4
+            },
+            {
+              "name": "Menší cílový integrál target = 1.0 při n = 100",
+              "code": "nested_simpson_bisection(1.0, 0, 20, n = 100, tol = 1e-6)",
+              "expected": 2.2504425,
+              "tolerance": 1e-4
+            }
+          ],
+          "hidden_tests": [
+            {
+              "name": "Vyšší přesnost sítě n = 200 pro target = 1.31848",
+              "code": "nested_simpson_bisection(1.31848, 0, 20, n = 200, tol = 1e-6)",
+              "expected": 10.00091553,
+              "tolerance": 1e-4
+            },
+            {
+              "name": "Cílový integrál target = 0.5 při n = 60",
+              "code": "nested_simpson_bisection(0.5, 0, 20, n = 60, tol = 1e-6)",
+              "expected": 0.7632494,
+              "tolerance": 1e-4
+            }
+          ]
+        },
+        "python": {
+          "starter_code": "import math\n\ndef nested_simpson_bisection(target=1.31848, a=0.0, b=20.0, n=100, tol=1e-6):\n    # Napište pomocnou Simpsonovu kvadraturu a řešte F(p) = 0 bisekcí\n    pass\n",
+          "solution_code": "import math\n\ndef nested_simpson_bisection(target=1.31848, a=0.0, b=20.0, n=100, tol=1e-6):\n    def simp(f, lo, hi, m):\n        h = (hi - lo) / m\n        s = f(lo) + f(hi)\n        for i in range(1, m):\n            s += (4.0 if i % 2 == 1 else 2.0) * f(lo + i * h)\n        return s * h / 3.0\n\n    def g(p):\n        if p == 0.0:\n            return -target\n        return simp(\n            lambda al: simp(lambda x: math.exp(-al * x) * math.sin(x), 0.0, 2.0 * math.pi, n),\n            0.0,\n            p,\n            n,\n        ) - target\n\n    fa = g(a)\n    for _ in range(100):\n        mid = 0.5 * (a + b)\n        fmid = g(mid)\n        if abs(fmid) < tol or 0.5 * (b - a) < tol:\n            return mid\n        if fa * fmid < 0:\n            b = mid\n        else:\n            a = mid\n            fa = fmid\n    return 0.5 * (a + b)\n",
+          "visible_tests": [
+            {
+              "name": "Zkoušková hodnota target = 1.31848 při n = 100 (~ 10.0195)",
+              "code": "nested_simpson_bisection(1.31848, 0.0, 20.0, n=100, tol=1e-6)",
+              "expected": 10.01953125,
+              "tolerance": 1e-4
+            },
+            {
+              "name": "Menší cílový integrál target = 1.0 při n = 100",
+              "code": "nested_simpson_bisection(1.0, 0.0, 20.0, n=100, tol=1e-6)",
+              "expected": 2.2504425,
+              "tolerance": 1e-4
+            }
+          ],
+          "hidden_tests": [
+            {
+              "name": "Vyšší přesnost sítě n = 200 pro target = 1.31848",
+              "code": "nested_simpson_bisection(1.31848, 0.0, 20.0, n=200, tol=1e-6)",
+              "expected": 10.00091553,
+              "tolerance": 1e-4
+            },
+            {
+              "name": "Cílový integrál target = 0.5 při n = 60",
+              "code": "nested_simpson_bisection(0.5, 0.0, 20.0, n=60, tol=1e-6)",
+              "expected": 0.7632494,
+              "tolerance": 1e-4
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Krok 1: Napište obecnou funkci `simp(f, lo, hi, m)` pro složené Simpsonovo pravidlo.",
+        "Krok 2: Definujte $F(p)$ jako vnější Simpsonův integrál přes $\\alpha \\in [0, p]$ z vnitřního Simpsonova integrálu přes $x \\in [0, 2\\pi]$, minus `target`.",
+        "Vysvětlení: Protože pro $p = 0$ je integrál roven 0 a pro $p > 0$ roste, má funkce $F(p)$ na $[0, 20]$ změnu znaménka a bisekce najde kořen spolehlivě."
+      ],
+      "explanation": "Kompozice numerické kvadratury a hledání kořene je typická zkoušková úloha: nejprve definujeme hladkou funkci $F(p)$ pomocí vnořeného integrálu a poté na ni aplikujeme bisekci."
+    },
+    {
+      "id": "num-code-27",
+      "number": 27,
+      "type": "code_task",
+      "language": "r",
+      "topic_id": "04c-derivovani-integrace",
+      "title": "Složené obdélníkové (midpoint) pravidlo",
+      "text": "Implementujte funkci `midpoint_int(f, a, b, n=100)`, která numericky vypočítá určitý integrál funkce `f` na intervalu `[a, b]` složeným obdélníkovým (středovým) pravidlem s `n` podintervaly šířky `h = (b - a) / n`.",
+      "formula": "M_n = h \\sum_{i=1}^{n} f\\!\\left(a + (i - 0{,}5)h\\right), \\quad h = \\frac{b - a}{n}",
+      "starter_code": "midpoint_int <- function(f, a, b, n = 100) {\n  # Vyhodnoťte f ve středech n podintervalů a vraťte h * sum(...)\n  \n}\n",
+      "solution_code": "midpoint_int <- function(f, a, b, n = 100) {\n  h <- (b - a) / n\n  pts <- a + (seq_len(n) - 0.5) * h\n  h * sum(vapply(pts, f, numeric(1)))\n}\n",
+      "produces_plot": false,
+      "visible_tests": [
+        {
+          "name": "int_0^(pi/2) cos(x) dx pro n = 100 (~ 1.0)",
+          "code": "midpoint_int(cos, 0, pi / 2, n = 100)",
+          "expected": 1.00001028,
+          "tolerance": 1e-6
+        },
+        {
+          "name": "Lineární funkce f(x) = x na [0, 2] pro n = 1 (= 2.0)",
+          "code": "midpoint_int(function(x) x, 0, 2, n = 1)",
+          "expected": 2.0,
+          "tolerance": 1e-8
+        }
+      ],
+      "hidden_tests": [
+        {
+          "name": "int_0^(pi/2) cos(x) dx pro n = 5",
+          "code": "midpoint_int(cos, 0, pi / 2, n = 5)",
+          "expected": 1.0041242,
+          "tolerance": 1e-6
+        },
+        {
+          "name": "int_0^2 x^2 dx pro n = 4 (= 2.625)",
+          "code": "midpoint_int(function(x) x^2, 0, 2, n = 4)",
+          "expected": 2.625,
+          "tolerance": 1e-8
+        }
+      ],
+      "languages": {
+        "r": {
+          "starter_code": "midpoint_int <- function(f, a, b, n = 100) {\n  # Vyhodnoťte f ve středech n podintervalů a vraťte h * sum(...)\n  \n}\n",
+          "solution_code": "midpoint_int <- function(f, a, b, n = 100) {\n  h <- (b - a) / n\n  pts <- a + (seq_len(n) - 0.5) * h\n  h * sum(vapply(pts, f, numeric(1)))\n}\n",
+          "visible_tests": [
+            {
+              "name": "int_0^(pi/2) cos(x) dx pro n = 100 (~ 1.0)",
+              "code": "midpoint_int(cos, 0, pi / 2, n = 100)",
+              "expected": 1.00001028,
+              "tolerance": 1e-6
+            },
+            {
+              "name": "Lineární funkce f(x) = x na [0, 2] pro n = 1 (= 2.0)",
+              "code": "midpoint_int(function(x) x, 0, 2, n = 1)",
+              "expected": 2.0,
+              "tolerance": 1e-8
+            }
+          ],
+          "hidden_tests": [
+            {
+              "name": "int_0^(pi/2) cos(x) dx pro n = 5",
+              "code": "midpoint_int(cos, 0, pi / 2, n = 5)",
+              "expected": 1.0041242,
+              "tolerance": 1e-6
+            },
+            {
+              "name": "int_0^2 x^2 dx pro n = 4 (= 2.625)",
+              "code": "midpoint_int(function(x) x^2, 0, 2, n = 4)",
+              "expected": 2.625,
+              "tolerance": 1e-8
+            }
+          ]
+        },
+        "python": {
+          "starter_code": "import math\n\ndef midpoint_int(f, a, b, n=100):\n    # Vyhodnoťte f ve středech n podintervalů a vraťte h * sum(...)\n    pass\n",
+          "solution_code": "import math\n\ndef midpoint_int(f, a, b, n=100):\n    h = (b - a) / n\n    return h * sum(f(a + (i - 0.5) * h) for i in range(1, n + 1))\n",
+          "visible_tests": [
+            {
+              "name": "int_0^(pi/2) cos(x) dx pro n = 100 (~ 1.0)",
+              "code": "midpoint_int(math.cos, 0.0, math.pi / 2.0, n=100)",
+              "expected": 1.00001028,
+              "tolerance": 1e-6
+            },
+            {
+              "name": "Lineární funkce f(x) = x na [0, 2] pro n = 1 (= 2.0)",
+              "code": "midpoint_int(lambda x: x, 0.0, 2.0, n=1)",
+              "expected": 2.0,
+              "tolerance": 1e-8
+            }
+          ],
+          "hidden_tests": [
+            {
+              "name": "int_0^(pi/2) cos(x) dx pro n = 5",
+              "code": "midpoint_int(math.cos, 0.0, math.pi / 2.0, n=5)",
+              "expected": 1.0041242,
+              "tolerance": 1e-6
+            },
+            {
+              "name": "int_0^2 x^2 dx pro n = 4 (= 2.625)",
+              "code": "midpoint_int(lambda x: x**2, 0.0, 2.0, n=4)",
+              "expected": 2.625,
+              "tolerance": 1e-8
+            }
+          ]
+        }
+      },
+      "hints": [
+        "Krok 1: Krok sítě je `h = (b - a) / n` a středy podintervalů leží v bodech `a + (i - 0.5) * h` pro `i = 1, ..., n`.",
+        "Krok 2: Součet funkčních hodnot ve středech vynásobte krokem `h`.",
+        "Vysvětlení: Středové pravidlo má řád $O(h^2)$, je přesné pro lineární funkce a nevyžaduje vyhodnocení funkce v krajních bodech `a` a `b`."
+      ],
+      "explanation": "Otevřené středové (midpoint) pravidlo dosahuje přesnosti $O(h^2)$ a hodí se i tehdy, když má integrand v krajním bodě singularitu (např. $\\sin(x)/x$ v nule)."
     }
   ]
 }

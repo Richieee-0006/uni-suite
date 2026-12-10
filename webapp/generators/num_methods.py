@@ -45,8 +45,9 @@ class NumBisectionStepGenerator(ProblemGenerator):
             mid = (a + b) / 2.0
             f_mid = mid * mid - c
             trace.append(
-                f"k={step}: [{_fmt_cz(a)}, {_fmt_cz(b)}] → c_{step}={_fmt_cz(mid)}, "
-                f"f(c_{step})={_fmt_cz(f_mid)}"
+                f"$k={step}$: $[{_fmt_cz(a)},\\,{_fmt_cz(b)}] \\to "
+                f"c_{{{step}}} = {_fmt_cz(mid)}$, "
+                f"$f(c_{{{step}}}) = {_fmt_cz(f_mid)}$"
             )
             if (a * a - c) * f_mid < 0:
                 b = mid
@@ -248,7 +249,7 @@ class NumTrapezoidGenerator(ProblemGenerator):
 
     generator_id = "num_trapezoid_v1"
     subject_slug = "num"
-    topic_id = "04-interpolace-integrace-aproximace"
+    topic_id = "04c-derivovani-integrace"
     title = "Složené lichoběžníkové pravidlo"
 
     def generate(

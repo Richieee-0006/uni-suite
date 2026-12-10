@@ -76,7 +76,7 @@
         "Krok 2: Jednoslovný cizí název vychází z latinského „rozdělit na dvě části“.",
         "Vysvětlení: Jde o bisekci (metodu půlení intervalu)."
       ],
-      "explanation": "Bisekce vyžaduje pouze spojitost a podmínku $f(a)\\cdot f(b) < 0$ a garantuje chybu nejvýše $(b-a)/2^n$."
+      "explanation": "Bisekce vyžaduje pouze spojitost a podmínku $f(a)\\cdot f(b) < 0$ a garantuje délku intervalu $(b-a)/2^n$ (chybu středu nejvýše $(b-a)/2^{n+1}$)."
     },
     {
       "id": "num-rec-06",
@@ -301,7 +301,7 @@
         "Krok 2: Nese jméno německého matematika Karla Heuna.",
         "Vysvětlení: Jde o Heunovu metodu (RK2)."
       ],
-      "explanation": "Heunova metoda patří mezi dvoukrokové stupně rodiny Runge–Kutta 2. řádu (RK2) s globální chybou $O(h^2)$."
+      "explanation": "Heunova metoda patří mezi jednokrokové dvoustupňové metody rodiny Runge–Kutta 2. řádu (RK2) s globální chybou $O(h^2)$."
     }
   ]
 }
