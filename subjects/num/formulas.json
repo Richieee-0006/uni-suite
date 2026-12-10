@@ -34,8 +34,8 @@
           "note": "Kvadratická konvergence u jednoduchého kořene; pozor na $f'(x_k) \\approx 0$."
         },
         {
-          "name": "Regula falsi a metoda sečen",
-          "latex": "x_{k+1} = x_k - f(x_k)\\frac{x_k - x_{k-1}}{f(x_k) - f(x_{k-1})}",
+          "name": "Regula falsi (skripta 2.3) a metoda sečen (doplněk)",
+          "latex": "c = \\frac{a f(b) - b f(a)}{f(b) - f(a)}, \\quad f(a)f(b)<0; \\qquad x_{k+1} = x_k - f(x_k)\\frac{x_k - x_{k-1}}{f(x_k) - f(x_{k-1})}",
           "note": "Bez derivace; regula falsi hlídá změnu znaménka, ale při jednostranném uvíznutí platí $b_i - a_i \\not\\to 0$ (ukončujte podle $|f(x_i)| \\le \\delta$ či $|x_k - x_{k-1}| \\le \\varepsilon$). Metoda sečen má řád $\\varphi \\approx 1{,}618$, ale může divergovat."
         },
         {
@@ -116,12 +116,12 @@
         {
           "name": "Složené Simpsonovo pravidlo",
           "latex": "S_n = \\frac{h}{3}\\left(f(x_0) + 4\\sum_{i\\text{ lichá}} f(x_i) + 2\\sum_{i\\text{ sudá}} f(x_i) + f(x_n)\\right), \\qquad E_S = O(h^4)",
-          "note": "Vyžaduje sudé $n$; přesné pro polynomy až do 3. stupně s přesným zbytkem $-\\frac{b-a}{180}h^4 f^{(4)}(\\xi)$."
+          "note": "Zápis s uzly sítě vyžaduje sudé $n$; skriptový zápis po podintervalech $S=\\frac{h}{6}\\sum_j\\big(f(x_{j-1})+4f(\\tfrac{x_{j-1}+x_j}{2})+f(x_j)\\big)$ funguje pro každé $n$. Přesné pro polynomy do 3. stupně, zbytek $-\\frac{b-a}{180}h^4 f^{(4)}(\\xi)$."
         },
         {
           "name": "Rombergova kvadratura (Richardsonova extrapolace)",
           "latex": "R_{k,j} = \\frac{4^j R_{k,j-1} - R_{k-1,j-1}}{4^j - 1}, \\qquad R_{k,1} = \\frac{4 T(h/2) - T(h)}{3}",
-          "note": "Postupně eliminuje sudé členy chyby $O(h^2), O(h^4), O(h^6), \\dots$"
+          "note": "Skripta (6.4) používají základ $R_{k,0}=M(h)$ (midpoint); standardně $T(h)$. Postupně eliminuje sudé členy chyby $O(h^2), O(h^4), O(h^6), \\dots$"
         },
         {
           "name": "Gaussova 2bodová kvadratura a transformace na [−1, 1]",

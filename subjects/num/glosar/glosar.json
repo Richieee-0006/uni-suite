@@ -70,6 +70,10 @@
       {
         "term": "Halleyova metoda",
         "body": "Iterační metoda pro $f(x)=0$ využívající $f'(x)$ i $f''(x)$; pro jednoduché kořeny dosahuje kubické konvergence ($p = 3$)."
+      },
+      {
+        "term": "Pevný bod",
+        "body": "Bod $x$, pro který $F(x)=x$. Metoda prosté iterace (fixed-point iteration) hledá kořen přepisem $f(x)=0$ na $x=g(x)$ a iterací $x_{k+1}=g(x_k)$."
       }
     ],
     "03-soustavy-a-matice": [
@@ -100,6 +104,10 @@
       {
         "term": "Sylvestrovo kritérium",
         "body": "Test pozitivní definitnosti symetrické matice: všechny hlavní vedoucí minory (determinanty horních levých podmatic) musí být ostře kladné."
+      },
+      {
+        "term": "Frobeniova věta",
+        "body": "Soustava $A\\vec{x}=\\vec{b}$ má řešení právě když $h(A)=h(A^*)$ ($A^*$ rozšířená matice). Pro $h(A)=n$ je řešení jediné, pro $h(A)<n$ jich je nekonečně mnoho."
       }
     ],
     "04-interpolace-integrace-aproximace": [
@@ -169,7 +177,7 @@
       },
       {
         "term": "Rombergova kvadratura",
-        "body": "Kombinace složeného lichoběžníkového pravidla s Richardsonovou extrapolací $R_{k,j} = \\frac{4^j R_{k,j-1} - R_{k-1,j-1}}{4^j - 1}$, postupně rušící chyby $O(h^2), O(h^4), O(h^6), \\dots$"
+        "body": "Kombinace složeného lichoběžníkového pravidla s Richardsonovou extrapolací $R_{k,j} = \\frac{4^j R_{k,j-1} - R_{k-1,j-1}}{4^j - 1}$, postupně rušící chyby $O(h^2), O(h^4), O(h^6), \\dots$ Skripta (6.4) staví základní sloupec z midpoint pravidla, běžně se používá lichoběžníkové."
       },
       {
         "term": "Dvojný přepočet a Richardsonova extrapolace",
