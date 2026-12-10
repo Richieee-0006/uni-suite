@@ -20,7 +20,7 @@
         <section class="bento-grid" aria-label="Rychlý přehled">
 {%- if featured %}
 {%- set featured_ext = featured.kind == 'external' and featured.url %}
-{%- set preview_cells = (featured.binary_preview[:10] if featured.binary_preview else ['1', '1', '1', '0', '1', '1', '1', '1', '0', '1']) %}
+{%- set preview_cells = (featured.binary_preview[:10] if featured.binary_preview else ['·', '·', '·', '·', '·', '·', '·', '·', '·', '·']) %}
           <article class="card">
             <span class="eyebrow">Pokračovat · {{ featured.short or featured.code }}</span>
             <h2 class="featured-title">{{ featured.code }} — {{ featured.title }}</h2>

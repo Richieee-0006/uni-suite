@@ -5,13 +5,22 @@
       "id": "01-chyby-a-aritmetika",
       "weeks": "1. týden · Kap. 1 skript",
       "title": "Základní pojmy, chyby, strojová aritmetika, korektnost a podmíněnost",
+      "short": "Základní pojmy a chyby",
       "topic_id": "01-chyby-a-aritmetika",
-      "tags": ["Polynom & Derivace", "IEEE 754", "Strojové ε", "Katastrofické krácení", "Podmíněnost κ", "Stabilita", "Horner"],
+      "tags": [
+        "Polynom & Derivace",
+        "IEEE 754",
+        "Strojové ε",
+        "Katastrofické krácení",
+        "Podmíněnost κ",
+        "Stabilita",
+        "Horner"
+      ],
       "summary": "Počítač ukládá reálná čísla s konečnou přesností (IEEE 754 double ≈ 15–17 platných cifer). Skripta nejprve sjednocují pojmy polynom, limita, derivace (směrnice tečny) a určitý integrál (plocha), na nichž stojí všechny numerické algoritmy i analýza šíření chyb.",
       "concepts": [
         {
           "title": "Základní matematický aparát (skripta 1.1–1.4)",
-          "body": "Polynom $P_n(x) = \\sum_{k=0}^n a_k x^k$ je klíčová aproximující funkce (snadno se vyhodnocuje, derivuje i integruje). Derivace $f'(x) = \\lim_{h\\to 0}\\frac{f(x+h)-f(x)}{h}$ udává směrnici tečny (základ Newtonovy metody i diferencí); určitý integrál $\\int_a^b f(x)\\,dx$ představuje orientovanou plochu pod křivkou."
+          "body": "Polynom $P_n(x) = \\sum_{k=0}^n a_k x^k$ je klíčová aproximující funkce (snadno se vyhodnocuje, derivuje i integruje). Derivace $f'(x) = \\lim_{h\\to 0}\\frac{f(x+h)-f(x)}{h}$ udává směrnici tečny (základ Newtonovy metody i diferencí); určitý integrál $\\int_a^b f(x)\\,dx$ představuje orientovanou plochu pod křivkou. Stupeň polynomu je $\\mathrm{st}(p) = n$ pro $a_n \\neq 0$. Limita $\\lim_{x\\to a} f(x) = L$ znamená: $\\forall\\varepsilon>0\\ \\exists\\delta>0$ takové, že pro $x$ z prstencového okolí $a$ je $|f(x)-L|<\\varepsilon$ (jinak funkce v $a$ diverguje). Newtonova–Leibnizova věta: je-li $F$ spojitá na $\\langle a;b\\rangle$ a $F'(x)=f(x)$, pak $\\int_a^b f(x)\\,dx = F(b)-F(a)$."
         },
         {
           "title": "Absolutní a relativní chyba",
@@ -32,8 +41,53 @@
         {
           "title": "Hornerovo schéma",
           "body": "Polynom stupně $n$ nevyhodnocujeme počítáním mocnin $x^k$, ale vnořeným zápisem $P_n(x) = (\\dots(a_n x + a_{n-1})x + \\dots)x + a_0$. Stačí $n$ násobení a $n$ sčítání ($O(n)$), méně zaokrouhlování a stejný postup dá i derivaci $P'_n(x)$."
+        },
+        {
+          "title": "Rozhodovací matice metod podle typu úlohy (9 kategorií)",
+          "body": "**1. Numerická integrace:** pro rychlý odhad bez hodnot v krajích Midpoint ($O(h^2)$, $n \\ge 1$), pro vyšší přesnost na hladkých funkcích Simpsonovo pravidlo ($O(h^4)$, sudé $n \\ge 2$, přesné do st. 3). **2. Soustavy $A\\vec{x}=\\vec{b}$:** pro obecné husté matice GEM s částečnou pivotací ($O(\\frac{2}{3}n^3)$); pro velké řídké/diagonálně dominantní soustavy Jacobi (paralelní) nebo Gauss–Seidel (1 vektor, ~2× rychlejší). **3. Maticový rozklad (LU):** $PA=LU$ pro více pravých stran ($O(n^3)$ rozklad + $O(n^2)/\\vec{b}$), buď do nové matice, nebo in-place. **4. Polynomiální interpolace:** Lagrange pro málo uzlů, Newton (poměrné diference) pro inkrementální přidávání uzlů, Vandermonde jen pro malá $n$; pro mnoho bodů po částech lineární nebo kubický splajn. **5. Vyhodnocení polynomu:** Hornerovo schéma v mocninném tvaru či zobecněný Horner v Newtonově tvaru (oba $O(n)$). **6. Aproximace (MNC):** polynomiální LSA či obecná lineární LSS přes normální rovnice ($\\kappa(A)^2$) nebo stabilnější QR rozklad ($\\kappa(A)$). **7. Nelineární regrese:** přímá minimalizace $\\sum(y_i - f(x_i;\\theta))^2$ v původních souřadnicích (např. Langmuirova izoterma přes grid search či Gauss–Newton). **8. Hledání kořenů $f(x)=0$:** při změně znaménka jistá bisekce ($p=1$); se známou $f'$ Newton ($p=2$), bez derivace Steffensen ($p=2$) či regula falsi. **9. ODR:** pro rychlý náhled explicitní Euler ($O(h)$), pro vyšší přesnost Heun RK2 ($O(h^2)$) nebo klasická RK4 ($O(h^4)$)."
         }
       ],
+      "comparison": {
+        "caption": "Srovnání formátů plovoucí řádové čárky (IEEE 754)",
+        "headers": [
+          "Formát",
+          "Celkem bitů",
+          "Exponent (bity)",
+          "Mantisa (bity)",
+          "Bias E",
+          "Rozsah kladných čísel",
+          "Strojové ε"
+        ],
+        "rows": [
+          [
+            "Jednoduchá přesnost (single)",
+            "32",
+            "8",
+            "23",
+            "127",
+            "$1{,}2 \\cdot 10^{-38}$ až $3{,}4 \\cdot 10^{38}$",
+            "$\\approx 1{,}19 \\cdot 10^{-7}$"
+          ],
+          [
+            "Dvojitá přesnost (double)",
+            "64",
+            "11",
+            "52",
+            "1023",
+            "$2{,}2 \\cdot 10^{-308}$ až $1{,}8 \\cdot 10^{308}$",
+            "$2^{-52} \\approx 2{,}22 \\cdot 10^{-16}$"
+          ],
+          [
+            "Rozšířená přesnost (extended)",
+            "80",
+            "15",
+            "64",
+            "16383",
+            "$3{,}4 \\cdot 10^{-4932}$ až $1{,}2 \\cdot 10^{4932}$",
+            "$\\approx 5{,}4 \\cdot 10^{-20}$"
+          ]
+        ]
+      },
       "formulas": [
         {
           "name": "Šíření chyb (součin a podíl)",
@@ -51,10 +105,20 @@
           "note": "Nikdy nepoužívejte přímé `a == b` (např. `0.1 + 0.2 != 0.3`)."
         }
       ],
+      "example": {
+        "title": "Příklad: Katastrofické krácení při odečítání blízkých čísel",
+        "steps": [
+          "Uvažujme aritmetiku se 4 platnými ciframi a dvě blízká čísla $a = 1001 \\pm 1$ a $b = 1003 \\pm 1$. Relativní chyba každého ze vstupů je přibližně $\\delta \\approx \\frac{1}{1000} = 0{,}1\\,\\%$.",
+          "Při sčítání dostaneme $c = a + b = 2004 \\pm 2$ (relativní chyba zůstává $\\approx 0{,}1\\,\\%$). Při násobení $a \\cdot b \\approx 1\\,004\\,000 \\pm 2\\,000$ je relativní chyba $\\approx 0{,}2\\,\\%$.",
+          "Při odečtení však vyjde $b - a = 2 \\pm 2$: absolutní chyba se nezměnila, ale relativní chyba vyskočila na $\\frac{2}{2} = 100\\,\\%$ a výsledek ztratil platné cifry.",
+          "V jednoduché přesnosti (`float32`) je vidět stejný jev na rozdílu $(10^k + 0{,}1) - 10^k$: pro $1{,}1 - 1{,}0$ vyjde $0{,}100000024$, pro $1111{,}1 - 1111{,}0$ klesne přesnost na $0{,}099975586$ a pro $11\\,111\\,111{,}1 - 11\\,111\\,111{,}0$ je rozdíl už $0{,}000000000$."
+        ]
+      },
       "pitfalls": [
         "Záměna podmíněnosti úlohy (vlastnost zadání) za stabilitu algoritmu (vlastnost výpočetního postupu).",
         "Porovnávání dvou floatů přes `==` místo kombinované absolutní/relativní tolerance.",
-        "Zmenšování kroku $h$ donekonečna: chyba metody sice klesá, ale za určitou hranicí převáží zaokrouhlovací chyba."
+        "Zmenšování kroku $h$ donekonečna: chyba metody sice klesá, ale za určitou hranicí převáží zaokrouhlovací chyba.",
+        "Pozor na pořadí koeficientů polynomu v Hornerově schématu: ruční zápisy a některé knihovny berou sestupně $[a_n, \\dots, a_0]$, zatímco vektorový zápis v kódu často používá vzestupné $[a_0, a_1, \\dots, a_n]$."
       ],
       "code_tip": "R: `.Machine$double.eps`, `all.equal(a, b, tolerance = 1e-8)` · Python: `sys.float_info.epsilon`, `math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-12)`"
     },
@@ -62,13 +126,22 @@
       "id": "02-hledani-korenu",
       "weeks": "2.–3. týden · Kap. 2 skript",
       "title": "Řešení nelineárních rovnic f(x) = 0 (Bisekce, Regula falsi, Newton, Steffensen, Halley, Fixed-point, Horner)",
+      "short": "Nelineární rovnice",
       "topic_id": "02-hledani-korenu",
-      "tags": ["Bisekce", "Regula falsi", "Newton", "Steffensen", "Halley", "Fixed-point", "Newton–Horner"],
+      "tags": [
+        "Bisekce",
+        "Regula falsi",
+        "Newton",
+        "Steffensen",
+        "Halley",
+        "Fixed-point",
+        "Newton–Horner"
+      ],
       "summary": "Hledáme kořen $x^*$, kde $f(x^*) = 0$ (průsečík $g(x)=h(x)$ přepíšeme na $f(x)=g(x)-h(x)=0$). Postup má dvě fáze: separaci kořene (graficky / změna znaménka) a iterační zpřesnění podle toho, zda známe derivace $f', f''$.",
       "concepts": [
         {
           "title": "Bisekce (půlení intervalu) a Regula falsi (2.2–2.3)",
-          "body": "Obě metody vyžadují spojitou funkci na $[a, b]$ se změnou znaménka $f(a)\\cdot f(b) < 0$ (Bolzanova věta). Bisekce bere střed $c = \\frac{a+b}{2}$ (lineární konvergence, 1 bit na krok, 100 % jistá). Regula falsi bere průsečík sečny s osou $x$ a drží změnu znaménka — bývá rychlejší, ale u konvexní/konkávní křivky může jeden kraj intervalu uvíznout."
+          "body": "Obě metody vyžadují spojitou funkci na $[a, b]$ se změnou znaménka $f(a)\\cdot f(b) < 0$ (Bolzanova věta). Bisekce bere střed $c = \\frac{a+b}{2}$ (lineární konvergence, 1 bit na krok, 100 % jistá). Regula falsi bere průsečík sečny s osou $x$ a drží změnu znaménka — bývá rychlejší, ale u konvexní/konkávní křivky může jeden kraj intervalu uvíznout. Podle skript je přesnost dána polovinou aktuálního intervalu, $(b-a)/2 < \\text{tol}$, případně $|f(c)| < \\text{tol}$. Regula falsi: $c = \\frac{a f(b) - b f(a)}{f(b) - f(a)}$, zastavení při $|f(c)| < \\text{tol}$. Metoda sečen (iterace $x_{k+1}$ z posledních dvou bodů bez hlídání znaménka) je doplněk mimo skripta."
         },
         {
           "title": "Newtonova metoda tečen (2.4)",
@@ -84,29 +157,78 @@
         },
         {
           "title": "Metoda prostých iterací / Fixed-point iteration (2.7)",
-          "body": "Rovnici $f(x) = 0$ přepíšeme na tvar pevného bodu $x = \\varphi(x)$ a počítáme $x_{k+1} = \\varphi(x_k)$. Z Banachovy věty stačí, aby $\\varphi$ zobrazovala uzavřený interval do sebe a platilo $|\\varphi'(x)| \\le q < 1$ (kontrakce)."
+          "body": "Rovnici $f(x) = 0$ přepíšeme na tvar pevného bodu $x = \\varphi(x)$ a počítáme $x_{k+1} = \\varphi(x_k)$. Z Banachovy věty stačí, aby $\\varphi$ zobrazovala uzavřený interval do sebe a platilo $|\\varphi'(x)| \\le q < 1$ (kontrakce). Pevný bod: $F(x) = x$ na množině $X$. Metodu skripta nazývají také metoda prosté iterace; značí $x = g(x)$, $x_{k+1} = g(x_k)$ (zde $g = \\varphi$). Příklad ze skript: $g(x) = \\sqrt[3]{x+2}$."
         },
         {
           "title": "Newtonova–Hornerova metoda pro polynomy (2.8)",
-          "body": "Dvojitým Hornerovým schématem v čase $O(n)$ vyhodnotíme z koeficientů polynomu současně $P(x_k)$ (zbytek po dělení $x - x_k$) i derivaci $P'(x_k)$ (druhý průchod nad koeficienty podílu). Po nalezení kořene vydělíme polynom kořenovým činitelem (deflace) a hledáme další kořeny sníženého stupně."
+          "body": "Dvojitým Hornerovým schématem v čase $O(n)$ vyhodnotíme z koeficientů polynomu současně $P(x_k)$ (zbytek po dělení $x - x_k$) i derivaci $P'(x_k)$ (druhý průchod nad koeficienty podílu). Po nalezení kořene vydělíme polynom kořenovým činitelem (deflace) a hledáme další kořeny sníženého stupně. Hornerovo schéma: $p(x) = a_0 + x(a_1 + x(a_2 + \\dots + x(a_{n-1} + a_n x)\\dots))$; dělení $(x-k)$ dává podíl i zbytek $p(k)$ a rozšířená Hornerova tabulka dává na vedlejší diagonále $\\frac{1}{j!}p^{(j)}(k)$. Funkce `NewtonHorner` ve skriptech hledá jeden kořen; deflace (snížení stupně po nalezení kořene) je standardní doplněk mimo skripta."
         }
       ],
       "comparison": {
         "caption": "Srovnání metod pro řešení nelineární rovnice f(x) = 0 (dle kap. 2 skript)",
-        "headers": ["Metoda", "Vstup", "Řád konvergence", "Jistota", "Kdy použít"],
+        "headers": [
+          "Metoda",
+          "Vstup",
+          "Řád konvergence",
+          "Jistota",
+          "Kdy použít"
+        ],
         "rows": [
-          ["Bisekce", "Interval $[a,b]$, $f(a)f(b)<0$", "Lineární ($p = 1$)", "100 % jistá", "Neznáš derivaci, chceš garantovaný start"],
-          ["Regula falsi", "Interval $[a,b]$, $f(a)f(b)<0$", "Lineární až superlin.", "Jistá (může uvíznout kraj)", "Ohraničená náhrada bisekce bez derivace"],
-          ["Fixed-point ($x=\\varphi(x)$)", "Odhad $x_0$ a přepis $\\varphi$", "Lineární ($|\\varphi'|<1$)", "Jen při $|\\varphi'(x)| \\le q < 1$", "Přirozený tvar pevného bodu"],
-          ["Steffensenova", "Odhad $x_0$ (bez $f'$!)", "Kvadratická ($p = 2$)", "Lokální (citlivá na $x_0$)", "Chceš kvadratickou rychlost bez derivace"],
-          ["Newtonova (tečen)", "Odhad $x_0$ a $f'(x)$", "Kvadratická ($p = 2$)", "Lokální ($f' \\neq 0$)", "Znáš $f'(x)$ a dobrý start (polynomy → Horner)"],
-          ["Halleyova", "Odhad $x_0$, $f'(x)$ a $f''(x)$", "Kubická ($p = 3$)", "Lokální", "Snadná $f'$ i $f''$, požadavek na extrémní rychlost"]
+          [
+            "Bisekce",
+            "Interval $[a,b]$, $f(a)f(b)<0$",
+            "Lineární ($p = 1$)",
+            "100 % jistá",
+            "Neznáš derivaci, chceš garantovaný start"
+          ],
+          [
+            "Regula falsi",
+            "Interval $[a,b]$, $f(a)f(b)<0$",
+            "Lineární až superlin.",
+            "Jistá (může uvíznout kraj)",
+            "Ohraničená náhrada bisekce bez derivace"
+          ],
+          [
+            "Metoda sečen",
+            "Dva odhady $x_0, x_1$ (bez znaménka)",
+            "Superlineární ($\\varphi \\approx 1{,}618$)",
+            "Bez garance (může divergovat)",
+            "Rychlejší než bisekce, když neznáš derivaci a jsi blízko kořene"
+          ],
+          [
+            "Fixed-point ($x=\\varphi(x)$)",
+            "Odhad $x_0$ a přepis $\\varphi$",
+            "Lineární ($|\\varphi'|<1$)",
+            "Jen při $|\\varphi'(x)| \\le q < 1$",
+            "Přirozený tvar pevného bodu"
+          ],
+          [
+            "Steffensenova",
+            "Odhad $x_0$ (bez $f'$!)",
+            "Kvadratická ($p = 2$)",
+            "Lokální (citlivá na $x_0$)",
+            "Chceš kvadratickou rychlost bez derivace"
+          ],
+          [
+            "Newtonova (tečen)",
+            "Odhad $x_0$ a $f'(x)$",
+            "Kvadratická ($p = 2$)",
+            "Lokální ($f' \\neq 0$)",
+            "Znáš $f'(x)$ a dobrý start (polynomy → Horner)"
+          ],
+          [
+            "Halleyova",
+            "Odhad $x_0$, $f'(x)$ a $f''(x)$",
+            "Kubická ($p = 3$)",
+            "Lokální",
+            "Snadná $f'$ i $f''$, požadavek na extrémní rychlost"
+          ]
         ]
       },
       "formulas": [
         {
           "name": "Bisekce (odhad chyby a počet kroků)",
-          "latex": "|x^* - c_n| \\le \\frac{b - a}{2^{n+1}}, \\qquad n \\ge \\left\\lceil \\log_2\\frac{b - a}{\\varepsilon} \\right\\rceil",
+          "latex": "|x^* - c_n| \\le \\frac{b - a}{2^{n+1}}, \\qquad n \\ge \\left\\lceil \\log_2\\frac{b - a}{2\\varepsilon} \\right\\rceil",
           "note": "Každý krok zkrátí interval přesně na polovinu."
         },
         {
@@ -131,13 +253,14 @@
           "Zapíšeme koeficienty sestupně od nejvyšší mocniny: $a = (11,\\; -4,\\; 3,\\; 2)$.",
           "První koeficient opíšeme: $b_3 = 11$. Násobíme $x_0 = 3$ a přičítáme další koeficient: $b_2 = 11\\cdot 3 + (-4) = 29$.",
           "Pokračujeme stejně: $b_1 = 29\\cdot 3 + 3 = 90$, a nakonec $b_0 = 90\\cdot 3 + 2 = 272$.",
-          "Výsledek: $p(3) = 272$ a podíl po dělení $(x - 3)$ je $q(x) = 11x^2 + 29x + 90$. Druhým průchodem Hornerova schématu nad $(11, 29, 90)$ v bodě $3$ dostaneme derivaci $p'(3) = q(3) = (11\\cdot 3 + 29)\\cdot 3 + 90 = 276$ — přesně vstup do kroku Newton–Hornerovy metody $x_1 = 3 - \\frac{272}{276}$."
+          "Výsledek: $p(3) = 272$ a podíl po dělení $(x - 3)$ je $q(x) = 11x^2 + 29x + 90$. Druhým průchodem Hornerova schématu nad $(11, 29, 90)$ v bodě $3$ dostaneme derivaci $p'(3) = q(3) = (11\\cdot 3 + 29)\\cdot 3 + 90 = 276$ — přesně vstup do kroku Newton–Hornerovy metody $x_1 = 3 - \\frac{272}{276}$. Opakováním schématu leží na vedlejší diagonále hodnoty $\\frac{1}{k!}p^{(k)}(3)$: $p(3)=272$, $p'(3)=276$, $\\frac{1}{2}p''(3)=95$, $\\frac{1}{6}p'''(3)=11$."
         ]
       },
       "pitfalls": [
         "Newtonova metoda selže nebo ulétne, pokud je $f'(x_k) \\approx 0$ (lokální extrém) nebo $x_0$ leží daleko od kořene.",
         "U Steffensenovy metody hlídejte dělení velmi malým $g(x_k)$ a velké počáteční $|f(x_0)|$ (nejdříve zkraťte interval pár kroky bisekce).",
-        "U prostých iterací vede špatný přepis na $|\\varphi'(x)| > 1$ a divergenci; vždy hlídejte limit `max_iter`."
+        "U prostých iterací vede špatný přepis na $|\\varphi'(x)| > 1$ a divergenci; vždy hlídejte limit `max_iter`.",
+        "U metody regula falsi nekontrolujte pouze délku intervalu $b_i - a_i$, protože jeden kraj může uvíznout ($b_i - a_i \\not\\to 0$); zastavujte podle $|f(x_k)| \\le \\delta$ nebo $|x_k - x_{k-1}| \\le \\varepsilon$."
       ],
       "code_tip": "R: `uniroot(f, c(a, b))`, `polyroot(coefs)` · Python: `scipy.optimize.brentq(f, a, b)`, `scipy.optimize.newton(f, x0, fprime)`"
     },
@@ -145,17 +268,26 @@
       "id": "03-soustavy-a-matice",
       "weeks": "4.–5. týden · Kap. 3 skript",
       "title": "Soustavy lineárních rovnic Ax = b (GEM, LU, Jacobi, Gauss–Seidel)",
+      "short": "Soustavy lineárních rovnic",
       "topic_id": "03-soustavy-a-matice",
-      "tags": ["GEM", "Pivotace", "LU rozklad", "Sylvestrovo kritérium", "Jacobi", "Gauss–Seidel", "Diagonální dominance"],
+      "tags": [
+        "GEM",
+        "Pivotace",
+        "LU rozklad",
+        "Sylvestrovo kritérium",
+        "Jacobi",
+        "Gauss–Seidel",
+        "Diagonální dominance"
+      ],
       "summary": "Dva zásadně odlišné přístupy: přímé metody (GEM, LU z přímého chodu GEM, Cholesky) dají přesné řešení v $O(n^3)$ pro menší husté matice; iterační metody (Jacobi, Gauss–Seidel) zpřesňují odhad $\\vec{x}^{(k)}$ v $O(n^2)$ na krok a vládnou velkým řídkým soustavám.",
       "concepts": [
         {
           "title": "Gaussova eliminační metoda (GEM) a pivotace (3.2)",
-          "body": "Převádí rozšířenou matici $(A \\mid \\vec{b})$ přímým chodem na horní trojúhelníkový tvar ($\\sim \\frac{2}{3}n^3$ operací) a pak běží zpětná substituce ($O(n^2)$). Částečná pivotace v každém kroku prohodí řádek tak, aby na diagonále stál prvek s největší absolutní hodnotou ve sloupci — zabrání dělení nulou i nafouknutí zaokrouhlovacích chyb."
+          "body": "Převádí rozšířenou matici $(A \\mid \\vec{b})$ přímým chodem na horní trojúhelníkový tvar ($\\sim \\frac{2}{3}n^3$ operací) a pak běží zpětná substituce ($O(n^2)$). Částečná pivotace v každém kroku prohodí řádek tak, aby na diagonále stál prvek s největší absolutní hodnotou ve sloupci — zabrání dělení nulou i nafouknutí zaokrouhlovacích chyb. Frobeniova věta: soustava $A\\vec{x}=\\vec{b}$ je řešitelná právě když $h(A)=h(A^*)$ ($A^*$ = rozšířená matice); je-li $h(A)=n$, je řešení jediné, je-li $h(A)<n$, má nekonečně mnoho řešení. Ekvivalentní řádkové úpravy (nemění řešení): výměna dvou řádků, vynásobení řádku nenulovým číslem, přičtení násobku jednoho řádku k jinému."
         },
         {
           "title": "LU rozklad z přímého chodu GEM a Cholesky (3.3)",
-          "body": "Při přímém chodu GEM vzniká výsledná horní matice $U$ a všechny použité eliminační násobky $k_{ij} = a_{ij}^{(j)} / a_{jj}^{(j)}$ uložené pod diagonálu (s jedničkami na diagonále) tvoří přesně dolní matici $L$ tak, že $PA = LU$. Pak každou další pravou stranu $\\vec{b}$ vyřešíme za $O(n^2)$ přes $L\\vec{y} = P\\vec{b}$ a $U\\vec{x} = \\vec{y}$. Pro SPD matici stačí Cholesky $A = LL^T$ s polovičním počtem operací."
+          "body": "Při přímém chodu GEM vzniká výsledná horní matice $U$ a všechny použité eliminační násobky $k_{ij} = a_{ij}^{(j)} / a_{jj}^{(j)}$ uložené pod diagonálu (s jedničkami na diagonále) tvoří přesně dolní matici $L$ tak, že $PA = LU$ (pokud GEM nevyžaduje výměnu řádků, stačí $A = LU$, skripta 3.3). Pak každou další pravou stranu $\\vec{b}$ vyřešíme za $O(n^2)$ přes $L\\vec{y} = P\\vec{b}$ a $U\\vec{x} = \\vec{y}$. Pro SPD matici stačí Cholesky $A = LL^T$ s polovičním počtem operací."
         },
         {
           "title": "Iterační metody: rozklad A = L + D + U a podmínky konvergence (3.4)",
@@ -171,18 +303,54 @@
         },
         {
           "title": "Praktický rozdíl Jacobi vs. Gauss–Seidel (skripta 3.6)",
-          "body": "Jediná změna (okamžité použití čerstvých složek $x_j^{(k+1)}$ pro $j < i$) má dva zásadní dopady: 1) **rychlost** — Gauss–Seidel konverguje u typických úloh zhruba 2× rychleji než Jacobi; 2) **paměť vs. paralelismus** — Gauss–Seidel přepisuje 1 vektor na místě (sekvenční), Jacobi drží 2 vektory (`x` a `x_new`), ale dá se snadno paralelizovat."
+          "body": "Jediná změna (okamžité použití čerstvých složek $x_j^{(k+1)}$ pro $j < i$) má dva zásadní dopady: 1) **rychlost** — Gauss–Seidel konverguje u typických úloh zhruba 2× rychleji než Jacobi; 2) **paměť vs. paralelismus** — Gauss–Seidel přepisuje 1 vektor na místě (sekvenční), Jacobi drží 2 vektory (`x` a `x_new`), ale dá se snadno paralelizovat. V praxi se však pro test přesnosti stejně uchovává předchozí iterace ($\\|\\vec{x}^{(k+1)} - \\vec{x}^{(k)}\\|_2 < \\varepsilon$, jako v kódu ze skript); alternativou je norma rezidua $\\|A\\vec{x} - \\vec{b}\\|_2 < \\varepsilon$, která předchozí vektor nepotřebuje."
         }
       ],
       "comparison": {
         "caption": "Přímé vs. iterační metody řešení soustavy Ax = b",
-        "headers": ["Metoda", "Typ", "Složitost", "Konvergence / podmínka", "Klíčová výhoda"],
+        "headers": [
+          "Metoda",
+          "Typ",
+          "Složitost",
+          "Konvergence / podmínka",
+          "Klíčová výhoda"
+        ],
         "rows": [
-          ["GEM + pivotace", "Přímá", "$O(n^3)$", "Regulární matice $A$", "Univerzální standard pro husté soustavy"],
-          ["LU rozklad", "Přímá", "$O(n^3)$ rozklad + $O(n^2)$ / $\\vec{b}$", "Regulární matice $PA=LU$", "Rychlé řešení pro mnoho pravých stran i $\\det(A)$"],
-          ["Cholesky ($LL^T$)", "Přímá", "$\\approx \\tfrac{1}{3}n^3$", "Symetrická poz. definitní (Sylvestr)", "2× rychlejší než LU, bez potřeby pivotace"],
-          ["Jacobi", "Iterační", "$O(n^2)$ / krok (řídká $O(\\text{nnz})$)", "$\\rho(B_J) < 1$ (stačí ostrá diag. dom.)", "Snadná paralelizace (čte jen staré $\\vec{x}^{(k)}$)"],
-          ["Gauss–Seidel", "Iterační", "$O(n^2)$ / krok (řídká $O(\\text{nnz})$)", "$\\rho(B_{GS}) < 1$ (diag. dom. nebo SPD)", "1 vektor v paměti, ihned používá nové složky → ~2× rychlejší"]
+          [
+            "GEM + pivotace",
+            "Přímá",
+            "$O(n^3)$",
+            "Regulární matice $A$",
+            "Univerzální standard pro husté soustavy"
+          ],
+          [
+            "LU rozklad",
+            "Přímá",
+            "$O(n^3)$ rozklad + $O(n^2)$ / $\\vec{b}$",
+            "Regulární matice $PA=LU$",
+            "Rychlé řešení pro mnoho pravých stran i $\\det(A)$"
+          ],
+          [
+            "Cholesky ($LL^T$)",
+            "Přímá",
+            "$\\approx \\tfrac{1}{3}n^3$",
+            "Symetrická poz. definitní (Sylvestr)",
+            "2× rychlejší než LU, bez potřeby pivotace"
+          ],
+          [
+            "Jacobi",
+            "Iterační",
+            "$O(n^2)$ / krok (řídká $O(\\text{nnz})$)",
+            "$\\rho(B_J) < 1$ (stačí ostrá diag. dom.)",
+            "Snadná paralelizace (čte jen staré $\\vec{x}^{(k)}$)"
+          ],
+          [
+            "Gauss–Seidel",
+            "Iterační",
+            "$O(n^2)$ / krok (řídká $O(\\text{nnz})$)",
+            "$\\rho(B_{GS}) < 1$ (diag. dom. nebo SPD)",
+            "1 vektor v paměti, ihned používá nové složky → ~2× rychlejší"
+          ]
         ]
       },
       "formulas": [
@@ -198,7 +366,7 @@
         },
         {
           "name": "Ostrá diagonální dominance a zastavovací podmínka",
-          "latex": "\\begin{aligned} |a_{ii}| &> \\sum_{j \\neq i} |a_{ij}| \\quad (\\forall i) \\\\ \\|\\vec{x}^{(k+1)} - \\vec{x}^{(k)}\\|_\\infty &< \\varepsilon \\end{aligned}",
+          "latex": "\\begin{aligned} |a_{ii}| &> \\sum_{j \\neq i} |a_{ij}| \\quad (\\forall i) \\\\ \\|\\vec{x}^{(k+1)} - \\vec{x}^{(k)}\\|_2 &< \\varepsilon \\end{aligned}",
           "note": "Postačující podmínka konvergence obou iteračních metod z libovolného $\\vec{x}^{(0)}$."
         },
         {
@@ -229,8 +397,16 @@
       "id": "04-interpolace",
       "weeks": "6.–7. týden · Kap. 4 skript",
       "title": "Interpolace: po částech lineární, kubický spline, Lagrangeův a Newtonův polynom",
+      "short": "Interpolace",
       "topic_id": "04-interpolace-integrace-aproximace",
-      "tags": ["Po částech lineární", "Kubický spline", "Lagrange", "Newton", "Poměrné diference", "Rungeho fenomén"],
+      "tags": [
+        "Po částech lineární",
+        "Kubický spline",
+        "Lagrange",
+        "Newton",
+        "Poměrné diference",
+        "Rungeho fenomén"
+      ],
       "summary": "Známe přesné hodnoty funkce v uzlech $(x_0, y_0), \\dots, (x_n, y_n)$ a hledáme funkci, která projde každým z nich bez odchylky: $P(x_i) = y_i$.",
       "concepts": [
         {
@@ -238,8 +414,8 @@
           "body": "Pro $n + 1$ navzájem různých uzlů $x_0, \\dots, x_n$ existuje právě jeden polynom $P_n$ stupně nejvýše $n$, který všemi body prochází. Vandermondův, Lagrangeův i Newtonův tvar tedy představují tentýž polynom, liší se jen výpočtem a stabilitou."
         },
         {
-          "title": "Po částech lineární interpolace (4.2) a přirozený kubický spline",
-          "body": "Po částech lineární interpolace spojí sousední body úsečkami ($C^0$, lokální, bez oscilací, ale se zlomy v uzlech). **Přirozený kubický spline** prokládá každý interval kubikou tak, aby v uzlech navazovaly hodnoty i 1. a 2. derivace ($C^2$) a na krajích platilo $S''(x_0) = S''(x_n) = 0$ — je hladký a netrpí Rungeho oscilacemi."
+          "title": "Po částech lineární interpolace (4.2) a přirozený kubický spline (doplněk mimo skripta)",
+          "body": "Po částech lineární interpolace spojí body sousední v souřadnici $x$ (ne euklidovsky nejbližší, jinak by křivka nebyla funkcí) úsečkami ($C^0$, lokální, bez oscilací, ale se zlomy v uzlech). **Přirozený kubický spline** prokládá každý interval kubikou tak, aby v uzlech navazovaly hodnoty i 1. a 2. derivace ($C^2$) a na krajích platilo $S''(x_0) = S''(x_n) = 0$ — je hladký a netrpí Rungeho oscilacemi. Kubický splajn lze ekvivalentně formulovat přes neznámé druhé derivace $M_i = S''(x_i)$ (tridiagonální soustava) nebo přes první derivace $m_i = S'(x_i)$ v Hermitově kubické bázi."
         },
         {
           "title": "Lagrangeův interpolační polynom (4.3)",
@@ -254,6 +430,53 @@
           "body": "Interpolace mnoha ekvidistantních bodů jedním polynomem vysokého stupně způsobí silné kmitání u krajů intervalu (klasický příklad $f(x) = \\frac{1}{1+25x^2}$). Řešením jsou po částech kubické spliny nebo zahuštění uzlů u krajů (Čebyševovy uzly)."
         }
       ],
+      "comparison": {
+        "caption": "Srovnání metod interpolace pro uzly (x₀, y₀), ..., (xₙ, yₙ)",
+        "headers": [
+          "Metoda",
+          "Hladkost",
+          "Inkrementální",
+          "Rungeho oscilace",
+          "Vhodné použití"
+        ],
+        "rows": [
+          [
+            "Po částech lineární",
+            "$C^0$ (zlomy v uzlech)",
+            "Lokální",
+            "Ne",
+            "Rychlá aproximace velkých tabulek bez požadavku na hladkost"
+          ],
+          [
+            "Přirozený kubický splajn",
+            "$C^2$ (hladká 2. derivace)",
+            "Ne (tridiag. soustava)",
+            "Ne",
+            "Hladká křivka přes mnoho bodů ($S''(x_0)=S''(x_n)=0$)"
+          ],
+          [
+            "Vandermondova matice",
+            "$C^\\infty$ (polynom st. $n$)",
+            "Ne ($O(n^3)$ soustava)",
+            "Ano (velká $n$)",
+            "Jen malé $n$, jinak silně špatně podmíněná soustava"
+          ],
+          [
+            "Lagrangeův polynom",
+            "$C^\\infty$ (polynom st. $n$)",
+            "Ne (přepočet $L_i$)",
+            "Ano (velká $n$)",
+            "Přímé vyjádření pro málo bodů a odvození kvadratur"
+          ],
+          [
+            "Newtonův polynom",
+            "$C^\\infty$ (polynom st. $n$)",
+            "Ano (přidá 1 člen)",
+            "Ano (velká $n$)",
+            "Postupné zpřesňování přidáváním uzlů přes poměrné diference"
+          ]
+        ]
+      },
       "formulas": [
         {
           "name": "Lagrangeův interpolační polynom",
@@ -271,6 +494,15 @@
           "note": "U po částech lineární interpolace na kroku $h$: $|R| \\le \\frac{h^2}{8}\\max|f''|$."
         }
       ],
+      "example": {
+        "title": "Příklad krok za krokem: Newtonův a Lagrangeův polynom pro uzly [−2, −1, 1, 2] s hodnotami [10, 4, 6, 3]",
+        "steps": [
+          "Poměrné diference 1. řádu: $f[-1, -2] = \\frac{4 - 10}{-1 - (-2)} = -6$, $f[1, -1] = \\frac{6 - 4}{1 - (-1)} = 1$, $f[2, 1] = \\frac{3 - 6}{2 - 1} = -3$.",
+          "Poměrné diference 2. řádu: $f[1, -1, -2] = \\frac{1 - (-6)}{1 - (-2)} = \\frac{7}{3}$, $f[2, 1, -1] = \\frac{-3 - 1}{2 - (-1)} = -\\frac{4}{3}$.",
+          "Poměrná diference 3. řádu: $f[2, 1, -1, -2] = \\frac{-\\frac{4}{3} - \\frac{7}{3}}{2 - (-2)} = -\\frac{11}{12}$.",
+          "Newtonův tvar z horní diagonály tabulky: $P_3(x) = 10 - 6(x+2) + \\frac{7}{3}(x+2)(x+1) - \\frac{11}{12}(x+2)(x+1)(x-1)$. Po roznásobení (i přes Lagrangeovu bázi) dostaneme jediný kubický polynom $P_3(x) = 4{,}5 + \\frac{23}{12}x + 0{,}5x^2 - \\frac{11}{12}x^3$."
+        ]
+      },
       "pitfalls": [
         "Sestavování Vandermondovy matice pro vyšší stupeň $n$ — má velmi špatnou podmíněnost.",
         "Extrapolace daleko mimo interval $[x_0, x_n]$: interpolační polynom mimo uzly rychle diverguje.",
@@ -282,8 +514,15 @@
       "id": "05-aproximace-mnc",
       "weeks": "8.–9. týden · Kap. 5 skript",
       "title": "Aproximace metodou nejmenších čtverců (MNC)",
+      "short": "Aproximace (MNC)",
       "topic_id": "04b-aproximace-mnc",
-      "tags": ["MNC", "Odvození ∂S/∂c = 0", "Normální rovnice", "QR rozklad", "Linearizace"],
+      "tags": [
+        "MNC",
+        "Odvození ∂S/∂c = 0",
+        "Normální rovnice",
+        "QR rozklad",
+        "Linearizace"
+      ],
       "summary": "Máme-li mnoho zašuměných měření $(x_i, y_i)$, nechceme procházet každým bodem. Hledáme jednoduchou funkci $\\varphi(x) = \\sum c_j \\psi_j(x)$, která minimalizuje součet čtverců svislých odchylek.",
       "concepts": [
         {
@@ -303,6 +542,53 @@
           "body": "Některé nelineární vztahy lze převést na lineární MNC logaritmováním či převrácenou hodnotou: exponenciální $y = a e^{bx} \\implies \\ln y = \\ln a + bx$; mocninný $y = a x^b \\implies \\ln y = \\ln a + b \\ln x$. Pozor: minimalizuje se chyba v transformovaných souřadnicích."
         }
       ],
+      "comparison": {
+        "caption": "Srovnání variant metody nejmenších čtverců (MNC)",
+        "headers": [
+          "Přístup",
+          "Model",
+          "Řešená úloha",
+          "Numerická podmíněnost",
+          "Kdy zvolit"
+        ],
+        "rows": [
+          [
+            "Lineární / polynomiální MNC (LSA)",
+            "$a_0 + a_1 x + \\dots + a_m x^m$",
+            "Normální rovnice $A^T A\\vec{c} = A^T\\vec{y}$",
+            "$\\kappa(A^T A) = \\kappa(A)^2$",
+            "Nízký stupeň ($m \\le 3$) a odhad trendu"
+          ],
+          [
+            "Obecná lineární MNC (LSS)",
+            "$\\sum_{j=1}^p c_j \\psi_j(x)$",
+            "$A^T A\\vec{c} = A^T\\vec{y}$",
+            "$\\kappa(A)^2$",
+            "Obecná lineární báze (např. $e^{-x}, \\sin x$)"
+          ],
+          [
+            "QR rozklad pro MNC",
+            "$\\sum_{j=1}^p c_j \\psi_j(x)$",
+            "$A = QR \\implies R\\vec{c} = Q^T\\vec{y}$",
+            "$\\kappa(A)$ (bez kvadrátu!)",
+            "Vyšší stupně polynomů či hůře podmíněná matice plánu"
+          ],
+          [
+            "Linearizovaná MNC",
+            "Např. $y = a e^{bx} \\to \\ln y = \\ln a + bx$",
+            "Lineární MNC v $\\ln y$",
+            "Minimalizuje chybu v $\\ln y$",
+            "Rychlý odhad parametrů před nelineárním doladěním"
+          ],
+          [
+            "Nelineární regrese",
+            "Např. $a(p) = a_m \\frac{bp}{1+bp}$",
+            "Přímá minimalizace $\\sum (y_i - f(x_i;\\theta))^2$",
+            "Závisí na citlivosti parametrů",
+            "Přesný fit nelineárního modelu v původních jednotkách"
+          ]
+        ]
+      },
       "formulas": [
         {
           "name": "Normální soustava MNC",
@@ -320,6 +606,15 @@
           "note": "Přímka vždy prochází těžištěm bodů $(\\bar{x}, \\bar{y})$."
         }
       ],
+      "example": {
+        "title": "Příklad krok za krokem: Proložení přímky φ(x) = c₁ + c₂x body [−2, 10], [−1, 4], [1, 6], [2, 3]",
+        "steps": [
+          "Minimalizujeme $S(c_1, c_2) = \\sum_{i=0}^{3}(c_1 + c_2 x_i - f_i)^2$. Spočítáme sumy pro $m = 4$ body: $\\sum 1 = 4$, $\\sum x_i = -2 - 1 + 1 + 2 = 0$, $\\sum x_i^2 = 4 + 1 + 1 + 4 = 10$.",
+          "Pravé strany normální soustavy $A^T A\\vec{c} = A^T\\vec{y}$: $\\sum f_i = 10 + 4 + 6 + 3 = 23$, $\\sum f_i x_i = -20 - 4 + 6 + 6 = -12$.",
+          "Normální soustava má díky symetrii uzlů diagonální tvar: $4c_1 = 23$ a $10c_2 = -12$.",
+          "Řešení je $c_1 = \\frac{23}{4} = 5{,}75$ a $c_2 = -\\frac{6}{5} = -1{,}2$, takže hledaná přímka má rovnici $\\varphi^*(x) = 5{,}75 - 1{,}2x$."
+        ]
+      },
       "pitfalls": [
         "Přeučení (overfitting): proložení $m$ bodů polynomem stupně $m - 1$ přejde v interpolaci se všemi riziky šumu.",
         "Po linearizaci $\\ln y = \\tilde{a} + bx$ nezapomeňte zpětně spočítat $a = e^{\\tilde{a}}$.",
@@ -331,60 +626,113 @@
       "id": "06-derivovani-integrace",
       "weeks": "10.–11. týden · Kap. 6 skript",
       "title": "Numerické derivování a integrace (Newton–Cotes, Gaussova a Rombergova kvadratura)",
+      "short": "Derivace a integrace",
       "topic_id": "04c-derivovani-integrace",
-      "tags": ["Diference", "Midpoint", "Lichoběžníkové", "Simpson", "Gaussova kvadratura", "Romberg"],
+      "tags": [
+        "Diference",
+        "Midpoint",
+        "Lichoběžníkové",
+        "Simpson",
+        "Gaussova kvadratura",
+        "Romberg"
+      ],
       "summary": "Derivaci odhadujeme diferencemi (pozor na zaokrouhlení při příliš malém $h$). Určitý integrál počítáme složenými Newtonovými–Cotesovými vzorci, optimálně umístěnou Gaussovou kvadraturou nebo Richardsonovou extrapolací (Romberg).",
       "concepts": [
         {
           "title": "Numerické derivování a optimální krok h (6.1)",
-          "body": "Dopředná diference $\\frac{f(x+h)-f(x)}{h}$ má chybu metody $O(h)$. Centrální diference $\\frac{f(x+h)-f(x-h)}{2h}$ ruší sudý člen Taylorova rozvoje a má chybu $O(h^2)$. Příliš malé $h$ však zničí výsledek katastrofickým krácením v čitateli — optimální krok je přibližně $h \\approx \\sqrt{\\varepsilon_M}$ pro dopřednou a $h \\approx \\varepsilon_M^{1/3}$ pro centrální diferenci."
+          "body": "Dopředná diference $\\frac{f(x+h)-f(x)}{h}$ má chybu metody $-\\frac{h}{2}f''(\\xi) = O(h)$. Centrální diference $\\frac{f(x+h)-f(x-h)}{2h}$ ruší sudý člen Taylorova rozvoje a má chybu $-\\frac{h^2}{6}f'''(\\xi) = O(h^2)$. Příliš malé $h$ však zničí výsledek katastrofickým krácením v čitateli — optimální krok je přibližně $h \\approx \\sqrt{\\varepsilon_M}$ pro dopřednou a $h \\approx \\varepsilon_M^{1/3}$ pro centrální diferenci."
         },
         {
           "title": "Newtonovy–Cotesovy vzorce: Midpoint, Lichoběžník, Simpson (6.2)",
-          "body": "Vznikají integrací interpolačního polynomu na ekvidistantní síti; v praxi používáme složené verze na $n$ podintervalech šířky $h = \\frac{b-a}{n}$. Středové obdélníkové (Midpoint) i lichoběžníkové pravidlo mají chybu $O(h^2)$ (přesná do st. 1). Složené Simpsonovo pravidlo vyžaduje sudé $n$, má chybu $O(h^4)$ a je přesné až pro kubické polynomy (3. stupeň)!"
+          "body": "Vznikají integrací interpolačního polynomu na ekvidistantní síti; v praxi používáme složené verze na $n$ podintervalech šířky $h = \\frac{b-a}{n}$. Středové obdélníkové (Midpoint) i lichoběžníkové pravidlo mají chybu $O(h^2)$ (přesná do st. 1). Složené Simpsonovo pravidlo vyžaduje sudé $n$, má chybu $O(h^4)$ a je přesné až pro kubické polynomy (3. stupeň)! Skripta (6.2.3) zapisují složené Simpsonovo pravidlo na $n$ podintervalech $[x_{j-1},x_j]$ se středy $\\frac{x_{j-1}+x_j}{2}$ a faktorem $\\frac{h}{6}$: $S = \\frac{h}{6}\\sum_{j=1}^{n}\\left(f(x_{j-1}) + 4f\\!\\left(\\frac{x_{j-1}+x_j}{2}\\right) + f(x_j)\\right)$ — takto funguje pro libovolné $n \\ge 1$. Sudé $n$ je nutné jen v zápisu s uzly sítě a váhami 1–4–2–…–4–1 (faktor $\\frac{h}{3}$, $h$ = krok sítě o $2n$ dílcích). Přesný zbytek lichoběžníkového pravidla: $-\\frac{b-a}{12}h^2 f''(\\xi)$."
         },
         {
           "title": "Gaussova kvadratura (6.3)",
-          "body": "Na rozdíl od Newton–Cotes nefixuje ekvidistantní uzly — volí optimálně **váhy $w_i$ i polohy uzlů $x_i$** (kořeny Legendrových polynomů na $[-1, 1]$). Díky $2n$ volným parametrům je $n$-bodová Gaussova kvadratura přesná pro polynomy až do stupně **$2n - 1$**! Pro obecný interval $[a, b]$ se nejprve provede lineární transformace na $[-1, 1]$."
+          "body": "Na rozdíl od Newton–Cotes nefixuje ekvidistantní uzly — volí optimálně **váhy $w_i$ i polohy uzlů $x_i$** (kořeny Legendrových polynomů na $[-1, 1]$). Díky $2n$ volným parametrům je $n$-bodová Gaussova kvadratura přesná pro polynomy až do stupně **$2n - 1$**! Pro $n = 2$ jsou uzly $\\pm 1/\\sqrt{3}$ s vahami $(1, 1)$ (přesné do st. 3); pro $n = 3$ jsou uzly $t_{1,3} = \\pm\\sqrt{3/5},\\; t_2 = 0$ s vahami $(\\frac{5}{9}, \\frac{8}{9}, \\frac{5}{9})$ (přesné do st. 5). Pro obecný interval $[a, b]$ se nejprve provede lineární transformace na $[-1, 1]$."
         },
         {
           "title": "Rombergova kvadratura (6.4)",
-          "body": "Využívá toho, že chyba složeného lichoběžníkového (i obdélníkového) pravidla obsahuje jen sudé mocniny kroku ($c_1 h^2 + c_2 h^4 + \\dots$). Opakovaným půlením kroku a Richardsonovou extrapolací $R_{k,j}$ postupně eliminuje členy $O(h^2), O(h^4), O(h^6), \\dots$ — první extrapolace odpovídá Simpsonovu pravidlu."
+          "body": "Skripta (6.4) staví základní sloupec $R_{k,0}$ ze složeného středového obdélníkového (midpoint) pravidla $M(h)$; v literatuře se běžně používá lichoběžníkové $T(h)$. Obě pravidla mají chybu jen se sudými mocninami kroku ($c_1 h^2 + c_2 h^4 + \\dots$), proto opakovaným půlením kroku a Richardsonovou extrapolací $R_{k,j}$ postupně eliminujeme členy $O(h^2), O(h^4), O(h^6), \\dots$ Při lichoběžníkovém základu odpovídá první extrapolace Simpsonovu pravidlu (u midpointu ne)."
         }
       ],
       "comparison": {
         "caption": "Srovnání kvadraturních vzorců pro určitý integrál (dle kap. 6 skript)",
-        "headers": ["Pravidlo", "Náhrada křivky", "Přesné pro polynom", "Složená chyba", "Poznámka"],
+        "headers": [
+          "Pravidlo",
+          "Náhrada křivky",
+          "Přesné pro polynom",
+          "Složená chyba",
+          "Poznámka"
+        ],
         "rows": [
-          ["Midpoint (obdélníkové)", "Konstanta ze středu", "Stupeň $\\le 1$", "$O(h^2)$", "Nevyžaduje hodnoty na krajích"],
-          ["Lichoběžníkové", "Úsečka mezi kraji", "Stupeň $\\le 1$", "$O(h^2)$", "Základ pro Rombergovu tabulku"],
-          ["Simpsonovo", "Parabola přes 3 body", "Stupeň $\\le 3$!", "$O(h^4)$", "Vyžaduje sudý počet podintervalů $n$"],
-          ["Gaussovo ($n$ uzlů)", "Optimální váhy i uzly", "Stupeň $\\le 2n - 1$", "Spektrální", "Transformace $[a,b] \\to [-1,1]$; 2 body → st. 3"],
-          ["Rombergovo", "Extrapolace $T(h), T(h/2), \\dots$", "Roste s řádem $j$", "$O(h^{2j+2})$", "Extrémně přesné pro hladké funkce"]
+          [
+            "Midpoint (obdélníkové)",
+            "Konstanta ze středu",
+            "Stupeň $\\le 1$",
+            "$O(h^2)$",
+            "Nevyžaduje hodnoty na krajích"
+          ],
+          [
+            "Lichoběžníkové",
+            "Úsečka mezi kraji",
+            "Stupeň $\\le 1$",
+            "$O(h^2)$",
+            "Základ pro Rombergovu tabulku"
+          ],
+          [
+            "Simpsonovo",
+            "Parabola přes 3 body",
+            "Stupeň $\\le 3$!",
+            "$O(h^4)$",
+            "Vyžaduje sudý počet podintervalů $n$"
+          ],
+          [
+            "Gaussovo ($n$ uzlů)",
+            "Optimální váhy i uzly",
+            "Stupeň $\\le 2n - 1$",
+            "Spektrální",
+            "Transformace $[a,b] \\to [-1,1]$; 2 body → st. 3"
+          ],
+          [
+            "Rombergovo",
+            "Extrapolace $T(h), T(h/2), \\dots$",
+            "Roste s řádem $j$",
+            "$O(h^{2j+2})$",
+            "Extrémně přesné pro hladké funkce"
+          ]
         ]
       },
       "formulas": [
         {
           "name": "Centrální diference (1. a 2. derivace)",
           "latex": "f'(x) \\approx \\frac{f(x+h)-f(x-h)}{2h} + O(h^2), \\qquad f''(x) \\approx \\frac{f(x+h)-2f(x)+f(x-h)}{h^2} + O(h^2)",
-          "note": "Pro 1. derivaci je centrální diference o celý řád přesnější než jednostranná."
+          "note": "Centrální diference má přesný Taylorův zbytek $-\\frac{h^2}{6}f'''(\\xi)$ pro 1. derivaci a $-\\frac{h^2}{12}f^{(4)}(\\xi)$ pro 2. derivaci."
         },
         {
           "name": "Složené lichoběžníkové a Simpsonovo pravidlo",
           "latex": "T_n = h\\!\\left(\\frac{f_0+f_n}{2} + \\sum_{i=1}^{n-1} f_i\\right), \\qquad S_n = \\frac{h}{3}\\!\\left(f_0 + 4\\sum_{\\text{lichá}} f_i + 2\\sum_{\\text{sudá}} f_i + f_n\\right)",
-          "note": "Chyba $T_n$ je $O(h^2)$, chyba $S_n$ je $O(h^4)$ (nutné sudé $n$)."
+          "note": "Chyba $T_n$ je $O(h^2)$, přesný zbytek $S_n$ činí $-\\frac{b-a}{180}h^4 f^{(4)}(\\xi)$ (nutné sudé $n$)."
         },
         {
-          "name": "Gaussova 2bodová kvadratura a transformace na [−1, 1]",
-          "latex": "\\begin{aligned} \\int_{-1}^{1} g(t)\\,dt &\\approx g\\!\\left(-\\tfrac{1}{\\sqrt{3}}\\right) + g\\!\\left(\\tfrac{1}{\\sqrt{3}}\\right) \\\\ \\int_{a}^{b} f(x)\\,dx &= \\frac{b-a}{2}\\int_{-1}^{1} f\\!\\left(\\frac{b-a}{2}t + \\frac{a+b}{2}\\right)dt \\end{aligned}",
-          "note": "Pouhé 2 funkční hodnoty a přesnost až pro kubické polynomy ($2n-1 = 3$)."
+          "name": "Gaussova 2bodová a 3bodová kvadratura na [−1, 1]",
+          "latex": "\\begin{aligned} \\int_{-1}^{1} g(t)\\,dt &\\approx g\\!\\left(-\\tfrac{1}{\\sqrt{3}}\\right) + g\\!\\left(\\tfrac{1}{\\sqrt{3}}\\right) \\\\ \\int_{-1}^{1} g(t)\\,dt &\\approx \\frac{5}{9}g\\!\\left(-\\sqrt{\\frac{3}{5}}\\right) + \\frac{8}{9}g(0) + \\frac{5}{9}g\\!\\left(\\sqrt{\\frac{3}{5}}\\right) \\end{aligned}",
+          "note": "Pro obecný interval $[a, b]$ násobíme jakobiánem $\\frac{b-a}{2}$ a transformujeme $x = \\frac{b-a}{2}t + \\frac{a+b}{2}$; 2 body jsou přesné do st. 3, 3 body do st. 5."
         },
         {
           "name": "Rombergova extrapolace",
           "latex": "R_{k,j} = \\frac{4^j R_{k,j-1} - R_{k-1,j-1}}{4^j - 1}",
-          "note": "Sloupec $R_{k,0}$ tvoří složená lichoběžníková pravidla s $2^k$ podintervaly."
+          "note": "Sloupec $R_{k,0}$ tvoří složená lichoběžníková (příp. midpoint) pravidla s $2^k$ podintervaly."
         }
       ],
+      "example": {
+        "title": "Příklad: Optimální krok h u derivace eˣ v x = 0 (float32) a extrapolace integrálu ∫₋₁¹ eˣ dx",
+        "steps": [
+          "Dopředná diference $f'(0) \\approx \\frac{e^h - 1}{h}$ v jednoduché přesnosti (`float32`, přesně $1$): pro $h = 10^{-1}$ vyjde $1{,}05171$, pro $h = 10^{-2}$ vyjde $1{,}00502$, pro $h = 10^{-4}$ je chyba nejmenší ($1{,}00017$).",
+          "Další zmenšování kroku však v čitateli odečítá téměř stejná čísla: při $h = 10^{-6}$ spadne odhad na $0{,}95367$ a při $h = 10^{-7}$ vyskočí na $1{,}19209$ (katastrofické krácení!).",
+          "U integrálu $I = \\int_{-1}^1 e^x\\,dx = e - e^{-1} \\approx 2{,}3504024$ dá složené lichoběžníkové pravidlo pro $m = 64$ ($h = 0{,}03125$) hodnotu $I(2h) = 2{,}3505937$ a pro $m = 128$ ($h = 0{,}015625$) hodnotu $I(h) = 2{,}3504502$.",
+          "Jedinou Richardsonovou extrapolací ($p = 2$) získáme $I_1(h) = 2{,}3504502 + \\frac{2{,}3504502 - 2{,}3505937}{3} = 2{,}3504024$ — přesnost na 7 platných míst! Složené Simpsonovo pravidlo ($p = 4$) dá pro $m = 8$ podintervalů hodnotu $S_8 = 2{,}3504530$ (9 funkčních hodnot) a s Richardsonovou extrapolací ze $S_4$ a $S_8$ hodnotu $I_1 = 2{,}3504036$."
+        ]
+      },
       "pitfalls": [
         "Použití liché hodnoty $n$ pro složené Simpsonovo pravidlo poruší váhy 1–4–2–4–…–1.",
         "U Gaussovy kvadratury na $[a, b] \\neq [-1, 1]$ nezapomeňte na jakobián $\\frac{b - a}{2}$ před sumou.",
@@ -396,8 +744,15 @@
       "id": "07-odr",
       "weeks": "12.–13. týden · Kap. 7 skript",
       "title": "Numerické řešení ODR (Eulerova metoda, Runge–Kutta RK2/RK4)",
+      "short": "Obyčejné diferenciální rovnice",
       "topic_id": "04d-odr",
-      "tags": ["Cauchyova úloha", "Euler", "Stabilita", "Heun (RK2)", "Runge–Kutta RK4"],
+      "tags": [
+        "Cauchyova úloha",
+        "Euler",
+        "Stabilita",
+        "Heun (RK2)",
+        "Runge–Kutta RK4"
+      ],
       "summary": "Řešíme Cauchyovu počáteční úlohu $y'(x) = f(x, y(x)),\\; y(x_0) = y_0$. Známe startovní stav a předpis pro směr tečny v každém bodě; řešení krokujeme vpřed po síti $x_{k+1} = x_k + h$.",
       "concepts": [
         {
@@ -414,7 +769,7 @@
         },
         {
           "title": "Metody Rungeho–Kutty: RK2 a klasická RK4 (7.2)",
-          "body": "Rungeho–Kuttovy metody napravují chybu Eulera tím, že odhadují sklon ve více bodech uvnitř kroku a berou jejich vážený průměr bez potřeby analytických derivací $f$. Heun (RK2) průměruje sklon na začátku a v predikovaném konci ($O(h^2)$). RK4 provede 4 vyhodnocení $f$ s vahami $(1, 2, 2, 1)/6$ a dosáhne řádu $O(h^4)$."
+          "body": "Rungeho–Kuttovy metody napravují chybu Eulera tím, že odhadují sklon ve více bodech uvnitř kroku a berou jejich vážený průměr bez potřeby analytických derivací $f$. Do 2. řádu ($O(h^2)$) patří **Heunova metoda** (průměr sklonů na začátku a konci kroku) i **středová metoda (Euler IIa)** $y_{k+1} = y_k + h f(x_k + \\frac{h}{2}, y_k + \\frac{h}{2}f(x_k, y_k))$. Klasická **RK4** provede 4 vyhodnocení $f$ s vahami v Butcherově tabulce $b = (\\frac{1}{6}, \\frac{1}{3}, \\frac{1}{3}, \\frac{1}{6})$ a uzly $c = (0, \\frac{1}{2}, \\frac{1}{2}, 1)$ (splňují podmínky řádu $\\sum b_i = 1$, $\\sum b_i c_i = \\frac{1}{2}$, $\\sum b_i c_i^2 = \\frac{1}{3}$) a dosáhne řádu $O(h^4)$; alternativou téhož řádu je $\\frac{3}{8}$-pravidlo."
         },
         {
           "title": "Převod ODR vyššího řádu na soustavu 1. řádu",
@@ -423,11 +778,35 @@
       ],
       "comparison": {
         "caption": "Srovnání jednokrokových metod pro Cauchyovu úlohu",
-        "headers": ["Metoda", "Vyhodnocení f / krok", "Lokální chyba", "Globální chyba", "Poloviční krok h/2"],
+        "headers": [
+          "Metoda",
+          "Vyhodnocení f / krok",
+          "Lokální chyba",
+          "Globální chyba",
+          "Poloviční krok h/2"
+        ],
         "rows": [
-          ["Explicitní Euler", "1", "$O(h^2)$", "$O(h)$", "Chyba klesne $2\\times$"],
-          ["Heunova (RK2)", "2", "$O(h^3)$", "$O(h^2)$", "Chyba klesne $4\\times$"],
-          ["Klasická RK4", "4", "$O(h^5)$", "$O(h^4)$", "Chyba klesne $16\\times$"]
+          [
+            "Explicitní Euler",
+            "1",
+            "$O(h^2)$",
+            "$O(h)$",
+            "Chyba klesne $2\\times$"
+          ],
+          [
+            "Heunova (RK2)",
+            "2",
+            "$O(h^3)$",
+            "$O(h^2)$",
+            "Chyba klesne $4\\times$"
+          ],
+          [
+            "Klasická RK4",
+            "4",
+            "$O(h^5)$",
+            "$O(h^4)$",
+            "Chyba klesne $16\\times$"
+          ]
         ]
       },
       "formulas": [

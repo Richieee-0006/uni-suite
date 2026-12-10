@@ -59,8 +59,7 @@
     },
     {
       "kind": "Základní · PDF",
-      "citation": "Vicher, M. Numerická matematika, skripta UJEP, Ústí n. Lab., 2003 (77 s.).",
-      "url": "https://gitlab.com/The-Krew/ujep/KI-NUM/-/blob/PY-rewrite/assets/vicher_nm1.pdf"
+      "citation": "Vicher, M. Numerická matematika, skripta UJEP, Ústí n. Lab., 2003 (77 s.)."
     },
     {
       "kind": "Základní",
@@ -73,27 +72,26 @@
     {
       "kind": "Doporučená · PDF",
       "citation": "Kučera, R. a Z. Morávková. Numerická matematika, VŠB-TU Ostrava, 2015 (117 s., důraz na algoritmizaci).",
-      "url": "https://gitlab.com/The-Krew/ujep/KI-NUM/-/blob/PY-rewrite/assets/FINALNI_VERZE_CD.pdf"
+      "url": "https://physics.ujep.cz/~jskvor/NME/DalsiSkripta/FINALNI_VERZE_CD.pdf"
     },
     {
       "kind": "Doporučená · PDF",
-      "citation": "Janovský, V. Úvod do numerické matematiky (NMNM211, MFF UK, 142 s. — LU, Cholesky, QR, MNC, nelineární rovnice).",
-      "url": "https://gitlab.com/The-Krew/ujep/KI-NUM/-/blob/PY-rewrite/assets/script_num.pdf"
+      "citation": "Janovský, V. Úvod do numerické matematiky (NMNM211, MFF UK, 142 s. — LU, Cholesky, QR, MNC, nelineární rovnice)."
     },
     {
       "kind": "Doporučená · PDF",
       "citation": "Felcman, J. Numerická matematika, MFF UK, KNM Press Praha, 2021 (57 s., stručná skripta).",
-      "url": "https://gitlab.com/The-Krew/ujep/KI-NUM/-/blob/PY-rewrite/assets/nm.pdf"
+      "url": "https://physics.ujep.cz/~jskvor/NME/DalsiSkripta/nmFelcman.pdf"
     },
     {
       "kind": "Doporučená · PDF",
       "citation": "Vicher, M. Numerika, MFF UK, 2001 (122 s., rozšířený text s vlastními čísly a SVD).",
-      "url": "https://gitlab.com/The-Krew/ujep/KI-NUM/-/blob/PY-rewrite/assets/NUMER.PDF"
+      "url": "https://physics.ujep.cz/~jskvor/NME/Vicher/NUMER.PDF"
     },
     {
-      "kind": "Komunitní repo",
-      "citation": "The-Krew / KI-NUM (PY-rewrite) — Python implementace metod, rozhodovací návod a archiv PDF.",
-      "url": "https://gitlab.com/The-Krew/ujep/KI-NUM/-/tree/PY-rewrite"
+      "kind": "Okruhy ke zkoušce · PDF",
+      "citation": "Newton–Hornerova metoda pro hledání kořenů polynomů (Okruhy/NewtonHorner.pdf — UJEP).",
+      "url": "https://physics.ujep.cz/~jskvor/NME/Okruhy/NewtonHorner.pdf"
     }
   ],
   "engines": ["choice", "input_numeric", "recall", "code_task", "multi_step"],

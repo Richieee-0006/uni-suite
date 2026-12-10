@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
@@ -13,8 +14,9 @@ import hashlib
 
 import db
 from webapp import config as cfg
-from webapp.config import PUBLIC_DIR, TEMPLATES_DIR
+from webapp.config import ADMIN_UI_DIR, PUBLIC_DIR, TEMPLATES_DIR
 from webapp.csrf import get_or_create_csrf_token, verify_csrf
+from webapp.generators import list_generators_for_subject
 from webapp.preferences import load_user_preferences, prefs_to_html_attrs
 from webapp.sessions import get_current_user, is_admin_user
 from webapp.subjects import (
@@ -37,21 +39,25 @@ _public_templates: Jinja2Templates | None = None
 def _compute_asset_version() -> str:
     """Short deterministic version token for static CSS/JS cache busting."""
     h = hashlib.sha256()
-    for rel in (
-        "css/tokens.css",
-        "css/portal.css",
-        "css/engine.css",
-        "css/tzi_automat.css",
-        "css/tzi_gramatika.css",
-        "js/tools/theory.js",
-        "js/tools/tzi_automat.js",
-        "js/tools/tzi_gramatika.js",
-        "js/engine/katex_render.js",
-    ):
-        p = PUBLIC_DIR / rel
-        if p.is_file():
-            st = p.stat()
-            h.update(f"{rel}:{st.st_size}:{st.st_mtime_ns};".encode())
+    candidates: list[tuple[str, Path]] = []
+    css_root = PUBLIC_DIR / "css"
+    if css_root.is_dir():
+        for p in sorted(css_root.rglob("*.css")):
+            candidates.append((p.relative_to(PUBLIC_DIR).as_posix(), p))
+    js_root = PUBLIC_DIR / "js"
+    if js_root.is_dir():
+        for p in sorted(js_root.rglob("*.js")):
+            candidates.append((p.relative_to(PUBLIC_DIR).as_posix(), p))
+    for admin_name in ("admin.css", "admin.js"):
+        candidates.append((f"admin/{admin_name}", ADMIN_UI_DIR / admin_name))
+
+    for rel, p in candidates:
+        try:
+            if p.is_file():
+                st = p.stat()
+                h.update(f"{rel}:{st.st_size}:{st.st_mtime_ns};".encode())
+        except OSError:
+            continue
     return h.hexdigest()[:10]
 
 
@@ -176,6 +182,7 @@ def _render_subject_page(request: Request, slug: str, *, is_code_route: bool) ->
             "error_count": error_count,
             "due_count": due_count,
             "exam_config": subject["exam_config"],
+            "generators": list_generators_for_subject(subject["slug"]),
             "is_code_route": is_code_route,
         }
     )

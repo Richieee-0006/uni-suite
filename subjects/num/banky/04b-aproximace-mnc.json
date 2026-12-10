@@ -167,6 +167,60 @@
         "Vysvětlení: Získáme přímku $\\frac{1}{a} = \\frac{1}{a_m} + \\frac{1}{a_m b}\\cdot\\frac{1}{p}$, odkud po lineární MNC dopočteme $a_m = 1/q$ a $b = q/k$ (příp. zpřesníme nelineární MNC)."
       ],
       "explanation": "Reciproční transformace $Y = 1/a$, $X = 1/p$ převede Langmuirovu izotermu na lineární regresi $Y = q + k X$, která poskytne buď přímo odhad parametrů, nebo skvělý počáteční odhad pro nelineární MNC."
+    },
+    {
+      "id": "num-05-q09",
+      "number": 10,
+      "type": "choice",
+      "text": "Jaký rozměr a maticovou vlastnost má vždy matice soustavy normálních rovnic $X = A^T A$ pro $m + 1$ bázových funkcí a $n$ měřených bodů ($n > m + 1$)?",
+      "options": {
+        "A": "Obdélníková matice rozměru $n \\times (m + 1)$",
+        "B": "Čtvercová symetrická matice rozměru $(m + 1) \\times (m + 1)$, jejíž velikost nezávisí na počtu měřených bodů $n$",
+        "C": "Čtvercová antisymetrická matice rozměru $n \\times n$",
+        "D": "Vždy diagonální matice rozměru $(m + 1) \\times (m + 1)$"
+      },
+      "correct": ["B"],
+      "hints": [
+        "Krok 1: Matice plánu $A$ má rozměr $n \\times (m + 1)$, tedy $A^T$ má rozměr $(m + 1) \\times n$.",
+        "Krok 2: Součin $A^T A$ má rozměr $(m + 1) \\times (m + 1)$ a platí $(A^T A)^T = A^T (A^T)^T = A^T A$.",
+        "Vysvětlení: Normální rovnice redukují $n$ měření do malé čtvercové symetrické soustavy řádu počtu hledaných koeficientů $m + 1$."
+      ],
+      "explanation": "Součin $A^T A$ je vždy čtvercová symetrická (a při lineární nezávislosti sloupců $A$ i pozitivně definitní) matice rozměru $(m + 1) \\times (m + 1)$."
+    },
+    {
+      "id": "num-05-q10",
+      "number": 11,
+      "type": "input_numeric",
+      "text": "Pro body $(-2, 10)$, $(-1, 4)$, $(1, 6)$, $(2, 3)$ určete metodou nejmenších čtverců **směrnici $c_2$** regresní přímky $\\varphi(x) = c_1 + c_2 x$.",
+      "answer": -1.2,
+      "tolerance": 0.01,
+      "tolerance_mode": "abs",
+      "unit": "",
+      "hints": [
+        "Krok 1: Díky symetrii uzlů platí $\\sum x_i = -2 - 1 + 1 + 2 = 0$, takže normální soustava je diagonální.",
+        "Krok 2: Spočítejte $\\sum x_i^2 = 4 + 1 + 1 + 4 = 10$ a $\\sum x_i y_i = -20 - 4 + 6 + 6 = -12$.",
+        "Vysvětlení: Z rovnice $10 c_2 = -12$ plyne $c_2 = -1{,}2$ (a absolutní člen $c_1 = 23/4 = 5{,}75$)."
+      ],
+      "explanation": "Pro symetricky rozložené uzly se normální soustava rozpadne na $4c_1 = 23$ a $10c_2 = -12$, odkud dostaneme směrnici $c_2 = -1{,}2$."
+    },
+    {
+      "id": "num-05-q11",
+      "number": 12,
+      "type": "choice",
+      "text": "Jak řešíme aproximaci periodického signálu trigonometrickou (Fourierovou) kombinací $\\varphi(x) = c_0 + \\sum_{k=1}^{p} c_k \\sin(kx)$ pomocí metody nejmenších čtverců?",
+      "options": {
+        "A": "Funkce $\\sin(kx)$ tvoří přímo sloupce matice plánu $A$, protože hledané parametry $c_k$ vstupují do modelu **lineárně**, a řešíme $A^T A \\vec{c} = A^T \\vec{y}$ (příp. přes QR)",
+        "B": "Musíme vždy použít nelineární optimalizaci, protože funkce $\\sin(kx)$ je nelineární v proměnné $x$",
+        "C": "Aproximaci nelze provést, pokud uzly nejsou mocniny dvojky",
+        "D": "Nahradíme $\\sin(kx)$ konstantou $1$"
+      },
+      "correct": ["A"],
+      "hints": [
+        "Krok 1: Rozlišujte linearitu vzhledem k proměnné $x$ a linearitu vzhledem k hledaným parametrům $c_k$.",
+        "Krok 2: Parciální derivace $\\frac{\\partial \\varphi}{\\partial c_k} = \\sin(kx)$ na parametrech vůbec nezávisí.",
+        "Vysvětlení: Obecná lineární MNC dovoluje libovolnou bázi funkcí $\\psi_j(x)$ (goniometrické, exponenciální i polynomy), pokud je model lineární kombinací $\\sum c_j \\psi_j(x)$."
+      ],
+      "explanation": "Linearita metody nejmenších čtverců znamená linearitu v parametrech $\\vec{c}$, nikoli v $x$. Sloupce matice plánu $A$ jednoduše naplníme hodnotami $\\sin(k x_i)$."
     }
   ]
 }

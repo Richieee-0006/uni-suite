@@ -152,6 +152,7 @@ def get_theory_tool_data(
                     "id": ch_id,
                     "weeks": weeks,
                     "title": title,
+                    "short": str(chapter.get("short") or "").strip(),
                     "topic_id": topic_id,
                     "tags": tags,
                     "summary": summary,
