@@ -11,7 +11,7 @@
       "concepts": [
         {
           "title": "Základní matematický aparát (skripta 1.1–1.4)",
-          "body": "Polynom $P_n(x) = \\sum_{k=0}^n a_k x^k$ je klíčová aproximující funkce (snadno se vyhodnocuje, derivuje i integruje). Derivace $f'(x) = \\lim_{h\\to 0}\\frac{f(x+h)-f(x)}{h}$ udává směrnici tečny (základ Newtonovy metody i diferencí); určitý integrál $\\int_a^b f(x)\\,dx$ představuje orientovanou plochu pod křivkou."
+          "body": "Polynom $P_n(x) = \\sum_{k=0}^n a_k x^k$ je klíčová aproximující funkce (snadno se vyhodnocuje, derivuje i integruje). Derivace $f'(x) = \\lim_{h\\to 0}\\frac{f(x+h)-f(x)}{h}$ udává směrnici tečny (základ Newtonovy metody i diferencí); určitý integrál $\\int_a^b f(x)\\,dx$ představuje orientovanou plochu pod křivkou. Stupeň polynomu je $\\mathrm{st}(p) = n$ pro $a_n \\neq 0$. Limita $\\lim_{x\\to a} f(x) = L$ znamená: $\\forall\\varepsilon>0\\ \\exists\\delta>0$ takové, že pro $x$ z prstencového okolí $a$ je $|f(x)-L|<\\varepsilon$ (jinak funkce v $a$ diverguje). Newtonova–Leibnizova věta: je-li $F$ spojitá na $\\langle a;b\\rangle$ a $F'(x)=f(x)$, pak $\\int_a^b f(x)\\,dx = F(b)-F(a)$."
         },
         {
           "title": "Absolutní a relativní chyba",
@@ -130,7 +130,7 @@
       "formulas": [
         {
           "name": "Bisekce (odhad chyby a počet kroků)",
-          "latex": "|x^* - c_n| \\le \\frac{b - a}{2^{n+1}}, \\qquad n \\ge \\left\\lceil \\log_2\\frac{b - a}{\\varepsilon} \\right\\rceil",
+          "latex": "|x^* - c_n| \\le \\frac{b - a}{2^{n+1}}, \\qquad n \\ge \\left\\lceil \\log_2\\frac{b - a}{2\\varepsilon} \\right\\rceil",
           "note": "Každý krok zkrátí interval přesně na polovinu."
         },
         {
@@ -180,7 +180,7 @@
         },
         {
           "title": "LU rozklad z přímého chodu GEM a Cholesky (3.3)",
-          "body": "Při přímém chodu GEM vzniká výsledná horní matice $U$ a všechny použité eliminační násobky $k_{ij} = a_{ij}^{(j)} / a_{jj}^{(j)}$ uložené pod diagonálu (s jedničkami na diagonále) tvoří přesně dolní matici $L$ tak, že $PA = LU$. Pak každou další pravou stranu $\\vec{b}$ vyřešíme za $O(n^2)$ přes $L\\vec{y} = P\\vec{b}$ a $U\\vec{x} = \\vec{y}$. Pro SPD matici stačí Cholesky $A = LL^T$ s polovičním počtem operací."
+          "body": "Při přímém chodu GEM vzniká výsledná horní matice $U$ a všechny použité eliminační násobky $k_{ij} = a_{ij}^{(j)} / a_{jj}^{(j)}$ uložené pod diagonálu (s jedničkami na diagonále) tvoří přesně dolní matici $L$ tak, že $PA = LU$ (pokud GEM nevyžaduje výměnu řádků, stačí $A = LU$, skripta 3.3). Pak každou další pravou stranu $\\vec{b}$ vyřešíme za $O(n^2)$ přes $L\\vec{y} = P\\vec{b}$ a $U\\vec{x} = \\vec{y}$. Pro SPD matici stačí Cholesky $A = LL^T$ s polovičním počtem operací."
         },
         {
           "title": "Iterační metody: rozklad A = L + D + U a podmínky konvergence (3.4)",
@@ -196,7 +196,7 @@
         },
         {
           "title": "Praktický rozdíl Jacobi vs. Gauss–Seidel (skripta 3.6)",
-          "body": "Jediná změna (okamžité použití čerstvých složek $x_j^{(k+1)}$ pro $j < i$) má dva zásadní dopady: 1) **rychlost** — Gauss–Seidel konverguje u typických úloh zhruba 2× rychleji než Jacobi; 2) **paměť vs. paralelismus** — Gauss–Seidel přepisuje 1 vektor na místě (sekvenční), Jacobi drží 2 vektory (`x` a `x_new`), ale dá se snadno paralelizovat. Aby si Gauss–Seidel zachoval výhodu jediného vektoru v paměti, kontroluje konvergenci přes normu rezidua $\\|A\\vec{x} - \\vec{b}\\|_2 < \\varepsilon$ (srovnání $\\|\\vec{x}^{(k+1)} - \\vec{x}^{(k)}\\|$ by vyžadovalo uchovávat i předchozí vektor)."
+          "body": "Jediná změna (okamžité použití čerstvých složek $x_j^{(k+1)}$ pro $j < i$) má dva zásadní dopady: 1) **rychlost** — Gauss–Seidel konverguje u typických úloh zhruba 2× rychleji než Jacobi; 2) **paměť vs. paralelismus** — Gauss–Seidel přepisuje 1 vektor na místě (sekvenční), Jacobi drží 2 vektory (`x` a `x_new`), ale dá se snadno paralelizovat. V praxi se však pro test přesnosti stejně uchovává předchozí iterace ($\\|\\vec{x}^{(k+1)} - \\vec{x}^{(k)}\\|_2 < \\varepsilon$, jako v kódu ze skript); alternativou je norma rezidua $\\|A\\vec{x} - \\vec{b}\\|_2 < \\varepsilon$, která předchozí vektor nepotřebuje."
         }
       ],
       "comparison": {
@@ -223,7 +223,7 @@
         },
         {
           "name": "Ostrá diagonální dominance a zastavovací podmínka",
-          "latex": "\\begin{aligned} |a_{ii}| &> \\sum_{j \\neq i} |a_{ij}| \\quad (\\forall i) \\\\ \\|\\vec{x}^{(k+1)} - \\vec{x}^{(k)}\\|_\\infty &< \\varepsilon \\end{aligned}",
+          "latex": "\\begin{aligned} |a_{ii}| &> \\sum_{j \\neq i} |a_{ij}| \\quad (\\forall i) \\\\ \\|\\vec{x}^{(k+1)} - \\vec{x}^{(k)}\\|_2 &< \\varepsilon \\end{aligned}",
           "note": "Postačující podmínka konvergence obou iteračních metod z libovolného $\\vec{x}^{(0)}$."
         },
         {
@@ -263,8 +263,8 @@
           "body": "Pro $n + 1$ navzájem různých uzlů $x_0, \\dots, x_n$ existuje právě jeden polynom $P_n$ stupně nejvýše $n$, který všemi body prochází. Vandermondův, Lagrangeův i Newtonův tvar tedy představují tentýž polynom, liší se jen výpočtem a stabilitou."
         },
         {
-          "title": "Po částech lineární interpolace (4.2) a přirozený kubický spline",
-          "body": "Po částech lineární interpolace spojí sousední body úsečkami ($C^0$, lokální, bez oscilací, ale se zlomy v uzlech). **Přirozený kubický spline** prokládá každý interval kubikou tak, aby v uzlech navazovaly hodnoty i 1. a 2. derivace ($C^2$) a na krajích platilo $S''(x_0) = S''(x_n) = 0$ — je hladký a netrpí Rungeho oscilacemi. Kubický splajn lze ekvivalentně formulovat přes neznámé druhé derivace $M_i = S''(x_i)$ (tridiagonální soustava) nebo přes první derivace $m_i = S'(x_i)$ v Hermitově kubické bázi."
+          "title": "Po částech lineární interpolace (4.2) a přirozený kubický spline (doplněk mimo skripta)",
+          "body": "Po částech lineární interpolace spojí body sousední v souřadnici $x$ (ne euklidovsky nejbližší, jinak by křivka nebyla funkcí) úsečkami ($C^0$, lokální, bez oscilací, ale se zlomy v uzlech). **Přirozený kubický spline** prokládá každý interval kubikou tak, aby v uzlech navazovaly hodnoty i 1. a 2. derivace ($C^2$) a na krajích platilo $S''(x_0) = S''(x_n) = 0$ — je hladký a netrpí Rungeho oscilacemi. Kubický splajn lze ekvivalentně formulovat přes neznámé druhé derivace $M_i = S''(x_i)$ (tridiagonální soustava) nebo přes první derivace $m_i = S'(x_i)$ v Hermitově kubické bázi."
         },
         {
           "title": "Lagrangeův interpolační polynom (4.3)",
@@ -402,7 +402,7 @@
       "concepts": [
         {
           "title": "Numerické derivování a optimální krok h (6.1)",
-          "body": "Dopředná diference $\\frac{f(x+h)-f(x)}{h}$ má chybu metody $O(h)$. Centrální diference $\\frac{f(x+h)-f(x-h)}{2h}$ ruší sudý člen Taylorova rozvoje a má chybu $O(h^2)$. Příliš malé $h$ však zničí výsledek katastrofickým krácením v čitateli — optimální krok je přibližně $h \\approx \\sqrt{\\varepsilon_M}$ pro dopřednou a $h \\approx \\varepsilon_M^{1/3}$ pro centrální diferenci."
+          "body": "Dopředná diference $\\frac{f(x+h)-f(x)}{h}$ má chybu metody $-\\frac{h}{2}f''(\\xi) = O(h)$. Centrální diference $\\frac{f(x+h)-f(x-h)}{2h}$ ruší sudý člen Taylorova rozvoje a má chybu $-\\frac{h^2}{6}f'''(\\xi) = O(h^2)$. Příliš malé $h$ však zničí výsledek katastrofickým krácením v čitateli — optimální krok je přibližně $h \\approx \\sqrt{\\varepsilon_M}$ pro dopřednou a $h \\approx \\varepsilon_M^{1/3}$ pro centrální diferenci."
         },
         {
           "title": "Newtonovy–Cotesovy vzorce: Midpoint, Lichoběžník, Simpson (6.2)",
