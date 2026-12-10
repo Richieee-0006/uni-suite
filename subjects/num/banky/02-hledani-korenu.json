@@ -14,7 +14,9 @@
         "C": "$|f(a) + f(b)| < 1$",
         "D": "$f''(x) > 0$ pro všechna $x \\in [a, b]$"
       },
-      "correct": ["B"],
+      "correct": [
+        "B"
+      ],
       "hints": [
         "Krok 1: Vzpomeňte si na Bolzanovu větu o nabývání mezihodnot pro spojitou funkci.",
         "Krok 2: Funkce musí mít v krajních bodech intervalu opačná znaménka.",
@@ -65,7 +67,9 @@
         "C": "Kvadratická (řád 2) — počet platných cifer se v každém kroku zhruba zdvojnásobí",
         "D": "Kubická (řád 3)"
       },
-      "correct": ["C"],
+      "correct": [
+        "C"
+      ],
       "hints": [
         "Krok 1: Chyba další iterace Newtonovy metody splňuje $|e_{k+1}| \\approx C \\cdot |e_k|^p$.",
         "Krok 2: Pro jednoduchý kořen je exponent $p = 2$.",
@@ -84,7 +88,9 @@
         "C": "Interval $[a, b]$ splňuje $f(a) \\cdot f(b) < 0$",
         "D": "Funkce má známou analytickou derivaci"
       },
-      "correct": ["B"],
+      "correct": [
+        "B"
+      ],
       "hints": [
         "Krok 1: Podívejte se na jmenovatel zlomku ve vzorci $x_{k+1} = x_k - \\frac{f(x_k)}{f'(x_k)}$.",
         "Krok 2: Co se stane, když je derivace téměř nulová (lokální extrém nebo sedlový bod)?",
@@ -103,7 +109,9 @@
         "C": "$\\varphi(a) \\cdot \\varphi(b) < 0$",
         "D": "$\\varphi''(x) = 0$ pro všechna $x \\in I$"
       },
-      "correct": ["B"],
+      "correct": [
+        "B"
+      ],
       "hints": [
         "Krok 1: Podmínka vychází z Banachovy věty o pevném bodě.",
         "Krok 2: Zobrazení musí zkracovat vzdálenosti bodů: $|\\varphi(x) - \\varphi(y)| \\le q|x - y|$ s $q < 1$.",
@@ -122,7 +130,9 @@
         "C": "Regula falsi půlí interval vždy přesně v polovině",
         "D": "Regula falsi nelze použít pro polynomy"
       },
-      "correct": ["B"],
+      "correct": [
+        "B"
+      ],
       "hints": [
         "Krok 1: Obě metody nahrazují křivku sečnou, liší se ale výběrem dvou bodů pro další krok.",
         "Krok 2: Regula falsi kombinuje princip sečny s ohraničením kořene jako u bisekce.",
@@ -153,11 +163,13 @@
       "text": "Jakou hlavní výhodu přináší **Newtonova–Hornerova metoda** při hledání kořenů polynomu $P_n(x)$?",
       "options": {
         "A": "Nevyžaduje žádný počáteční odhad $x_0$",
-        "B": "Dvojitým průchodem Hornerova schématu spočítá zároveň $P(x_k)$ i $P'(x_k)$ v čase $O(n)$ a po nalezení kořene rovnou vydělí polynom kořenovým činitelem $(x - x^*)$",
+        "B": "Dvojitým průchodem Hornerova schématu spočítá zároveň $P(x_k)$ i $P'(x_k)$ v čase $O(n)$ (po nalezení kořene lze polynom navíc deflovat — rozšíření mimo skripta)",
         "C": "Nalezne všechny komplexní kořeny najednou v jediném kroku",
         "D": "Používá se jen pro kvadratické rovnice"
       },
-      "correct": ["B"],
+      "correct": [
+        "B"
+      ],
       "hints": [
         "Krok 1: Hornerovo schéma při dělení polynomu $P(x)$ výrazem $(x - x_0)$ dává zbytek $P(x_0)$ i podíl $Q(x)$.",
         "Krok 2: Znovu aplikované Hornerovo schéma na podíl $Q(x)$ v bodě $x_0$ dá přesně hodnotu derivace $P'(x_0)$!",
@@ -188,7 +200,9 @@
             "C": "Katastrofické krácení",
             "D": "Oscilaci kolem lokálního extrému"
           },
-          "correct": ["B"]
+          "correct": [
+            "B"
+          ]
         }
       ],
       "hints": [
@@ -218,14 +232,16 @@
       "id": "num-02-q12",
       "number": 12,
       "type": "choice",
-      "text": "Co dělá krok **deflace polynomu** v Newtonově–Hornerově metodě poté, co najdeme první kořen $x^*$ polynomu $P_n(x)$?",
+      "text": "(Rozšíření mimo skripta) Co dělá krok **deflace polynomu** v Newtonově–Hornerově metodě poté, co najdeme první kořen $x^*$ polynomu $P_n(x)$?",
       "options": {
         "A": "Zvýší stupeň polynomu o 1",
         "B": "Využije mezivýsledky Hornerova schématu $b_n, \\dots, b_1$ jako koeficienty podílového polynomu $Q_{n-1}(x) = P_n(x)/(x - x^*)$ stupně $n - 1$ a hledá další kořeny už na něm",
         "C": "Nahradí všechny koeficienty absolutní hodnotou",
         "D": "Vymaže kořen $x^*$ z reálné osy a přejde k bisekci na původním polynomu"
       },
-      "correct": ["B"],
+      "correct": [
+        "B"
+      ],
       "hints": [
         "Krok 1: Hornerovo schéma při vyhodnocování $P_n(x^*)$ vlastně provádí dělení polynomu kořenovým činitelem $(x - x^*)$ se zbytkem $b_0 = P_n(x^*) \\approx 0$.",
         "Krok 2: Mezivýsledky $b_n, b_{n-1}, \\dots, b_1$ jsou přímo koeficienty polynomu nižšího stupně $Q_{n-1}(x)$.",
@@ -244,7 +260,9 @@
         "C": "Půlí počáteční interval $[a, b]$ jako bisekce",
         "D": "Používá druhou derivaci $f''(x_k)$ místo první"
       },
-      "correct": ["B"],
+      "correct": [
+        "B"
+      ],
       "hints": [
         "Krok 1: Steffensen vychází z Newtonova vzorce $x_{k+1} = x_k - f(x_k)/f'(x_k)$ a nahrazuje $f'(x_k)$ diferencí $(f(x_k + h_k) - f(x_k))/h_k$.",
         "Krok 2: Jako krok $h_k$ volí samotnou hodnotu funkce $h_k = f(x_k)$, která se s přibližováním ke kořeni zmenšuje k nule.",
@@ -279,7 +297,9 @@
         "C": "Vyžaduje změnu znaménka $f(a)f(b) < 0$ na intervalu",
         "D": "Používá se výhradně pro soustavy lineárních rovnic"
       },
-      "correct": ["B"],
+      "correct": [
+        "B"
+      ],
       "hints": [
         "Krok 1: Halleyův vzorec je $x_{n+1} = x_n - \\frac{f(x_n)f'(x_n)}{[f'(x_n)]^2 - \\frac{1}{2}f(x_n)f''(x_n)}$.",
         "Krok 2: Zařazení zakřivení přes $f''(x_n)$ zvedne řád konvergence z $p = 2$ na $p = 3$.",
@@ -302,6 +322,43 @@
         "Vysvětlení: Poslední krok dá hodnotu polynomu $b_0 = 90\\cdot 3 + 2 = 272$."
       ],
       "explanation": "Vnořeným vyhodnocením $((11\\cdot 3 - 4)\\cdot 3 + 3)\\cdot 3 + 2 = (29\\cdot 3 + 3)\\cdot 3 + 2 = 90\\cdot 3 + 2 = 272$."
+    },
+    {
+      "id": "num-02-q17",
+      "number": 17,
+      "type": "input_numeric",
+      "text": "**Metoda prosté iterace** (fixed-point, skripta 2.7): pro $g(x) = \\sqrt[3]{x+2}$ a $x_0 = 1$ spočtěte $x_1 = g(x_0)$. Zaokrouhlete na 4 desetinná místa.",
+      "answer": 1.4423,
+      "tolerance": 0.0005,
+      "tolerance_mode": "abs",
+      "unit": "",
+      "hints": [
+        "Krok 1: Dosaďte $x_0 = 1$ do $x_{k+1} = g(x_k)$.",
+        "Krok 2: $x_1 = \\sqrt[3]{1+2} = \\sqrt[3]{3}$.",
+        "Vysvětlení: $\\sqrt[3]{3} \\approx 1{,}44225$; pevný bod splňuje $x = \\sqrt[3]{x+2}$, tj. $x^3 - x - 2 = 0$."
+      ],
+      "explanation": "Fixed-point iteration (metoda prosté iterace) počítá $x_{k+1} = g(x_k)$; pevný bod je $F(x) = x$. Zde $x_1 = \\sqrt[3]{3} \\approx 1{,}4423$."
+    },
+    {
+      "id": "num-02-q18",
+      "number": 18,
+      "type": "choice",
+      "text": "Co udává **rozšířená Hornerova tabulka** pro polynom $p$ a bod $k$ (skripta 2.8) na své vedlejší diagonále?",
+      "options": {
+        "A": "Hodnoty $p(k), p(2k), p(3k), \\dots$",
+        "B": "Koeficienty $\\frac{1}{j!}p^{(j)}(k)$, $j = 0, 1, \\dots, n$ (Taylorův rozvoj v bodě $k$)",
+        "C": "Kořeny polynomu $p$",
+        "D": "Pouze hodnotu $p'(k)$ bez dalších derivací"
+      },
+      "correct": [
+        "B"
+      ],
+      "hints": [
+        "Krok 1: Opakované dělení polynomu $(x-k)$ dává postupně zbytky.",
+        "Krok 2: Tyto zbytky jsou koeficienty rozvoje $p(x) = \\sum_j c_j (x-k)^j$.",
+        "Vysvětlení: $c_j = \\frac{1}{j!}p^{(j)}(k)$, takže $c_0 = p(k)$ a $c_1 = p'(k)$."
+      ],
+      "explanation": "Opakovaným Hornerovým schématem (dělením $(x-k)$) vznikají koeficienty Taylorova rozvoje $c_j = \\frac{1}{j!}p^{(j)}(k)$; právě proto Newton–Horner získá $p(k)$ i $p'(k)$ jedním průchodem tabulkou."
     }
   ]
 }
