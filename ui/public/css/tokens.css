@@ -6,7 +6,7 @@
     text-size-adjust: 100%;
     overflow-wrap: break-word;
     scrollbar-gutter: stable;
-    scroll-padding-block: 4.5rem 5rem;
+    scroll-padding-block: calc(var(--topbar-height) + var(--sp-5)) calc(var(--sp-10) * 2);
   }
 
   :where(
@@ -156,6 +156,12 @@
     --motion-fast: 140ms;
     --motion-base: 220ms;
 
+    /* Z-index scale */
+    --z-sticky: 10;
+    --z-sticky-bar: 15;
+    --z-topbar: 20;
+    --z-skip: 1000;
+
     /* Graphite theme (default dark engineering notebook) */
     --bg-canvas: #121315;
     --bg-rail: #0f1012;
@@ -194,7 +200,24 @@
     --accent-border: color-mix(in oklab, var(--accent) 42%, transparent);
 
     /* Shadow tokens (quiet on dark themes; depth via steps + hairlines) */
+    --shadow-surface: 0 6px 18px rgb(0 0 0 / 26%);
+    --shadow-overlay: 0 8px 22px rgb(0 0 0 / 34%);
     --shadow-dialog: 0 20px 48px rgb(0 0 0 / 50%);
+
+    /* Customizer accent swatch tokens */
+    --swatch-sky: #38bdf8;
+    --swatch-emerald: #34d399;
+    --swatch-amber: #f59e0b;
+    --swatch-rose: #fb7185;
+    --swatch-violet: #a78bfa;
+
+    /* Plot viewer independent theme surfaces (WCAG AA on both dark & light app themes) */
+    --plot-light-surface: #fff;
+    --plot-light-text: #14161a;
+    --plot-light-muted: #575f6e;
+    --plot-dark-surface: #17181b;
+    --plot-dark-text: #eef0f3;
+    --plot-dark-muted: #a6acb8;
   }
 
   /* Theme: AMOLED */
@@ -253,14 +276,16 @@
     --border-subtle: color-mix(in oklab, var(--text-1) 10%, transparent);
     --border-default: color-mix(in oklab, var(--text-1) 16%, transparent);
     --border-strong: color-mix(in oklab, var(--text-1) 28%, transparent);
-    --status-ok: #047857;
+    --status-ok: #065f46;
     --status-err: #b91c1c;
-    --status-warn: #9a5b05;
+    --status-warn: #854d0e;
     --status-info: #0369a1;
     --accent: #0369a1;
     --accent-hover: #075985;
     --accent-ink: #fff;
     --accent-text: #0369a1;
+    --shadow-surface: 0 4px 14px rgb(15 23 42 / 10%);
+    --shadow-overlay: 0 8px 24px rgb(15 23 42 / 14%);
     --shadow-dialog: 0 18px 42px rgb(15 23 42 / 18%);
   }
 
@@ -284,14 +309,16 @@
       --border-subtle: color-mix(in oklab, var(--text-1) 10%, transparent);
       --border-default: color-mix(in oklab, var(--text-1) 16%, transparent);
       --border-strong: color-mix(in oklab, var(--text-1) 28%, transparent);
-      --status-ok: #047857;
+      --status-ok: #065f46;
       --status-err: #b91c1c;
-      --status-warn: #9a5b05;
+      --status-warn: #854d0e;
       --status-info: #0369a1;
       --accent: #0369a1;
       --accent-hover: #075985;
       --accent-ink: #fff;
       --accent-text: #0369a1;
+      --shadow-surface: 0 4px 14px rgb(15 23 42 / 10%);
+      --shadow-overlay: 0 8px 24px rgb(15 23 42 / 14%);
       --shadow-dialog: 0 18px 42px rgb(15 23 42 / 18%);
     }
   }
@@ -439,7 +466,7 @@
   /* Touch devices: 44px minimum target size */
   @media (pointer: coarse) {
     :root {
-      --target-size: 2.75rem;
+      --target-size: max(44px, 2.75rem);
     }
   }
 
@@ -458,7 +485,10 @@
 
   /* High Contrast / Forced Colors (Windows HCM) */
   @media (forced-colors: active) {
-    :root {
+    :root,
+    html[data-theme],
+    html[data-accent],
+    html[data-theme][data-accent] {
       --bg-canvas: Canvas;
       --bg-rail: Canvas;
       --bg-surface: Canvas;
@@ -480,6 +510,24 @@
       --status-warn: CanvasText;
       --status-info: CanvasText;
     }
+  }
+}
+
+@layer base {
+  sub,
+  sup {
+    font-size: 0.72em;
+    line-height: 0;
+  }
+
+  math {
+    font-family: math, "Latin Modern Math", "Cambria Math", "STIX Two Math", serif;
+  }
+
+  math mtext.math-bb {
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-weight: 500;
   }
 }
 

@@ -2089,8 +2089,10 @@
     display: inline-flex;
     align-items: center;
     gap: var(--sp-1);
+    min-block-size: var(--target-size);
+    max-inline-size: 16rem;
     padding-block: var(--sp-1);
-    padding-inline: var(--sp-2);
+    padding-inline: var(--sp-3);
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-subtle);
     background-color: var(--bg-surface-2);
@@ -2105,12 +2107,6 @@
     color: var(--text-1);
   }
 
-  .theory-jump-pill {
-    min-block-size: var(--target-size);
-    max-inline-size: 16rem;
-    padding-inline: var(--sp-3);
-  }
-
   .theory-jump-idx {
     flex-shrink: 0;
     color: var(--accent-text);
@@ -2121,10 +2117,6 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-
-  .theory-chapter-actions .btn {
-    flex: 0 1 auto;
   }
 
   .theory-section {
@@ -2522,9 +2514,6 @@
       font-size: var(--text-xs);
       line-height: 1.4;
       text-decoration: none;
-    }
-
-    .theory-outline-link {
       min-inline-size: 0;
     }
 

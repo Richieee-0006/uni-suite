@@ -26,7 +26,7 @@
     font-size: var(--text-xl);
   }
 
-  :where(a, button, [tabindex="0"]):focus-visible {
+  :where(a, button, input, select, textarea, summary, [tabindex="0"]):focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
@@ -35,7 +35,7 @@
     position: fixed;
     inset-block-start: var(--sp-3);
     inset-inline-start: var(--sp-3);
-    z-index: 1000;
+    z-index: var(--z-skip);
     inline-size: auto;
     block-size: auto;
     clip-path: none;
@@ -324,6 +324,12 @@
     .admin-action-cell {
       text-align: start;
       justify-content: flex-end;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .admin-btn {
+      min-inline-size: var(--target-size);
     }
   }
 

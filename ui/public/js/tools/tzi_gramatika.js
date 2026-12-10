@@ -72,19 +72,23 @@
     return /^[A-Z](?:_[0-9A-Za-z]+|'+)?$/.test(tok);
   }
 
+  function needsTokenSpace(prev, tok) {
+    if (!prev || !tok) return false;
+    return (
+      tok.length > 1 ||
+      prev.length > 1 ||
+      isAngleNonterminal(tok) ||
+      isAngleNonterminal(prev)
+    );
+  }
+
   function formatTokens(tokens) {
     if (!tokens || tokens.length === 0) return EPSILON;
     let out = "";
     for (let i = 0; i < tokens.length; i += 1) {
       const tok = tokens[i];
       const prev = i > 0 ? tokens[i - 1] : "";
-      const needsSpace =
-        i > 0 &&
-        (tok.length > 1 ||
-          prev.length > 1 ||
-          isAngleNonterminal(tok) ||
-          isAngleNonterminal(prev));
-      out += (needsSpace ? " " : "") + tok;
+      out += (i > 0 && needsTokenSpace(prev, tok) ? " " : "") + tok;
     }
     return out;
   }
@@ -203,7 +207,7 @@
         continue;
       }
 
-      if (/^[A-Z][a-z][A-Za-z0-9_']*$/.test(lhsRaw)) {
+      if (/^[A-Z][a-z0-9][A-Za-z0-9_']*$/.test(lhsRaw)) {
         extraNonterminals.add(lhsRaw);
       }
       cleanedEntries.push({ lineNo, lhsRaw, rhsRaw });
@@ -426,8 +430,12 @@
     let someOnlyLeft = false;
     let allType1Monotone = true;
     let allType1Strict = true;
+    let anyRhsHasNt = false;
 
     for (const r of rules) {
+      if (!(r.lhs.length === 1 && isNonterminal(r.lhs[0]))) {
+        allLhsSingleNt = false;
+      }
       if (r.rhs.includes(startSymbol)) {
         sOnRhsRules.push(r.index);
       }
@@ -439,12 +447,12 @@
 
     const ruleDetails = rules.map((r) => {
       const lhsSingle = r.lhs.length === 1 && isNonterminal(r.lhs[0]);
-      if (!lhsSingle) allLhsSingleNt = false;
 
       const rhsNtIndices = [];
       for (let i = 0; i < r.rhs.length; i += 1) {
         if (isNonterminal(r.rhs[i])) rhsNtIndices.push(i);
       }
+      if (rhsNtIndices.length > 0) anyRhsHasNt = true;
 
       const isRightLinear =
         lhsSingle &&
@@ -476,11 +484,18 @@
       let ruleTagClass = "grm-mini-tag-l0";
       let note = "";
 
-      if (lhsSingle) {
+      if (lhsSingle && !(!allLhsSingleNt && isStartEps && sOnRhs)) {
         if (isRightLinear && isLeftLinear) {
           ruleTag = "L₃";
           ruleTagClass = "grm-mini-tag-l3";
-          note = r.rhs.length === 0 ? "ε-pravidlo (terminální)." : "Pouze terminály (L₃ pravá i levá).";
+          if (rhsNtIndices.length === 0) {
+            note =
+              r.rhs.length === 0
+                ? "ε-pravidlo (terminální)."
+                : "Pouze terminály (L₃ pravá i levá).";
+          } else {
+            note = "Jednoduché pravidlo X → Y (L₃ pravá i levá).";
+          }
         } else if (isRightLinear) {
           ruleTag = "L₃→";
           ruleTagClass = "grm-mini-tag-l3";
@@ -547,9 +562,15 @@
       badgeClass = "grm-type-badge-l3";
       label = "Typ 3 · Regulární (L₃)";
       if (allRightLinear && allLeftLinear) {
-        variant = "Konečný / bez rekurze";
-        properties.push("Pravá i levá regulární");
-        summary = "Každé pravidlo přepisuje jeden neterminál na terminální řetězec či ε (odpovídá konečnému automatu KA).";
+        if (!anyRhsHasNt) {
+          variant = "Konečný / bez rekurze";
+          properties.push("Pravá i levá regulární");
+          summary = "Každé pravidlo přepisuje jeden neterminál na terminální řetězec či ε (odpovídá konečnému automatu KA).";
+        } else {
+          variant = "Lineární (s jednotkovými pravidly)";
+          properties.push("Pravá i levá regulární (jednotková pravidla)");
+          summary = "Pravidla mají tvar X → w nebo X → Y (w ∈ Σ*) — splňuje pravolineární i levolineární definici L₃ (ekvivalentní KA po odstranění jednotkových pravidel).";
+        }
       } else if (allRightLinear) {
         variant = "Pravolineární";
         properties.push("Pravolineární (X → wY | w)");
@@ -632,13 +653,7 @@
     const sigma = grammar.terminalsSet;
     const lowered = raw.toLowerCase();
 
-    if (
-      raw === "" ||
-      raw === EPSILON ||
-      raw === "λ" ||
-      ((lowered === "eps" || lowered === "epsilon" || lowered === "lambda") &&
-        !(sigma.has("e") || sigma.has("l")))
-    ) {
+    if (raw === "" || raw === EPSILON || raw === "λ") {
       return { tokens: [], unknown: [] };
     }
 
@@ -669,6 +684,14 @@
         if (!unknown.includes(ch)) unknown.push(ch);
         i += 1;
       }
+    }
+
+    if (
+      (lowered === "eps" || lowered === "epsilon" || lowered === "lambda") &&
+      unknown.length > 0 &&
+      !sigma.has(lowered)
+    ) {
+      return { tokens: [], unknown: [] };
     }
 
     return { tokens, unknown };
@@ -1012,7 +1035,7 @@
     let hitLimit = false;
     let foundKey = startKey === targetKey ? startKey : null;
 
-    while (!foundKey && queuedCount > 0) {
+    while (foundKey === null && queuedCount > 0) {
       if (visited.size >= MAX_STATES) {
         hitLimit = true;
         break;
@@ -1073,11 +1096,11 @@
           }
           pushQueue(nextKey, scoreForm(nextTokens, cur.depth + 1));
         }
-        if (foundKey || hitLimit) break;
+        if (foundKey !== null || hitLimit) break;
       }
     }
 
-    if (!foundKey) {
+    if (foundKey === null) {
       if (hitLimit) {
         return {
           status: "limit",
@@ -1098,7 +1121,7 @@
 
     const revSteps = [];
     let cursorKey = foundKey;
-    while (cursorKey) {
+    while (cursorKey !== null) {
       const node = visited.get(cursorKey);
       if (node && node.stepInfo) {
         revSteps.push(node.stepInfo);
@@ -1406,22 +1429,45 @@
     };
   }
 
+  function escapeLatexString(str) {
+    return String(str).replace(/[\\{}%#$^_~&]/g, (ch) => {
+      switch (ch) {
+        case "\\":
+          return "\\text{\\textbackslash}";
+        case "{":
+          return "\\{";
+        case "}":
+          return "\\}";
+        case "%":
+          return "\\%";
+        case "#":
+          return "\\#";
+        case "&":
+          return "\\&";
+        case "$":
+          return "\\$";
+        case "^":
+          return "\\text{\\^{}}";
+        case "_":
+          return "\\_";
+        case "~":
+          return "\\text{\\~{}}";
+        default:
+          return ch;
+      }
+    });
+  }
+
   function escapeLatexToken(tok) {
     if (tok === EPSILON) return "\\varepsilon";
-    if (tok === "{") return "\\{";
-    if (tok === "}") return "\\}";
-    if (tok === "%") return "\\%";
-    if (tok === "#") return "\\#";
-    if (tok === "&") return "\\&";
-    if (tok === "$") return "\\$";
     if (isAngleNonterminal(tok)) {
-      return `\\langle \\text{${tok.slice(1, -1)}} \\rangle`;
+      return `\\langle \\text{${escapeLatexString(tok.slice(1, -1))}} \\rangle`;
     }
     if (/^[A-Z]_[0-9A-Za-z]+$/.test(tok)) {
       const [base, sub] = tok.split("_");
       return `${base}_{${sub}}`;
     }
-    return tok;
+    return escapeLatexString(tok);
   }
 
   function buildLatexExport(grammar) {
@@ -1495,7 +1541,7 @@
 
     function measure(nd, depth) {
       const label = nd.symbol;
-      const ownW = Math.max(40, label.length * 9.5 + 22);
+      const ownW = Math.max(44, Math.round(label.length * 10.6 + 24));
       const kids = getVisibleChildren(nd);
       if (kids.length === 0) {
         const info = { nd, depth, ownW, subW: ownW, kids: [], x: 0, y: 0 };
@@ -1646,16 +1692,43 @@
 
   function renderGeneralDagSvg(steps, grammar, currentStep) {
     const ROW_H = 56;
-    const BOX_W = 32;
     const BOX_H = 26;
     const BOX_GAP = 6;
     const PAD_X = 24;
     const PAD_Y = 20;
-    const LEFT_GUTTER = 128;
+    const CAP_MAX = 28;
 
     const forms = [steps[0].before].concat(steps.map((s) => s.after));
-    const maxTokens = Math.max(1, ...forms.map((f) => Math.max(1, f.length)));
-    const width = Math.max(400, LEFT_GUTTER + maxTokens * (BOX_W + BOX_GAP) + PAD_X * 2);
+    const captions = forms.map((_, rIdx) =>
+      rIdx === 0 ? "Start" : `(${steps[rIdx - 1].ruleIndex}) ${steps[rIdx - 1].ruleText}`,
+    );
+    const maxCapLen = Math.max(5, ...captions.map((c) => Math.min(c.length, CAP_MAX)));
+    const LEFT_GUTTER = Math.max(128, Math.min(300, Math.round(maxCapLen * 9.0 + 38)));
+
+    const rowLayouts = forms.map((form, rIdx) => {
+      const tokens = form.length > 0 ? form : [EPSILON];
+      let cursorX = LEFT_GUTTER;
+      return tokens.map((tok) => {
+        const w = Math.max(36, Math.round(tok.length * 10.4 + 22));
+        const box = {
+          tok,
+          x: cursorX,
+          w,
+          cx: cursorX + w / 2,
+          cy: PAD_Y + rIdx * ROW_H + BOX_H / 2,
+        };
+        cursorX += w + BOX_GAP;
+        return box;
+      });
+    });
+
+    const maxRowRight = Math.max(
+      LEFT_GUTTER + 32,
+      ...rowLayouts.map((row) =>
+        row.length > 0 ? row[row.length - 1].x + row[row.length - 1].w : LEFT_GUTTER + 32,
+      ),
+    );
+    const width = Math.max(400, Math.ceil(maxRowRight + PAD_X));
     const height = PAD_Y * 2 + (forms.length - 1) * ROW_H + BOX_H + 12;
 
     const svg = svgEl("svg", {
@@ -1672,11 +1745,6 @@
     svg.appendChild(edgeGroup);
     svg.appendChild(nodeGroup);
 
-    const tokenCenter = (rowIdx, colIdx) => ({
-      x: LEFT_GUTTER + colIdx * (BOX_W + BOX_GAP) + BOX_W / 2,
-      y: PAD_Y + rowIdx * ROW_H + BOX_H / 2,
-    });
-
     for (let sIdx = 0; sIdx < steps.length; sIdx += 1) {
       const st = steps[sIdx];
       const isCur = st.step === currentStep;
@@ -1687,71 +1755,90 @@
           ? "grm-svg-edge grm-svg-edge-future"
           : "grm-svg-edge";
 
-      const srcStart = st.replaceStart;
-      const srcEnd = st.replaceStart + st.replaceLen - 1;
-      const dstStart = st.replaceStart;
-      const dstEnd = st.insertLen > 0 ? st.replaceStart + st.insertLen - 1 : st.replaceStart;
-
-      const srcMidX =
-        (tokenCenter(sIdx, srcStart).x + tokenCenter(sIdx, srcEnd).x) / 2;
-      const dstMidX =
-        (tokenCenter(sIdx + 1, dstStart).x + tokenCenter(sIdx + 1, dstEnd).x) / 2;
-      const y1 = tokenCenter(sIdx, srcStart).y + BOX_H / 2;
-      const y2 = tokenCenter(sIdx + 1, dstStart).y - BOX_H / 2;
+      const srcRow = rowLayouts[sIdx];
+      const dstRow = rowLayouts[sIdx + 1];
+      const srcStart = Math.max(0, Math.min(srcRow.length - 1, st.replaceStart));
+      const srcEnd = Math.max(
+        srcStart,
+        Math.min(srcRow.length - 1, st.replaceStart + Math.max(1, st.replaceLen) - 1),
+      );
+      const srcMidX = (srcRow[srcStart].cx + srcRow[srcEnd].cx) / 2;
+      const y1 = srcRow[srcStart].cy + BOX_H / 2;
+      const y2 = dstRow[0].cy - BOX_H / 2;
       const midY = (y1 + y2) / 2;
 
       for (let c = srcStart; c <= srcEnd; c += 1) {
-        const pt = tokenCenter(sIdx, c);
+        const pt = srcRow[c];
         edgeGroup.appendChild(
           svgEl("path", {
             class: edgeClass,
-            d: `M ${pt.x.toFixed(1)} ${y1.toFixed(1)} L ${srcMidX.toFixed(1)} ${midY.toFixed(1)}`,
+            d: `M ${pt.cx.toFixed(1)} ${y1.toFixed(1)} L ${srcMidX.toFixed(1)} ${midY.toFixed(1)}`,
           }),
         );
       }
+
       if (st.insertLen > 0) {
+        const dstStart = Math.max(0, Math.min(dstRow.length - 1, st.replaceStart));
+        const dstEnd = Math.max(
+          dstStart,
+          Math.min(dstRow.length - 1, st.replaceStart + st.insertLen - 1),
+        );
         for (let c = dstStart; c <= dstEnd; c += 1) {
-          const pt = tokenCenter(sIdx + 1, c);
+          const pt = dstRow[c];
           edgeGroup.appendChild(
             svgEl("path", {
               class: edgeClass,
-              d: `M ${srcMidX.toFixed(1)} ${midY.toFixed(1)} L ${pt.x.toFixed(1)} ${y2.toFixed(1)}`,
+              d: `M ${srcMidX.toFixed(1)} ${midY.toFixed(1)} L ${pt.cx.toFixed(1)} ${y2.toFixed(1)}`,
             }),
           );
         }
       } else {
+        let anchorX;
+        if (forms[sIdx + 1].length === 0) {
+          anchorX = dstRow[0].cx;
+        } else if (st.replaceStart <= 0) {
+          anchorX = Math.max(LEFT_GUTTER, dstRow[0].x - BOX_GAP / 2);
+        } else if (st.replaceStart >= dstRow.length) {
+          const lastBox = dstRow[dstRow.length - 1];
+          anchorX = lastBox.x + lastBox.w + BOX_GAP / 2;
+        } else {
+          const leftBox = dstRow[st.replaceStart - 1];
+          const rightBox = dstRow[st.replaceStart];
+          anchorX = (leftBox.x + leftBox.w + rightBox.x) / 2;
+        }
         edgeGroup.appendChild(
           svgEl("path", {
             class: edgeClass,
-            d: `M ${srcMidX.toFixed(1)} ${midY.toFixed(1)} L ${dstMidX.toFixed(1)} ${y2.toFixed(1)}`,
+            d: `M ${srcMidX.toFixed(1)} ${midY.toFixed(1)} L ${anchorX.toFixed(1)} ${y2.toFixed(1)}`,
           }),
         );
       }
     }
 
     for (let rIdx = 0; rIdx < forms.length; rIdx += 1) {
-      const tokens = forms[rIdx].length > 0 ? forms[rIdx] : [EPSILON];
+      const rowBoxes = rowLayouts[rIdx];
       const y = PAD_Y + rIdx * ROW_H;
-      const caption =
-        rIdx === 0 ? "Start" : `(${steps[rIdx - 1].ruleIndex}) ${steps[rIdx - 1].ruleText}`;
-      nodeGroup.appendChild(
-        svgEl(
-          "text",
-          {
-            class: "grm-svg-dag-caption",
-            x: 10,
-            y: (y + BOX_H / 2).toFixed(1),
-          },
-          caption.length > 16 ? `${caption.slice(0, 15)}…` : caption,
-        ),
+      const caption = captions[rIdx];
+      const capEl = svgEl(
+        "text",
+        {
+          class: "grm-svg-dag-caption",
+          x: 10,
+          y: (y + BOX_H / 2).toFixed(1),
+        },
+        caption.length > CAP_MAX ? `${caption.slice(0, CAP_MAX - 1)}…` : caption,
       );
+      if (caption.length > CAP_MAX) {
+        capEl.appendChild(svgEl("title", {}, caption));
+      }
+      nodeGroup.appendChild(capEl);
 
       const prevStep = rIdx > 0 ? steps[rIdx - 1] : null;
       const nextStep = rIdx < steps.length ? steps[rIdx] : null;
 
-      for (let cIdx = 0; cIdx < tokens.length; cIdx += 1) {
-        const tok = tokens[cIdx];
-        const x = LEFT_GUTTER + cIdx * (BOX_W + BOX_GAP);
+      for (let cIdx = 0; cIdx < rowBoxes.length; cIdx += 1) {
+        const box = rowBoxes[cIdx];
+        const tok = box.tok;
         const isNt = tok !== EPSILON && grammar.isNonterminal(tok);
         const isReplacedHere =
           nextStep &&
@@ -1761,8 +1848,10 @@
         const isInsertedHere =
           prevStep &&
           prevStep.step === currentStep &&
-          cIdx >= prevStep.replaceStart &&
-          cIdx < prevStep.replaceStart + Math.max(1, prevStep.insertLen);
+          ((prevStep.insertLen > 0 &&
+            cIdx >= prevStep.replaceStart &&
+            cIdx < prevStep.replaceStart + prevStep.insertLen) ||
+            (prevStep.insertLen === 0 && forms[rIdx].length === 0 && cIdx === 0));
         const isFuture = rIdx > currentStep;
 
         let rectClass = isNt ? "grm-svg-node-nt" : "grm-svg-node-term";
@@ -1785,9 +1874,9 @@
         nodeGroup.appendChild(
           svgEl("rect", {
             class: rectClass,
-            x: x.toFixed(1),
+            x: box.x.toFixed(1),
             y: y.toFixed(1),
-            width: BOX_W,
+            width: box.w,
             height: BOX_H,
             rx: isNt ? 13 : 5,
             ry: isNt ? 13 : 5,
@@ -1798,8 +1887,8 @@
             "text",
             {
               class: textClass,
-              x: (x + BOX_W / 2).toFixed(1),
-              y: (y + BOX_H / 2).toFixed(1),
+              x: box.cx.toFixed(1),
+              y: box.cy.toFixed(1),
             },
             tok,
           ),
@@ -1823,6 +1912,7 @@
     const state = {
       activePresetId: PRESETS[2].id, // Start on Chytil Arithmetic Expressions a*(a+a)
       rulesText: PRESETS[2].rulesText,
+      rowsDraft: [],
       explicitStart: "",
       editorMode: "text", // "text" | "rows"
       wordInput: PRESETS[2].defaultWord,
@@ -2033,6 +2123,7 @@
             className: "btn btn-ghost btn-sm",
             onClick: () => {
               if (!state.grammar || !state.grammar.groupedRows.length) return;
+              stopPlayback();
               const normalized = state.grammar.groupedRows
                 .map((row) => `${row.lhsText} -> ${row.rhsText}`)
                 .join("\n");
@@ -2060,6 +2151,25 @@
       hidden: true,
     });
 
+    function deriveDraftFromText(text, grammar) {
+      if (!text || !text.trim()) return [];
+      if (grammar && grammar.errors.length === 0 && grammar.groupedRows.length > 0) {
+        return grammar.groupedRows.map((g) => ({ lhs: g.lhsText, rhs: g.rhsText }));
+      }
+      const rows = [];
+      for (const rawLine of String(text).split(/\r?\n/)) {
+        const line = rawLine.trim();
+        if (!line || line.startsWith("//")) continue;
+        const m = line.match(/^(.*?)\s*(?:->|→|::=)\s*(.*)$/);
+        if (m) {
+          rows.push({ lhs: m[1].trim(), rhs: m[2].trim() });
+        } else {
+          rows.push({ lhs: line, rhs: "" });
+        }
+      }
+      return rows;
+    }
+
     function setEditorMode(mode) {
       state.editorMode = mode;
       modeTextBtn.setAttribute("aria-pressed", mode === "text" ? "true" : "false");
@@ -2067,12 +2177,13 @@
       textEditorWrap.hidden = mode !== "text";
       rowsEditorContainer.hidden = mode !== "rows";
       if (mode === "rows") {
+        state.rowsDraft = deriveDraftFromText(state.rulesText, state.grammar);
         renderRowsEditor();
       }
     }
 
-    function syncFromRows(rowsData) {
-      const nextText = rowsData
+    function syncFromRows() {
+      const nextText = state.rowsDraft
         .filter((r) => r.lhs.trim() || r.rhs.trim())
         .map((r) => `${r.lhs.trim()} -> ${r.rhs.trim() || EPSILON}`)
         .join("\n");
@@ -2086,12 +2197,19 @@
 
     function renderRowsEditor() {
       clear(rowsEditorContainer);
-      const baseRows =
-        state.grammar && state.grammar.groupedRows.length > 0
-          ? state.grammar.groupedRows.map((g) => ({ lhs: g.lhsText, rhs: g.rhsText }))
-          : [{ lhs: "S", rhs: "aS | a" }];
+      const rows = state.rowsDraft;
 
-      baseRows.forEach((row, idx) => {
+      if (rows.length === 0) {
+        rowsEditorContainer.appendChild(
+          el(
+            "p",
+            { className: "grm-help-text" },
+            "Zatím nejsou zadána žádná pravidla. Přidejte řádek níže nebo načtěte předvolbu.",
+          ),
+        );
+      }
+
+      rows.forEach((row, idx) => {
         const lhsInput = el("input", {
           type: "text",
           className: "grm-input",
@@ -2101,7 +2219,7 @@
           spellcheck: "false",
           onInput: () => {
             row.lhs = lhsInput.value;
-            syncFromRows(baseRows);
+            syncFromRows();
           },
         });
         const rhsInput = el("input", {
@@ -2113,7 +2231,7 @@
           spellcheck: "false",
           onInput: () => {
             row.rhs = rhsInput.value;
-            syncFromRows(baseRows);
+            syncFromRows();
           },
         });
         const delBtn = el(
@@ -2123,8 +2241,8 @@
             className: "btn btn-ghost btn-sm",
             "aria-label": `Odebrat řádek ${idx + 1}`,
             onClick: () => {
-              baseRows.splice(idx, 1);
-              syncFromRows(baseRows);
+              state.rowsDraft.splice(idx, 1);
+              syncFromRows();
               renderRowsEditor();
             },
           },
@@ -2154,8 +2272,8 @@
               type: "button",
               className: "btn btn-secondary btn-sm",
               onClick: () => {
-                baseRows.push({ lhs: "A", rhs: EPSILON });
-                syncFromRows(baseRows);
+                state.rowsDraft.push({ lhs: "A", rhs: EPSILON });
+                syncFromRows();
                 renderRowsEditor();
               },
             },
@@ -2253,6 +2371,9 @@
     );
 
     function setDirection(dir) {
+      if (state.classification && state.classification.valid && !state.classification.isCfg) {
+        return;
+      }
       if (state.direction === dir) return;
       stopPlayback();
       state.direction = dir;
@@ -2481,6 +2602,19 @@
       "aria-label": "Studijní převody gramatiky",
     });
 
+    function selectTransformTab(tabId, shouldFocus) {
+      state.activeTransformTab = tabId;
+      for (const [tid, tbtn] of transformTabBtns.entries()) {
+        const active = tid === tabId;
+        tbtn.setAttribute("aria-selected", active ? "true" : "false");
+        tbtn.setAttribute("tabindex", active ? "0" : "-1");
+        if (active && shouldFocus) {
+          tbtn.focus();
+        }
+      }
+      renderTransformPanel();
+    }
+
     for (const def of tabDefs) {
       const btn = el(
         "button",
@@ -2489,21 +2623,41 @@
           id: `grm-tab-${def.id}`,
           className: "tab-pill",
           role: "tab",
+          tabindex: def.id === state.activeTransformTab ? "0" : "-1",
           "aria-selected": def.id === state.activeTransformTab ? "true" : "false",
           "aria-controls": "grm-transform-tabpanel",
-          onClick: () => {
-            state.activeTransformTab = def.id;
-            for (const [tid, tbtn] of transformTabBtns.entries()) {
-              tbtn.setAttribute("aria-selected", tid === def.id ? "true" : "false");
-            }
-            renderTransformPanel();
-          },
+          onClick: () => selectTransformTab(def.id, false),
         },
         def.label,
       );
       transformTabBtns.set(def.id, btn);
       transformTabStrip.appendChild(btn);
     }
+
+    transformTabStrip.addEventListener("keydown", (e) => {
+      if (
+        e.key !== "ArrowLeft" &&
+        e.key !== "ArrowRight" &&
+        e.key !== "Home" &&
+        e.key !== "End"
+      ) {
+        return;
+      }
+      const idx = tabDefs.findIndex((d) => d.id === state.activeTransformTab);
+      const curIdx = idx >= 0 ? idx : 0;
+      let nextIdx = curIdx;
+      if (e.key === "ArrowRight") {
+        nextIdx = (curIdx + 1) % tabDefs.length;
+      } else if (e.key === "ArrowLeft") {
+        nextIdx = (curIdx - 1 + tabDefs.length) % tabDefs.length;
+      } else if (e.key === "Home") {
+        nextIdx = 0;
+      } else if (e.key === "End") {
+        nextIdx = tabDefs.length - 1;
+      }
+      e.preventDefault();
+      selectTransformTab(tabDefs[nextIdx].id, true);
+    });
 
     const transformBody = el("div", {
       id: "grm-transform-tabpanel",
@@ -2598,6 +2752,19 @@
         classifySubnoteEl.hidden = true;
       }
 
+      const disableDir = Boolean(cls.valid && !cls.isCfg);
+      dirLeftBtn.disabled = disableDir;
+      dirRightBtn.disabled = disableDir;
+      if (disableDir) {
+        const dirMsg =
+          "Levá a pravá derivace jsou definovány jen pro bezkontextové a regulární gramatiky (L₂/L₃); pro L₀/L₁ se hledá nejkratší cesta.";
+        dirLeftBtn.setAttribute("title", dirMsg);
+        dirRightBtn.setAttribute("title", dirMsg);
+      } else {
+        dirLeftBtn.removeAttribute("title");
+        dirRightBtn.removeAttribute("title");
+      }
+
       clear(classifyTbody);
       if (cls.ruleDetails.length === 0) {
         classifyTbody.appendChild(
@@ -2664,11 +2831,20 @@
       const prefix = tokens.slice(0, startIdx);
       const mid = tokens.slice(startIdx, startIdx + len);
       const suffix = tokens.slice(startIdx + len);
-      if (prefix.length > 0) frag.appendChild(document.createTextNode(formatTokens(prefix)));
+      const midFirstTok = mid.length > 0 ? mid[0] : EPSILON;
+      const midLastTok = mid.length > 0 ? mid[mid.length - 1] : EPSILON;
+
+      if (prefix.length > 0) {
+        const preSpace = needsTokenSpace(prefix[prefix.length - 1], midFirstTok) ? " " : "";
+        frag.appendChild(document.createTextNode(formatTokens(prefix) + preSpace));
+      }
       frag.appendChild(
         el("span", { className: highlightClass }, mid.length > 0 ? formatTokens(mid) : EPSILON),
       );
-      if (suffix.length > 0) frag.appendChild(document.createTextNode(formatTokens(suffix)));
+      if (suffix.length > 0) {
+        const sufSpace = needsTokenSpace(midLastTok, suffix[0]) ? " " : "";
+        frag.appendChild(document.createTextNode(sufSpace + formatTokens(suffix)));
+      }
       return frag;
     }
 
@@ -2713,11 +2889,15 @@
       if (state.currentStep < 0) state.currentStep = 0;
       if (state.currentStep > totalSteps) state.currentStep = totalSteps;
 
+      const stepUnit = totalSteps === 1 ? "krok" : totalSteps <= 4 ? "kroky" : "kroků";
+      const dirLabel = res.isCfg
+        ? `${state.direction === "left" ? "Levá" : "Pravá"} derivace`
+        : "Odvození (nejkratší cesta)";
       verdictEl.appendChild(
         el(
           "span",
           { className: "grm-verdict-meta" },
-          `${state.direction === "left" ? "Levá" : "Pravá"} derivace · ${totalSteps} ${totalSteps === 1 ? "krok" : totalSteps <= 4 ? "kroky" : "kroků"}`,
+          `${dirLabel} · ${totalSteps} ${stepUnit}`,
         ),
       );
 
@@ -3043,6 +3223,7 @@
       renderSummaryAndClassifier();
       renderSamples();
       if (state.editorMode === "rows" && !skipRowsRerender) {
+        state.rowsDraft = deriveDraftFromText(state.rulesText, state.grammar);
         renderRowsEditor();
       }
       runDerivation(resetStep);
@@ -3094,6 +3275,7 @@
     buildBnfAndEbnf,
     buildLatexExport,
     formatTokens,
+    needsTokenSpace,
     mountGrammarDesigner,
   };
 
