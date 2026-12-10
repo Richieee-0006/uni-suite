@@ -33,6 +33,11 @@
   .grm-preset-strip {
     flex: 1 1 auto;
     min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .tzi-gramatika-app .tab-strip {
+    max-inline-size: 100%;
   }
 
   /* Summary strip: Chomsky badge + formal 4-tuple G = (Π, Σ, S, P) */
@@ -42,6 +47,8 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--sp-4);
+    min-inline-size: 0;
+    max-inline-size: 100%;
     padding-block: var(--sp-3);
     padding-inline: var(--sp-4);
     background-color: var(--bg-surface);
@@ -100,7 +107,7 @@
   .grm-meta-chip {
     display: inline-flex;
     align-items: center;
-    padding-block: 0.1875rem;
+    padding-block: var(--sp-1);
     padding-inline: var(--sp-2);
     border-radius: var(--radius-xs);
     border: 1px solid var(--border-subtle);
@@ -115,6 +122,8 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--sp-3);
+    min-inline-size: 0;
+    max-inline-size: 100%;
     font-size: var(--text-xs);
     color: var(--text-2);
   }
@@ -123,9 +132,12 @@
     display: inline-flex;
     align-items: center;
     gap: var(--sp-1);
+    min-inline-size: 0;
+    max-inline-size: 100%;
   }
 
   .grm-tuple-key {
+    flex-shrink: 0;
     font-family: var(--font-mono);
     font-weight: 600;
     color: var(--text-1);
@@ -139,10 +151,15 @@
     border-radius: var(--radius-xs);
     background-color: var(--bg-input);
     border: 1px solid var(--border-subtle);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
   }
 
   .grm-start-select {
-    min-block-size: 1.875rem;
+    min-block-size: var(--sp-8);
+    min-inline-size: 0;
+    max-inline-size: 100%;
     padding-block: 0.125rem;
     padding-inline: var(--sp-2);
     border-radius: var(--radius-xs);
@@ -247,6 +264,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--sp-2);
+    min-inline-size: 0;
   }
 
   .grm-rule-row {
@@ -294,6 +312,9 @@
     display: flex;
     flex-direction: column;
     gap: var(--sp-1);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
     padding: var(--sp-3);
     border-radius: var(--radius-sm);
     background-color: var(--status-err-bg);
@@ -307,9 +328,15 @@
     font-size: var(--text-sm);
     color: var(--text-2);
     line-height: 1.55;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
   }
 
   .grm-classify-subnote {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
     padding: var(--sp-3);
     border-radius: var(--radius-sm);
     background-color: var(--bg-surface-2);
@@ -320,6 +347,8 @@
   }
 
   .grm-table-wrap {
+    min-inline-size: 0;
+    max-inline-size: 100%;
     overflow-x: auto;
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-sm);
@@ -361,7 +390,7 @@
     display: inline-flex;
     align-items: center;
     padding-block: 0.125rem;
-    padding-inline: 0.45rem;
+    padding-inline: var(--sp-2);
     border-radius: var(--radius-xs);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
@@ -416,6 +445,8 @@
     display: flex;
     flex-direction: column;
     gap: var(--sp-2);
+    min-inline-size: 0;
+    max-inline-size: 100%;
   }
 
   .grm-samples-label {
@@ -427,10 +458,13 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--sp-1);
+    min-inline-size: 0;
+    max-inline-size: 100%;
   }
 
   .grm-sample-chip {
     min-block-size: 1.75rem;
+    max-inline-size: 100%;
     padding-block: 0.125rem;
     padding-inline: var(--sp-2);
     border-radius: var(--radius-xs);
@@ -439,13 +473,10 @@
     color: var(--text-1);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
+    white-space: normal;
+    text-align: start;
+    overflow-wrap: anywhere;
     transition: background-color var(--motion-fast) ease, border-color var(--motion-fast) ease;
-  }
-
-  .grm-sample-chip:hover {
-    background-color: var(--bg-hover);
-    border-color: var(--accent-border);
-    color: var(--accent-text);
   }
 
   .grm-verdict {
@@ -454,6 +485,8 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--sp-2);
+    min-inline-size: 0;
+    max-inline-size: 100%;
     padding-block: var(--sp-2);
     padding-inline: var(--sp-3);
     border-radius: var(--radius-sm);
@@ -482,24 +515,34 @@
 
   .grm-verdict-main {
     font-weight: 600;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
   }
 
   .grm-verdict-meta {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
   }
 
   /* Left / Right parse sequences readout */
   .grm-parse-codes {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
     gap: var(--sp-2);
+    min-inline-size: 0;
+    max-inline-size: 100%;
   }
 
   .grm-parse-box {
     display: flex;
     flex-direction: column;
     gap: var(--sp-1);
+    min-inline-size: 0;
+    max-inline-size: 100%;
     padding-block: var(--sp-2);
     padding-inline: var(--sp-3);
     border-radius: var(--radius-sm);
@@ -559,6 +602,8 @@
     display: flex;
     flex-direction: column;
     gap: var(--sp-2);
+    min-inline-size: 0;
+    max-inline-size: 100%;
   }
 
   .grm-tree-head {
@@ -576,6 +621,7 @@
   }
 
   .grm-tree-viewport {
+    max-inline-size: 100%;
     min-block-size: 14rem;
     max-block-size: 28rem;
     overflow: auto;
@@ -663,7 +709,7 @@
 
   .grm-svg-label {
     fill: var(--text-1);
-    font-size: 13px;
+    font-size: var(--text-sm);
     font-weight: 600;
     text-anchor: middle;
     dominant-baseline: central;
@@ -684,14 +730,14 @@
 
   .grm-svg-rule-badge {
     fill: var(--accent-text);
-    font-size: 10px;
+    font-size: var(--text-xs);
     font-weight: 600;
     text-anchor: start;
   }
 
   .grm-svg-dag-caption {
     fill: var(--text-3);
-    font-size: 11px;
+    font-size: var(--text-xs);
     text-anchor: start;
     dominant-baseline: central;
   }
@@ -701,12 +747,16 @@
     display: flex;
     flex-direction: column;
     gap: var(--sp-2);
+    min-inline-size: 0;
+    max-inline-size: 100%;
   }
 
   .grm-steps-list {
     display: flex;
     flex-direction: column;
     gap: var(--sp-1);
+    min-inline-size: 0;
+    max-inline-size: 100%;
     max-block-size: 18rem;
     overflow-y: auto;
     padding-inline-end: var(--sp-1);
@@ -717,7 +767,9 @@
     grid-template-columns: 2.25rem minmax(0, 1fr) auto;
     align-items: center;
     gap: var(--sp-2);
+    min-inline-size: 0;
     inline-size: 100%;
+    max-inline-size: 100%;
     padding-block: var(--sp-2);
     padding-inline: var(--sp-3);
     border-radius: var(--radius-xs);
@@ -728,11 +780,6 @@
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     transition: background-color var(--motion-fast) ease, border-color var(--motion-fast) ease;
-  }
-
-  .grm-step-btn:hover {
-    background-color: var(--bg-hover);
-    border-color: var(--border-strong);
   }
 
   .grm-step-btn[aria-current="step"] {
@@ -746,24 +793,28 @@
   }
 
   .grm-step-form {
+    min-inline-size: 0;
+    max-inline-size: 100%;
     overflow-wrap: anywhere;
     line-height: 1.5;
   }
 
   .grm-step-rule {
+    min-inline-size: 0;
+    max-inline-size: 100%;
     color: var(--text-2);
     white-space: nowrap;
   }
 
   .grm-tok-replaced {
-    padding-inline: 0.2rem;
+    padding-inline: var(--sp-1);
     border-radius: var(--radius-xs);
     background-color: var(--status-warn-bg);
     color: var(--status-warn);
   }
 
   .grm-tok-inserted {
-    padding-inline: 0.2rem;
+    padding-inline: var(--sp-1);
     border-radius: var(--radius-xs);
     background-color: var(--status-ok-bg);
     color: var(--status-ok);
@@ -779,6 +830,8 @@
     display: flex;
     flex-direction: column;
     gap: var(--sp-3);
+    min-inline-size: 0;
+    max-inline-size: 100%;
   }
 
   .grm-transform-note {
@@ -788,6 +841,8 @@
   }
 
   .grm-npda-tuple {
+    min-inline-size: 0;
+    max-inline-size: 100%;
     padding-block: var(--sp-2);
     padding-inline: var(--sp-3);
     border-radius: var(--radius-sm);
@@ -834,6 +889,8 @@
   }
 
   .grm-katex-preview {
+    min-inline-size: 0;
+    max-inline-size: 100%;
     padding: var(--sp-3);
     border-radius: var(--radius-sm);
     background-color: var(--bg-surface-2);
@@ -841,20 +898,51 @@
     overflow-x: auto;
   }
 
+  @media (hover: hover) {
+    .grm-sample-chip:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+
+    .grm-step-btn:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+  }
+
+  @media (hover: none) {
+    .grm-playback-status kbd {
+      display: none;
+    }
+  }
+
   @media (width <= 64rem) {
     .grm-workspace {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .grm-code-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
   @media (width <= 40rem) {
+    .grm-type-badge,
+    .grm-meta-chip {
+      max-inline-size: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
     .grm-rule-row {
-      grid-template-columns: 1.75rem minmax(3rem, 0.4fr) auto minmax(6rem, 1fr) auto;
+      grid-template-columns: 1.5rem minmax(2.25rem, 0.38fr) auto minmax(0, 1fr) auto;
       gap: var(--sp-1);
+      min-inline-size: 0;
+    }
+
+    .grm-rule-row .grm-input {
+      padding-inline: var(--sp-2);
     }
 
     .grm-step-btn {
@@ -863,6 +951,116 @@
 
     .grm-step-rule {
       grid-column: 2;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .grm-playback-status kbd {
+      display: none;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .grm-start-select,
+    .grm-sample-chip,
+    .grm-step-btn,
+    .tzi-gramatika-app .tab-pill,
+    .tzi-gramatika-app .btn-sm {
+      min-block-size: var(--target-size);
+    }
+
+    .grm-insert-group .btn-sm,
+    .grm-word-input-wrap .btn-sm,
+    .grm-playback-controls .btn-sm,
+    .grm-rule-row .btn-sm,
+    .grm-rule-row .btn-ghost {
+      min-inline-size: var(--target-size);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .tzi-gramatika-app .tab-pill[aria-pressed="true"],
+    .tzi-gramatika-app .tab-pill[aria-selected="true"],
+    .grm-step-btn[aria-current="step"] {
+      background-color: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+      outline: 2px solid ButtonText;
+      outline-offset: -2px;
+    }
+
+    .grm-step-btn[aria-current="step"] .grm-step-idx,
+    .grm-step-btn[aria-current="step"] .grm-step-rule,
+    .grm-step-btn[aria-current="step"] .grm-step-arrow {
+      color: HighlightText;
+    }
+
+    .grm-step-btn[aria-current="step"] .grm-tok-replaced,
+    .grm-step-btn[aria-current="step"] .grm-tok-inserted {
+      background-color: Canvas;
+      color: CanvasText;
+      border-color: HighlightText;
+    }
+
+    .grm-type-badge,
+    .grm-mini-tag,
+    .grm-verdict,
+    .grm-tok-replaced,
+    .grm-tok-inserted {
+      background-color: Canvas;
+      color: CanvasText;
+      border: 1px solid CanvasText;
+    }
+
+    .grm-tok-inserted {
+      text-decoration: underline;
+    }
+
+    .grm-svg-edge {
+      stroke: CanvasText;
+    }
+
+    .grm-svg-edge-active {
+      stroke: Highlight;
+    }
+
+    .grm-svg-edge-future {
+      stroke: GrayText;
+    }
+
+    .grm-svg-node-nt,
+    .grm-svg-node-term,
+    .grm-svg-node-eps,
+    .grm-svg-node-dag-rule {
+      fill: Canvas;
+      stroke: CanvasText;
+    }
+
+    .grm-svg-node-nt-active,
+    .grm-svg-node-term-active {
+      fill: Canvas;
+      stroke: Highlight;
+      stroke-width: 2.5;
+    }
+
+    .grm-svg-node-nt-future {
+      fill: Canvas;
+      stroke: GrayText;
+    }
+
+    .grm-svg-label,
+    .grm-svg-label-term,
+    .grm-svg-label-eps {
+      fill: CanvasText;
+    }
+
+    .grm-svg-label-future,
+    .grm-svg-dag-caption {
+      fill: GrayText;
+    }
+
+    .grm-svg-rule-badge {
+      fill: LinkText;
     }
   }
 }
