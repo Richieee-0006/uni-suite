@@ -124,12 +124,12 @@
       "title": "5. Tabulka důležitých kvantilů (N(0,1) a Student t)",
       "items": [
         {
-          "name": "Normované normální rozdělení u_{1 - α/2}",
+          "name": "Normované normální rozdělení $u_{1 - \\alpha/2}$",
           "latex": "\\begin{array}{c|ccc} 1 - \\alpha & 90\\,\\% & 95\\,\\% & 99\\,\\% \\\\ \\hline u_{1 - \\alpha/2} & 1{,}645 & 1{,}960 & 2{,}576 \\end{array}",
           "note": "Jednostranný $95\\,\\%$ kvantil je $u_{0{,}95} = 1{,}645$; oboustranný $95\\,\\%$ je $u_{0{,}975} = 1{,}960$."
         },
         {
-          "name": "Studentovo rozdělení t_{0.975, ν} (95 % oboustranný)",
+          "name": "Studentovo rozdělení $t_{0{,}975,\\,\\nu}$ (95 % oboustranný)",
           "latex": "\\begin{array}{c|cccccc} \\nu & 5 & 10 & 15 & 20 & 30 & \\infty \\\\ \\hline t_{0{,}975,\\,\\nu} & 2{,}571 & 2{,}228 & 2{,}131 & 2{,}086 & 2{,}042 & 1{,}960 \\end{array}",
           "note": "V R libovolný kvantil získáte funkcí `qt(1 - alpha/2, df = n - 1)`."
         }
