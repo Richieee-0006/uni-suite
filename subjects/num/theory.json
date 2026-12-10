@@ -5,6 +5,7 @@
       "id": "01-chyby-a-aritmetika",
       "weeks": "1. týden · Kap. 1 skript",
       "title": "Základní pojmy, chyby, strojová aritmetika, korektnost a podmíněnost",
+      "short": "Základní pojmy a chyby",
       "topic_id": "01-chyby-a-aritmetika",
       "tags": [
         "Polynom & Derivace",
@@ -125,6 +126,7 @@
       "id": "02-hledani-korenu",
       "weeks": "2.–3. týden · Kap. 2 skript",
       "title": "Řešení nelineárních rovnic f(x) = 0 (Bisekce, Regula falsi, Newton, Steffensen, Halley, Fixed-point, Horner)",
+      "short": "Nelineární rovnice",
       "topic_id": "02-hledani-korenu",
       "tags": [
         "Bisekce",
@@ -266,6 +268,7 @@
       "id": "03-soustavy-a-matice",
       "weeks": "4.–5. týden · Kap. 3 skript",
       "title": "Soustavy lineárních rovnic Ax = b (GEM, LU, Jacobi, Gauss–Seidel)",
+      "short": "Soustavy lineárních rovnic",
       "topic_id": "03-soustavy-a-matice",
       "tags": [
         "GEM",
@@ -394,6 +397,7 @@
       "id": "04-interpolace",
       "weeks": "6.–7. týden · Kap. 4 skript",
       "title": "Interpolace: po částech lineární, kubický spline, Lagrangeův a Newtonův polynom",
+      "short": "Interpolace",
       "topic_id": "04-interpolace-integrace-aproximace",
       "tags": [
         "Po částech lineární",
@@ -510,6 +514,7 @@
       "id": "05-aproximace-mnc",
       "weeks": "8.–9. týden · Kap. 5 skript",
       "title": "Aproximace metodou nejmenších čtverců (MNC)",
+      "short": "Aproximace (MNC)",
       "topic_id": "04b-aproximace-mnc",
       "tags": [
         "MNC",
@@ -621,6 +626,7 @@
       "id": "06-derivovani-integrace",
       "weeks": "10.–11. týden · Kap. 6 skript",
       "title": "Numerické derivování a integrace (Newton–Cotes, Gaussova a Rombergova kvadratura)",
+      "short": "Derivace a integrace",
       "topic_id": "04c-derivovani-integrace",
       "tags": [
         "Diference",
@@ -738,6 +744,7 @@
       "id": "07-odr",
       "weeks": "12.–13. týden · Kap. 7 skript",
       "title": "Numerické řešení ODR (Eulerova metoda, Runge–Kutta RK2/RK4)",
+      "short": "Obyčejné diferenciální rovnice",
       "topic_id": "04d-odr",
       "tags": [
         "Cauchyova úloha",

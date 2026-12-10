@@ -192,7 +192,7 @@
 {%- for ch in _chapters %}
                 <a href="#kapitola-{{ ch.id }}" class="theory-jump-pill" data-theory-jump="kapitola-{{ ch.id }}" title="{{ ch.title }}">
                   <span class="mono theory-jump-idx">{{ '%02d' | format(loop.index) }}</span>
-                  <span class="theory-jump-label">{{ ch.title }}</span>
+                  <span class="theory-jump-label">{{ ch.short or ch.title.split(" (")[0].split(": ")[0] }}</span>
                 </a>
 {%- endfor %}
 {%- if _formulas %}
@@ -452,7 +452,7 @@
 {%- for ch in _chapters %}
               <a href="#kapitola-{{ ch.id }}" class="theory-outline-link" data-theory-jump="kapitola-{{ ch.id }}">
                 <span class="mono theory-outline-idx">{{ '%02d' | format(loop.index) }}</span>
-                <span class="theory-outline-text">{{ ch.title }}</span>
+                <span class="theory-outline-text">{{ ch.short or ch.title.split(" (")[0].split(": ")[0] }}</span>
               </a>
 {%- endfor %}
 {%- if _formulas %}
