@@ -453,7 +453,7 @@
         },
         {
           "title": "Hledání modu a vztah dvou proměnných",
-          "body": "Modus: `density(X, bw = z)`, `which.max(X)`, `hist(X, plot = F)$breaks`, `hist(X, plot = F)$counts`. Vztah dvou proměnných: `plot(Y ~ X)`, `lines(X, Y)`, `cov(X, Y)`, `cor(X, Y)`, `tapply(Y, X, f)`, `table(X, Y)`, `addmargins(table(X, Y))`, `prop.table(table(X, Y), 1)` (řádky) / `2` (sloupce)."
+          "body": "Modus: `d <- density(X, bw = z); d$x[which.max(d$y)]`, `hist(X, plot = F)$breaks`, `hist(X, plot = F)$counts`. Vztah dvou proměnných: `plot(Y ~ X)`, `lines(X, Y)`, `cov(X, Y)`, `cor(X, Y)`, `tapply(Y, X, f)`, `table(X, Y)`, `addmargins(table(X, Y))`, `prop.table(table(X, Y), 1)` (řádky) / `2` (sloupce)."
         },
         {
           "title": "Rozdělení, odhady, testy, ANOVA a regrese",
