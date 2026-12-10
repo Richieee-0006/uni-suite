@@ -14,7 +14,9 @@
         "C": "MNC prochází všemi body přesně, interpolace minimalizuje rozptyl",
         "D": "Mezi interpolací a aproximací není žádný matematický rozdíl"
       },
-      "correct": ["A"],
+      "correct": [
+        "A"
+      ],
       "hints": [
         "Krok 1: Zamyslete se, co se stane, když měříte reálná data s náhodným šumem.",
         "Krok 2: Interpolační křivka přes 50 zašuměných bodů by musela zběsile kmitat, aby trefila každé měření.",
@@ -49,7 +51,9 @@
         "C": "Úplně eliminuje Rungeho fenomén na ekvidistantních uzlech",
         "D": "Nevyžaduje různé souřadnice $x_i$"
       },
-      "correct": ["B"],
+      "correct": [
+        "B"
+      ],
       "hints": [
         "Krok 1: Porovnejte strukturu $P_n(x) = a_0 + a_1(x-x_0) + a_2(x-x_0)(x-x_1) + \\dots$ s Lagrangeovým součtem.",
         "Krok 2: U Lagrangeovy formy přidání uzlu $x_{n+1}$ změní každý bázový polynom $L_i(x)$.",
@@ -68,7 +72,9 @@
         "C": "Pomalá konvergence bisekce; řeší se Newtonovou metodou",
         "D": "Ztráta symetrie matice při LU rozkladu; řeší se Choleského rozkladem"
       },
-      "correct": ["B"],
+      "correct": [
+        "B"
+      ],
       "hints": [
         "Krok 1: Vzpomeňte si na klasickou Rungeho funkci $f(x) = \\frac{1}{1 + 25x^2}$ na $[-1, 1]$.",
         "Krok 2: Zvyšování počtu rovnoměrně rozmístěných uzlů zhoršuje chybu poblíž $x = \\pm 1$.",
@@ -103,7 +109,9 @@
         "C": "Její chyba klesá jako $O(h^4)$ bez ohledu na $f''$",
         "D": "Vyžaduje řešení husté soustavy $n \\times n$ s Vandermondovou maticí"
       },
-      "correct": ["B"],
+      "correct": [
+        "B"
+      ],
       "hints": [
         "Krok 1: Lomená čára procházející uzly je spojitá, ale v uzlech se mění její směrnice.",
         "Krok 2: Na každém podintervalu $[x_i, x_{i+1}]$ délky $h$ je zbytek lineární interpolace $|(x-x_i)(x-x_{i+1})| \\le \\frac{h^2}{4}$ násobený $\\frac{1}{2}|f''(\\xi)|$.",
@@ -138,7 +146,9 @@
         "C": "Vandermondova soustava dává jiný polynom než Lagrangeův tvar",
         "D": "Řešení Vandermondovy soustavy vyžaduje znalost derivace $f'(x)$"
       },
-      "correct": ["B"],
+      "correct": [
+        "B"
+      ],
       "hints": [
         "Krok 1: Sloupce Vandermondovy matice jsou mocniny $1, x, x^2, \\dots, x^n$, které jsou pro vyšší $n$ téměř lineárně závislé.",
         "Krok 2: Číslo podmíněnosti $\\kappa(V)$ prudce roste a vyžaduje navíc čas $O(n^3)$.",
@@ -157,7 +167,9 @@
         "C": "$R_n(x) = h^2 \\max |f(x)|$",
         "D": "$R_n(x) = 0$ pro jakoukoli spojitou funkci"
       },
-      "correct": ["A"],
+      "correct": [
+        "A"
+      ],
       "hints": [
         "Krok 1: Chyba interpolace musí být přesně rovna nule v každém uzlu $x = x_i$ — proto obsahuje součin $\\prod_{i=0}^{n}(x - x_i)$.",
         "Krok 2: Pro polynomy stupně $\\le n$ je $(n+1)$-ní derivace nulová, takže interpolace je přesná.",
@@ -176,7 +188,9 @@
         "C": "Lineární regresi jedinou přímkou přes celý interval",
         "D": "Explicitní Eulerovu metodu"
       },
-      "correct": ["B"],
+      "correct": [
+        "B"
+      ],
       "hints": [
         "Krok 1: Globální polynom 49. stupně na ekvidistantních uzlech téměř jistě zkolabuje kvůli Rungeho fenoménu.",
         "Krok 2: Data jsou přesná (nezašuměná), takže jediná globální přímka MNC by funkci zkreslila.",
@@ -195,7 +209,9 @@
         "C": "Je to jediný globální polynom stupně $n$",
         "D": "Na krajích má nekonečnou derivaci a ve vnitřních uzlech skoky"
       },
-      "correct": ["B"],
+      "correct": [
+        "B"
+      ],
       "hints": [
         "Krok 1: Na každém ze $n$ podintervalů má kubika 4 koeficienty (celkem $4n$ neznámých).",
         "Krok 2: Průchod uzly + spojitost $S, S', S''$ ve vnitřních uzlech dává $4n - 2$ rovnic; chybějící 2 podmínky u přirozeného splinu jsou $S''(x_0) = 0$ a $S''(x_n) = 0$.",
@@ -214,13 +230,36 @@
         "C": "Nelineární soustava řešitelná pouze bisekcí",
         "D": "Singulární matice bez jednoznačného řešení"
       },
-      "correct": ["B"],
+      "correct": [
+        "B"
+      ],
       "hints": [
         "Krok 1: Rovnice pro $M_i$ ve vnitřním uzlu $x_i$ spojuje pouze sousední hodnoty $M_{i-1}, M_i, M_{i+1}$.",
         "Krok 2: Na diagonále je $2(h_{i-1} + h_i)$ a vedle diagonály jen $h_{i-1}$ a $h_i$ — tedy ostrá diagonální dominance.",
         "Vysvětlení: Tridiagonální soustava se řeší v čase $O(n)$ (Thomasův algoritmus) a vždy má jediné stabilní řešení."
       ],
       "explanation": "Rovnice pro momenty $M_i = S''(x_i)$ tvoří ostře diagonálně dominantní tridiagonální soustavu, která se řeší rychle a stabilně v čase $O(n)$."
+    },
+    {
+      "id": "num-04-q21",
+      "number": 13,
+      "type": "choice",
+      "text": "Jak se podle skript (4.2) volí body pro **po částech lineární interpolaci**?",
+      "options": {
+        "A": "Spojují se body, které jsou nejblíže v euklidovské vzdálenosti",
+        "B": "Spojují se body sousední v souřadnici $x$ (seřazené podle $x$), jinak by křivka nemusela být funkcí",
+        "C": "Spojují se body s nejbližší hodnotou $y$",
+        "D": "Pořadí bodů nehraje roli"
+      },
+      "correct": [
+        "B"
+      ],
+      "hints": [
+        "Krok 1: Výsledná křivka má být grafem funkce, tedy každému $x$ patří jedna hodnota.",
+        "Krok 2: Spojení podle euklidovské vzdálenosti může vést zpět (křivka se vrací).",
+        "Vysvětlení: uzly se řadí podle $x$ a spojují se sousední."
+      ],
+      "explanation": "Po částech lineární interpolace spojuje body nejbližší v souřadnici $x$; spojování podle euklidovské vzdálenosti by mohlo dát křivku, která není funkcí."
     }
   ]
 }
