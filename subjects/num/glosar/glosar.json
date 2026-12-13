@@ -216,6 +216,10 @@
       {
         "term": "Tuhé (stiff) rovnice",
         "body": "Diferenciální rovnice, u nichž explicitní metody (např. explicitní Euler při $h > \\frac{2}{|\\lambda|}$) ztrácejí stabilitu a rozkmitají se; vyžadují nepodmíněně stabilní implicitní metody."
+      },
+      {
+        "term": "Euler IIb (Heunova metoda)",
+        "body": "Označení ze skript pro Eulerovu metodu s průměrem sklonů: $y_{i+1}=y_i+\\tfrac h2\\big(f(x_i,y_i)+f(x_i+h,\\,y_i+hf(x_i,y_i))\\big)$. Řád 2; variantou středového bodu je Euler IIa."
       }
     ],
     "05-r-code-tasks": [

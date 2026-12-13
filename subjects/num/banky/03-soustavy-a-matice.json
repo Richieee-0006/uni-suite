@@ -337,6 +337,22 @@
         "Vysvětlení: při $h(A) < n$ zůstávají volné parametry (nekonečně mnoho řešení)."
       ],
       "explanation": "Frobeniova věta: $A\\vec{x} = \\vec{b}$ je řešitelná $\\iff h(A) = h(A^*)$. Pro $h(A) = n$ existuje právě jedno řešení, pro $h(A) < n$ nekonečně mnoho."
+    },
+    {
+      "id": "num-03-q17",
+      "number": 17,
+      "type": "input_numeric",
+      "text": "LU rozklad bez pivotace matice $A=\\begin{pmatrix}2&-3&11\\\\7&2&-8\\\\-5&1&0\\end{pmatrix}$. Určete prvek $u_{33}$ matice $U$.",
+      "answer": 3.32,
+      "tolerance": 0.01,
+      "tolerance_mode": "abs",
+      "unit": "",
+      "hints": [
+        "Krok 1: Násobky $k_{21}=7/2=3{,}5$, $k_{31}=-5/2=-2{,}5$ dají řádky $(0;\\,12{,}5;\\,-46{,}5)$ a $(0;\\,-6{,}5;\\,27{,}5)$.",
+        "Krok 2: $k_{32}=-6{,}5/12{,}5=-0{,}52$.",
+        "Vysvětlení: $u_{33}=27{,}5-(-0{,}52)\\cdot(-46{,}5)=27{,}5-24{,}18=3{,}32$."
+      ],
+      "explanation": "$u_{33}=3{,}32$, $l_{32}=-0{,}52$ (viz LU příklad ve skriptech, 3.3)."
     }
   ]
 }

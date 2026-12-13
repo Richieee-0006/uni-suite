@@ -162,6 +162,10 @@
         {
           "title": "Newtonova–Hornerova metoda pro polynomy (2.8)",
           "body": "Dvojitým Hornerovým schématem v čase $O(n)$ vyhodnotíme z koeficientů polynomu současně $P(x_k)$ (zbytek po dělení $x - x_k$) i derivaci $P'(x_k)$ (druhý průchod nad koeficienty podílu). Po nalezení kořene vydělíme polynom kořenovým činitelem (deflace) a hledáme další kořeny sníženého stupně. Hornerovo schéma: $p(x) = a_0 + x(a_1 + x(a_2 + \\dots + x(a_{n-1} + a_n x)\\dots))$; dělení $(x-k)$ dává podíl i zbytek $p(k)$ a rozšířená Hornerova tabulka dává na vedlejší diagonále $\\frac{1}{j!}p^{(j)}(k)$. Funkce `NewtonHorner` ve skriptech hledá jeden kořen; deflace (snížení stupně po nalezení kořene) je standardní doplněk mimo skripta."
+        },
+        {
+          "title": "Referenční příklad skript: $f(x)=x^3-x-2$ a počty iterací (2.1–2.8)",
+          "body": "Všechny metody kap. 2 skripta srovnávají na jedné funkci $f(x)=x^3-x-2$ s jediným reálným kořenem $x^*\\approx 1{,}5213797068$ (interval $\\langle 1;2\\rangle$). Počty iterací z R kódu skript: **bisekce** 27 (`tol = 1e-8`; sedí s odhadem $(b-a)/2^n<10^{-8}\\Rightarrow n\\ge 27$), **regula falsi** 17 (`tol = 1e-8`), **Newton** 5 (`x0 = 2`, `tol = 1e-8`), **Steffensen** 11 (`x0 = 2`, `tol = 1e-10`), **Halley** 4 (`x0 = 2`, `tol = 1e-12`), **fixed-point** s $g(x)=\\sqrt[3]{x+2}$ 14 (`x0 = 1,5`, `eps = 1e-12`), **Newton–Horner** 6 (`x0 = 1`, `tol = 1e-7`, koeficienty `c(-2, -1, 0, 1)`). Tolerance a startovní body se mezi metodami liší, počty iterací proto nejsou přímé srovnání rychlosti. Regula falsi skripta počítají $c=\\dfrac{a\\,f(b)-b\\,f(a)}{f(b)-f(a)}$."
         }
       ],
       "comparison": {
@@ -304,6 +308,10 @@
         {
           "title": "Praktický rozdíl Jacobi vs. Gauss–Seidel (skripta 3.6)",
           "body": "Jediná změna (okamžité použití čerstvých složek $x_j^{(k+1)}$ pro $j < i$) má dva zásadní dopady: 1) **rychlost** — Gauss–Seidel konverguje u typických úloh zhruba 2× rychleji než Jacobi; 2) **paměť vs. paralelismus** — Gauss–Seidel přepisuje 1 vektor na místě (sekvenční), Jacobi drží 2 vektory (`x` a `x_new`), ale dá se snadno paralelizovat. V praxi se však pro test přesnosti stejně uchovává předchozí iterace ($\\|\\vec{x}^{(k+1)} - \\vec{x}^{(k)}\\|_2 < \\varepsilon$, jako v kódu ze skript); alternativou je norma rezidua $\\|A\\vec{x} - \\vec{b}\\|_2 < \\varepsilon$, která předchozí vektor nepotřebuje."
+        },
+        {
+          "title": "Referenční soustava 5×5 a ruční LU rozklad 3×3 ze skript (3.1, 3.3)",
+          "body": "Skripta (3.1) řeší všechny metody kap. 3 na soustavě $10x_1-2x_2+3x_3-x_4+2x_5=27$, $-3x_1+9x_2+x_3+7x_4-2x_5=-61{,}5$, $2x_1-x_2-7x_3+3x_4+8x_5=-21{,}25$, $x_1+7x_2-5x_3+10x_4+x_5=-41{,}1$, $-2x_1+3x_2+8x_3-4x_4+15x_5=100{,}2$ s řešením $\\vec{x}\\approx(-31{,}62165;\\,-104{,}73723;\\,70{,}60815;\\,106{,}26325;\\,14{,}09042)$ (GEM, LU, Jacobi i Gauss–Seidel dávají stejný výsledek). Ruční LU příklad (3.3, bez prohazování řádků) pro $A=\\begin{pmatrix}2&-3&11\\\\7&2&-8\\\\-5&1&0\\end{pmatrix}$: násobky $k_{21}=7/2=3{,}5$, $k_{31}=-5/2=-2{,}5$, $k_{32}=-0{,}52$ tvoří $L=\\begin{pmatrix}1&0&0\\\\3{,}5&1&0\\\\-2{,}5&-0{,}52&1\\end{pmatrix}$ a $U=\\begin{pmatrix}2&-3&11\\\\0&12{,}5&-46{,}5\\\\0&0&3{,}32\\end{pmatrix}$; ověření $LU=A$. LU zde vyžaduje, aby nebylo třeba prohazovat řádky (jinak $PA=LU$)."
         }
       ],
       "comparison": {
@@ -428,6 +436,10 @@
         {
           "title": "Rungeho fenomén a jak se mu vyhnout",
           "body": "Interpolace mnoha ekvidistantních bodů jedním polynomem vysokého stupně způsobí silné kmitání u krajů intervalu (klasický příklad $f(x) = \\frac{1}{1+25x^2}$). Řešením jsou po částech kubické spliny nebo zahuštění uzlů u krajů (Čebyševovy uzly)."
+        },
+        {
+          "title": "Referenční body skript pro 4.2–4.4",
+          "body": "Skripta (4.1) interpolují všemi metodami (po částech lineárně, Lagrange, Newton) stejné body $x=(1,2,3,4,5)$, $y=(2,3,5,4,2)$. Po částech lineární interpolace spojuje úsečkou vždy sousední uzly **podle souřadnice $x$** (ne podle vzdálenosti bodů), jinak by jedno $x$ mohlo mít dvě funkční hodnoty. Newtonův tvar skripta odvozují postupným dosazováním uzlů do $y_i=a_0+a_1(x_i-x_0)+\\dots$ (koeficienty $a_i$ z trojúhelníkové soustavy); poměrné diference jsou ekvivalentní zápis téhož."
         }
       ],
       "comparison": {
@@ -774,6 +786,10 @@
         {
           "title": "Převod ODR vyššího řádu na soustavu 1. řádu",
           "body": "Rovnici 2. řádu $y'' = g(x, y, y')$ přepíšeme substitucí $u_1 = y,\\; u_2 = y'$ na soustavu dvou rovnic prvního řádu: $u_1' = u_2$ a $u_2' = g(x, u_1, u_2)$, kterou řešíme vektorovým RK4."
+        },
+        {
+          "title": "Značení skript: Euler I, IIa, IIb a obecný tvar Rungeho–Kutty (7.1–7.2)",
+          "body": "Skripta značí **Euler I** $y_{i+1}=y_i+h f(x_i,y_i)$, **Euler IIa** (středový bod) $y_{i+1}=y_i+h f\\!\\left(x_i+\\tfrac h2,\\;y_i+\\tfrac h2 f(x_i,y_i)\\right)$ a **Euler IIb** (průměr sklonů = Heunova metoda) $y_{i+1}=y_i+\\tfrac h2\\big(f(x_i,y_i)+f(x_i+h,\\,y_i+h f(x_i,y_i))\\big)$. Obecná Rungeho–Kuttova metoda: $y_{i+1}=y_i+h_i\\sum_{j=1}^{r}\\alpha_j k_j$, kde $k_1=f(x_i,y_i)$ a $k_j=f(x_i+\\lambda_j h_i,\\;y_i+\\mu_j h_i k_{j-1})$ pro $j>1$; $\\alpha_j$ jsou váhy odhadů derivací. RK4 má váhy $1,2,2,1$ (děleno 6) z Butcherovy tabulky, volené tak, aby metoda splňovala podmínky řádu do 4. Testovací úloha skript: $y'=y-x^2+1$, $y(0)=0{,}5$ na $\\langle 0;3\\rangle$, $h=0{,}01$, přesné řešení $y(x)=(x+1)^2-\\tfrac12 e^x$."
         }
       ],
       "comparison": {
