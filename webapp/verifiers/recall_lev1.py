@@ -11,7 +11,10 @@ _NON_ALNUM_RE = re.compile(r"[^a-z0-9]+")
 
 def normalize_czech(text: str) -> str:
     """Fold case, strip Czech/Unicode diacritics, and normalize punctuation/spaces."""
-    decomposed = unicodedata.normalize("NFD", text.lower())
+    # NFKD (not NFD) maps compatibility characters such as ℝ/ℕ/ℤ to R/N/Z, so a
+    # symbol answer is not normalized to an empty string; lower-case afterwards
+    # because those mappings produce upper-case letters.
+    decomposed = unicodedata.normalize("NFKD", text).lower()
     without_marks = "".join(ch for ch in decomposed if unicodedata.category(ch) != "Mn")
     collapsed = _NON_ALNUM_RE.sub(" ", without_marks).strip()
     return collapsed
