@@ -51,6 +51,10 @@
     {
       "weeks": "10. přednáška",
       "title": "Základy syntaktické analýzy: BNF a EBNF, kanonické derivace, levý a pravý rozbor (pozpátku), analýza shora/zdola, jednoduché LL(1) a LR(0) gramatiky"
+    },
+    {
+      "weeks": "11. přednáška",
+      "title": "Analýza shora dolů a LL(1) gramatiky: klíčový problém výběru pravidla, kolize, omezení tvaru pravidel, rozkladová tabulka a algoritmus analýzy"
     }
   ],
   "literature": [
