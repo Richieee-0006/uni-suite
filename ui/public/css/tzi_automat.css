@@ -1118,17 +1118,33 @@
   }
 
   @media (width <= 40rem) {
+    /* Phones: the toolbars become normal rows above/below the canvas instead
+       of floating over it, so they never cover the graph. */
+    .tzi-aut-board-wrap {
+      display: flex;
+      flex-direction: column;
+      block-size: auto;
+      min-block-size: 0;
+    }
+
+    .tzi-aut-board {
+      position: relative;
+      inset: auto;
+      flex: none;
+      block-size: clamp(16rem, 42dvh, 24rem);
+      border-block: 1px solid var(--border-default);
+    }
+
     .tzi-aut-hud {
-      inset-inline: var(--sp-1);
+      position: static;
+      inset: auto;
       gap: var(--sp-1);
+      padding: var(--sp-1);
+      pointer-events: auto;
     }
 
     .tzi-aut-hud-top {
-      inset-block-start: var(--sp-1);
-    }
-
-    .tzi-aut-hud-bottom {
-      inset-block-end: var(--sp-1);
+      order: -1;
     }
 
     .tzi-aut-hud-sep {

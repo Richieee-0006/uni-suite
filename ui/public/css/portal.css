@@ -532,6 +532,12 @@
     .subject-grid {
       grid-template-columns: minmax(0, 1fr);
     }
+
+    /* Single column: put the practice CTA / mode list above the long topic
+       list so the primary action is not ~2 screens down on phones. */
+    .subject-grid > .subject-col:nth-child(2) {
+      order: -1;
+    }
   }
 
   /* Code Sandbox workspace (split vs stack + mobile tabbed) */
