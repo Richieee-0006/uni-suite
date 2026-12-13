@@ -359,6 +359,22 @@
         "Vysvětlení: $c_j = \\frac{1}{j!}p^{(j)}(k)$, takže $c_0 = p(k)$ a $c_1 = p'(k)$."
       ],
       "explanation": "Opakovaným Hornerovým schématem (dělením $(x-k)$) vznikají koeficienty Taylorova rozvoje $c_j = \\frac{1}{j!}p^{(j)}(k)$; právě proto Newton–Horner získá $p(k)$ i $p'(k)$ jedním průchodem tabulkou."
+    },
+    {
+      "id": "num-02-q19",
+      "number": 19,
+      "type": "input_numeric",
+      "text": "Bisekce na intervalu $\\langle 1;2\\rangle$ s tolerancí $10^{-8}$ (kritérium $(b-a)/2^n<10^{-8}$). Kolik iterací $n$ je nejméně potřeba? (ve skriptech pro $f(x)=x^3-x-2$ konverguje po tomto počtu iterací)",
+      "answer": 27,
+      "tolerance": 0.001,
+      "tolerance_mode": "abs",
+      "unit": "",
+      "hints": [
+        "Krok 1: Délka intervalu po $n$ půleních je $1/2^n$.",
+        "Krok 2: Řešte $2^{-n}<10^{-8}$, tedy $n>8\\log_2 10\\approx 26{,}6$.",
+        "Vysvětlení: Nejmenší celé $n$ je 27, což odpovídá výstupu R kódu skript ('Konvergence dosažena po 27 iteracích')."
+      ],
+      "explanation": "$n>\\log_2 10^8\\approx 26{,}58$, tedy $n=27$ půlení."
     }
   ]
 }
