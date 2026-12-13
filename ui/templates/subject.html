@@ -367,10 +367,10 @@
 {%- endif %}
             </div>
 
-            <button type="button" id="start-practice-btn" class="cta-hero" data-start-mode="blocks">
+            <button type="button" id="start-practice-btn" class="cta-hero" data-start-mode="practice">
               <span>
                 <span class="cta-hero-title">Pokračovat v procvičování</span>
-                <span id="subject-cta-sub" class="cta-hero-sub">{% if _topics %}Všechny okruhy · {{ _subj.total_items or 0 }} otázek{% else %}Režim po blocích ({{ _block_size }} otázek){% endif %}</span>
+                <span id="subject-cta-sub" class="cta-hero-sub">{% if _topics %}Všechny okruhy · {{ _subj.total_items or 0 }} otázek{% else %}Celá sada otázek{% endif %}</span>
               </span>
               <span aria-hidden="true">→</span>
             </button>
@@ -378,6 +378,12 @@
             <article class="card">
               <h2>Režimy</h2>
               <ul class="mode-list">
+                <li class="mode-item">
+                  <button type="button" class="mode-row" data-start-mode="practice">
+                    <span>Celá sada</span>
+                    <span class="mode-meta">všechny otázky</span>
+                  </button>
+                </li>
                 <li class="mode-item">
                   <button type="button" class="mode-row" data-start-mode="blocks">
                     <span>Po blocích ({{ _block_size }})</span>
