@@ -1597,6 +1597,7 @@
     const tabDefs = [
       { id: "sim", label: "Simulace" },
       { id: "table", label: "Tabulka δ" },
+      { id: "tree", label: "Strom" },
       { id: "tuple", label: "5-tice" },
       { id: "export", label: "Export" },
     ];
@@ -1736,6 +1737,31 @@
       )
     );
 
+    // Panel: state tree (lecture notation: expand from the start state level by level)
+    const treeContainer = el("div", {
+      className: "tzi-aut-tree-wrap",
+      role: "region",
+      tabindex: "0",
+      "aria-label": "Stavový strom automatu",
+    });
+    const panelTree = el(
+      "div",
+      {
+        id: "tzi-aut-panel-tree",
+        className: "tzi-aut-panel",
+        role: "tabpanel",
+        "aria-labelledby": "tzi-aut-tab-tree",
+        hidden: true,
+      },
+      el("h3", { className: "tzi-aut-panel-heading" }, "Stavový strom"),
+      treeContainer,
+      el(
+        "p",
+        { className: "tzi-aut-hint" },
+        "Od počátečního stavu shora dolů, z každého uzlu hrana pro každý znak. ← šipka ven = přijímací stav · čárkovaně a šedě = stav, který už ve stromu někde rozvinutý je (dál se nerozvíjí)."
+      )
+    );
+
     // Panel 3: Formal 5-tuple & transforms
     const tupleContainer = el("div", { className: "tzi-aut-tuple-box" });
     const deltaListEl = el("div", {
@@ -1853,6 +1879,7 @@
     const panels = {
       sim: panelSim,
       table: panelTable,
+      tree: panelTree,
       tuple: panelTuple,
       export: panelExport,
     };
@@ -1868,6 +1895,7 @@
       ),
       panelSim,
       panelTable,
+      panelTree,
       panelTuple,
       panelExport
     );
@@ -3065,6 +3093,153 @@
       );
     }
 
+    function buildStateTree() {
+      if (!model.start || !model.states.some((s) => s.id === model.start)) return null;
+      const d = Core.delta(model);
+      const syms = Core.hasEpsilon(model) ? [...model.alphabet, EPS] : model.alphabet.slice();
+      const root = { state: model.start, children: [], seen: false };
+      const queue = [root];
+      const expanded = new Set();
+      let count = 0;
+      while (queue.length && count < 500) {
+        const n = queue.shift();
+        count += 1;
+        if (expanded.has(n.state)) {
+          n.seen = true;
+          continue;
+        }
+        expanded.add(n.state);
+        for (const sym of syms) {
+          for (const to of (d[n.state] && d[n.state][sym]) || []) {
+            const c = { sym, state: to, children: [], seen: false };
+            n.children.push(c);
+            queue.push(c);
+          }
+        }
+      }
+      return root;
+    }
+
+    function layoutStateTree(root) {
+      const nodes = [];
+      let leaf = 0;
+      let depth = 0;
+      (function walk(n, y, parent) {
+        const o = { n, y, parent, x: 0 };
+        nodes.push(o);
+        depth = Math.max(depth, y);
+        if (!n.children.length) {
+          o.x = leaf;
+          leaf += 1;
+          return o;
+        }
+        const kids = n.children.map((c) => walk(c, y + 1, o));
+        o.x = (kids[0].x + kids[kids.length - 1].x) / 2;
+        return o;
+      })(root, 0, null);
+      return { nodes, leaves: leaf, depth };
+    }
+
+    function renderTreePanel() {
+      const tree = buildStateTree();
+      if (!tree) {
+        setChildren(
+          treeContainer,
+          el("p", { className: "tzi-aut-hint" }, "Strom potřebuje počáteční stav.")
+        );
+        return;
+      }
+      const L = layoutStateTree(tree);
+      const DX = 86;
+      const DY = 96;
+      const R = 22;
+      const X = (o) => 64 + DX / 2 + o.x * DX;
+      const Y = (o) => 40 + o.y * DY;
+      const W = 64 + L.leaves * DX + 30;
+      const H = 40 + L.depth * DY + 50;
+      const kids = [
+        svgEl(
+          "defs",
+          null,
+          svgEl(
+            "marker",
+            {
+              id: "tzi-aut-tree-arrow",
+              viewBox: "0 0 10 10",
+              refX: 9,
+              refY: 5,
+              markerUnits: "userSpaceOnUse",
+              markerWidth: 11,
+              markerHeight: 11,
+              orient: "auto",
+            },
+            svgEl("path", { d: "M 0 0 L 10 5 L 0 10 z", class: "tzi-aut-arrow-head" })
+          )
+        ),
+      ];
+      for (let i = 0; i <= L.depth; i += 1) {
+        kids.push(svgEl("text", { class: "tzi-aut-tree-level", x: 8, y: 40 + i * DY + 4 }, `úr. ${i}`));
+      }
+      const edgeNodes = [];
+      const stateNodes = [];
+      for (const o of L.nodes) {
+        if (o.parent) {
+          const x1 = X(o.parent);
+          const y1 = Y(o.parent);
+          const x2 = X(o);
+          const y2 = Y(o);
+          const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+          const ux = (x2 - x1) / len;
+          const uy = (y2 - y1) / len;
+          const mx = x1 + (x2 - x1) * 0.45;
+          const my = y1 + (y2 - y1) * 0.45;
+          edgeNodes.push(
+            svgEl(
+              "g",
+              { class: "tzi-aut-tree-edge" },
+              svgEl("line", {
+                x1: x1 + ux * R,
+                y1: y1 + uy * R,
+                x2: x2 - ux * (R + 4),
+                y2: y2 - uy * (R + 4),
+                "marker-end": "url(#tzi-aut-tree-arrow)",
+              }),
+              svgEl("rect", { x: mx - 11, y: my - 11, width: 22, height: 22, rx: 6 }),
+              svgEl("text", { x: mx, y: my }, o.n.sym)
+            )
+          );
+        }
+        const acc = model.accept.includes(o.n.state);
+        stateNodes.push(
+          svgEl(
+            "g",
+            { class: `tzi-aut-tree-node${o.n.seen ? " is-seen" : ""}` },
+            svgEl("circle", { cx: X(o), cy: Y(o), r: R }),
+            svgEl("text", { x: X(o), y: Y(o) }, formatSub(o.n.state)),
+            acc
+              ? svgEl("line", {
+                  class: "tzi-aut-tree-accept",
+                  x1: X(o) + R,
+                  y1: Y(o),
+                  x2: X(o) + R + 20,
+                  y2: Y(o),
+                  "marker-end": "url(#tzi-aut-tree-arrow)",
+                })
+              : null
+          )
+        );
+      }
+      kids.push(...edgeNodes, ...stateNodes);
+      setChildren(
+        treeContainer,
+        svgEl(
+          "svg",
+          { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Stavový strom" },
+          kids
+        )
+      );
+    }
+
     function makeMathOrCode(tex, fallback) {
       if (katexApi && typeof katexApi.renderMathNode === "function") {
         return katexApi.renderMathNode(tex, false);
@@ -3194,6 +3369,7 @@
       const info = renderStatus();
       renderSimPanel();
       renderTablePanel();
+      if (activeTab === "tree") renderTreePanel();
       renderTuplePanel(info);
       renderExportPanel();
     }
@@ -3782,6 +3958,7 @@
       for (const [id, panel] of Object.entries(panels)) {
         panel.hidden = id !== nextId;
       }
+      if (nextId === "tree") renderTreePanel();
       if (nextId === "export") {
         jsonArea.value = Core.exportJson(model);
         tikzArea.value = Core.exportTikz(model);

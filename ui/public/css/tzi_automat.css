@@ -916,6 +916,75 @@
     background-color: var(--bg-canvas);
   }
 
+  .tzi-aut-tree-wrap {
+    overflow: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background-color: var(--bg-canvas);
+    padding: var(--space-2, 0.5rem);
+  }
+
+  .tzi-aut-tree-wrap svg {
+    display: block;
+    max-inline-size: none;
+  }
+
+  .tzi-aut-tree-node circle {
+    fill: var(--bg-surface);
+    stroke: var(--text-1);
+    stroke-width: 2;
+  }
+
+  .tzi-aut-tree-node text {
+    fill: var(--text-1);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  .tzi-aut-tree-node.is-seen circle {
+    stroke: var(--text-2);
+    stroke-dasharray: 5 3;
+  }
+
+  .tzi-aut-tree-node.is-seen text {
+    fill: var(--text-2);
+  }
+
+  .tzi-aut-tree-edge line {
+    stroke: var(--text-1);
+    stroke-width: 1.6;
+  }
+
+  .tzi-aut-tree-edge rect {
+    fill: var(--bg-surface);
+    stroke: var(--border-default);
+    stroke-width: 1;
+  }
+
+  .tzi-aut-tree-edge text {
+    fill: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  .tzi-aut-tree-level {
+    fill: var(--text-2);
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+
+  .tzi-aut-tree-accept {
+    stroke: var(--text-1);
+    stroke-width: 2;
+    fill: none;
+  }
+
   .tzi-aut-table {
     inline-size: 100%;
     border-collapse: collapse;
