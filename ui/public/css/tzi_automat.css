@@ -929,6 +929,26 @@
     max-inline-size: none;
   }
 
+  .tzi-aut-tree-edge line {
+    stroke: var(--text-1);
+    stroke-width: 1.6;
+  }
+
+  .tzi-aut-tree-edge rect {
+    fill: var(--bg-surface);
+    stroke: var(--border-default);
+    stroke-width: 1;
+  }
+
+  .tzi-aut-tree-edge text {
+    fill: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
   .tzi-aut-tree-node circle {
     fill: var(--bg-surface);
     stroke: var(--text-1);
@@ -951,26 +971,6 @@
 
   .tzi-aut-tree-node.is-seen text {
     fill: var(--text-2);
-  }
-
-  .tzi-aut-tree-edge line {
-    stroke: var(--text-1);
-    stroke-width: 1.6;
-  }
-
-  .tzi-aut-tree-edge rect {
-    fill: var(--bg-surface);
-    stroke: var(--border-default);
-    stroke-width: 1;
-  }
-
-  .tzi-aut-tree-edge text {
-    fill: var(--accent);
-    font-family: var(--font-mono);
-    font-size: 14px;
-    font-weight: 700;
-    text-anchor: middle;
-    dominant-baseline: central;
   }
 
   .tzi-aut-tree-level {
