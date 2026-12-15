@@ -13,7 +13,7 @@
   const SVG_NS = "http://www.w3.org/2000/svg";
   const EPS = "ε";
   const STATE_R = 28;
-  const ACCEPT_INNER_R = 22;
+  const ACCEPT_ARROW_LEN = 44;
   const MAX_STATES = 64;
   const MAX_ALPHABET = 16;
   const MAX_TRANSITIONS = 512;
@@ -757,7 +757,7 @@
         const ty = ((maxY - s.y) * scale).toFixed(2);
         const opts = ["state"];
         if (model.start === s.id) opts.push("initial", "initial text=");
-        if (model.accept.includes(s.id)) opts.push("accepting");
+        if (model.accept.includes(s.id)) opts.push("accepting by arrow");
         lines.push(`  \\node[${opts.join(", ")}] (${safeNodeName(s.id)}) at (${tx}, ${ty}) {${texId(s.id)}};`);
       }
       if (model.trans.length) {
@@ -2495,7 +2495,7 @@
         );
       }
 
-      // States (start arrow + double accept circle + label)
+      // States (start arrow + accept output arrow + label)
       for (const s of model.states) {
         if (model.start === s.id) {
           nodes.push(
@@ -2529,11 +2529,13 @@
             svgEl("circle", { class: "tzi-aut-state-hit", cx: s.x, cy: s.y, r: STATE_R + 14 }),
             svgEl("circle", { class: "tzi-aut-state-ring", cx: s.x, cy: s.y, r: STATE_R }),
             isAccept
-              ? svgEl("circle", {
+              ? svgEl("line", {
                   class: "tzi-aut-state-accept",
-                  cx: s.x,
-                  cy: s.y,
-                  r: ACCEPT_INNER_R,
+                  x1: s.x + STATE_R,
+                  y1: s.y,
+                  x2: s.x + STATE_R + ACCEPT_ARROW_LEN,
+                  y2: s.y,
+                  "marker-end": "url(#tzi-aut-arrow)",
                 })
               : null,
             svgEl("text", { class: "tzi-aut-state-label", x: s.x, y: s.y }, formatSub(s.id))
@@ -2734,7 +2736,7 @@
               className: "tzi-aut-hud-btn",
               id: "tzi-aut-st-accept",
               "aria-pressed": String(model.accept.includes(id)),
-              title: "Označit jako přijímací stav (dvojitá kružnice)",
+              title: "Označit jako přijímací stav (šipka ven)",
             },
             "Přijímací"
           ),
