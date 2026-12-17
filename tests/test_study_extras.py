@@ -196,3 +196,34 @@ def test_new_pages_are_valid_html5(user_client, tmp_path):
         out.write_text(res.text, encoding="utf-8")
         written.append(str(out))
     _run_html_validate(written)
+
+
+def test_json_export_returns_portable_set_with_answers(client):
+    ids = _first_ids(client, 3)
+    res = client.get(f"/predmet/{SLUG}/export.json?ids={','.join(ids)}")
+    assert res.status_code == 200
+    assert res.headers["content-type"].startswith("application/json")
+    assert "attachment" in res.headers["content-disposition"]
+    assert res.headers["x-content-type-options"] == "nosniff"
+    body = res.json()
+    assert body["format"] == "uni-suite-question-set" and body["version"] == 1
+    assert body["subject"] == SLUG
+    assert [q["id"] for q in body["questions"]] == ids
+    assert all(
+        "subject_slug" not in q and "source_kind" not in q for q in body["questions"]
+    )
+    # Export is a full bank: every item carries its answer key.
+    assert all(
+        q.get("correct") or q.get("answer") or q.get("solution") or q.get("explanation")
+        for q in body["questions"]
+    )
+
+
+def test_json_export_seeded_draw_and_validation(client):
+    a = client.get(f"/predmet/{SLUG}/export.json?limit=5&seed=11").json()
+    b = client.get(f"/predmet/{SLUG}/export.json?limit=5&seed=11").json()
+    assert [q["id"] for q in a["questions"]] == [q["id"] for q in b["questions"]]
+    assert len(a["questions"]) == 5
+    assert client.get(f"/predmet/{SLUG}/export.json?ids=bad id").status_code == 400
+    assert client.get(f"/predmet/{SLUG}/export.json?ids=nope-1").status_code == 404
+    assert client.get("/predmet/neexistuje/export.json").status_code == 404

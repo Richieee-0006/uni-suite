@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 
 import db
 from webapp import stats as stats_mod
@@ -33,6 +33,7 @@ MAX_PRINT_QUESTIONS = 100
 DEFAULT_PRINT_QUESTIONS = 15
 ANSWER_LINES = {"input": 2, "input_exact": 2, "input_numeric": 2, "recall": 2}
 OPEN_ANSWER_LINES = 8
+EXPORT_DROP_KEYS = frozenset({"subject_slug", "source_kind"})
 
 
 def _as_list(value: Any) -> list[str]:
@@ -91,6 +92,47 @@ def _print_view(question: dict[str, Any], number: int) -> dict[str, Any]:
     }
 
 
+def _select_questions(
+    subject: dict[str, Any],
+    *,
+    topic: str,
+    limit: int,
+    seed: int | None,
+    ids: str,
+    seed_label: str,
+) -> tuple[list[dict[str, Any]], int]:
+    """Pick the question set for print/export: explicit IDs or a seeded random draw."""
+    clean_slug = subject["slug"]
+    all_questions = _load_subject_questions(clean_slug)
+    by_id = {q["id"]: q for q in all_questions}
+
+    shared_ids = parse_question_ids(ids)
+    if seed is None:
+        digest = hashlib.sha256(f"{clean_slug}:{seed_label}:{topic}".encode()).digest()
+        effective_seed = int.from_bytes(digest[:4], "big")
+    else:
+        effective_seed = seed
+
+    if shared_ids:
+        pool = [by_id[qid] for qid in shared_ids if qid in by_id]
+        if limit:
+            pool = pool[:limit]
+    else:
+        pool = [
+            q
+            for q in all_questions
+            if not topic.strip() or str(q.get("topic_id") or "") == topic.strip()
+        ]
+        pool = _deterministic_shuffle(pool, effective_seed)
+        count = limit or int(
+            subject["exam_config"].get("count", DEFAULT_PRINT_QUESTIONS)
+        )
+        pool = pool[: min(count, MAX_PRINT_QUESTIONS)]
+    if not pool:
+        raise HTTPException(status_code=404, detail="Not Found")
+    return pool, effective_seed
+
+
 @router.get("/predmet/{slug}/tisk", response_class=HTMLResponse)
 def printable_test(
     request: Request,
@@ -103,34 +145,9 @@ def printable_test(
 ) -> HTMLResponse:
     """Render a clean, printable test (optionally with the answer key on a new page)."""
     subject, _, _ = _require_visible_local_subject(slug, request)
-    clean_slug = subject["slug"]
-    all_questions = _load_subject_questions(clean_slug)
-    by_id = {q["id"]: q for q in all_questions}
-
-    shared_ids = parse_question_ids(ids)
-    if seed is None:
-        digest = hashlib.sha256(f"{clean_slug}:print:{topic}".encode()).digest()
-        effective_seed = int.from_bytes(digest[:4], "big")
-    else:
-        effective_seed = seed
-
-    if shared_ids:
-        pool = [by_id[qid] for qid in shared_ids if qid in by_id]
-    else:
-        pool = [
-            q
-            for q in all_questions
-            if not topic.strip() or str(q.get("topic_id") or "") == topic.strip()
-        ]
-        pool = _deterministic_shuffle(pool, effective_seed)
-        count = limit or int(
-            subject["exam_config"].get("count", DEFAULT_PRINT_QUESTIONS)
-        )
-        pool = pool[: min(count, MAX_PRINT_QUESTIONS)]
-    if limit and shared_ids:
-        pool = pool[:limit]
-    if not pool:
-        raise HTTPException(status_code=404, detail="Not Found")
+    pool, effective_seed = _select_questions(
+        subject, topic=topic, limit=limit, seed=seed, ids=ids, seed_label="print"
+    )
 
     items = [
         _print_view(_instantiate_if_parameterized(q, effective_seed, idx), idx + 1)
@@ -149,6 +166,43 @@ def printable_test(
     }
     return get_public_templates().TemplateResponse(
         request, "print_test.html", template_ctx
+    )
+
+
+@router.get("/predmet/{slug}/export.json")
+def export_question_set(
+    request: Request,
+    slug: str,
+    topic: str = Query("", max_length=64),
+    limit: int = Query(0, ge=0, le=MAX_PRINT_QUESTIONS),
+    seed: int | None = Query(None, ge=0, le=2**32 - 1),
+    ids: str = Query("", max_length=8000),
+) -> JSONResponse:
+    """Download a question set (with answers) as a portable JSON bank file."""
+    subject, _, _ = _require_visible_local_subject(slug, request)
+    pool, effective_seed = _select_questions(
+        subject, topic=topic, limit=limit, seed=seed, ids=ids, seed_label="export"
+    )
+    questions = [
+        {k: v for k, v in q.items() if k not in EXPORT_DROP_KEYS} for q in pool
+    ]
+    payload = {
+        "format": "uni-suite-question-set",
+        "version": 1,
+        "subject": subject["slug"],
+        "title": f"{subject['code']} — sada otázek",
+        "exported_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "seed": effective_seed,
+        "questions": questions,
+    }
+    return JSONResponse(
+        payload,
+        headers={
+            "Content-Disposition": (
+                f'attachment; filename="{subject["slug"]}-sada-otazek.json"'
+            ),
+            "X-Content-Type-Options": "nosniff",
+        },
     )
 
 
