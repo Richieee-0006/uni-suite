@@ -1,0 +1,250 @@
+{
+  "title": "Cvičný test: logika, množiny, kombinatorika, soustavy, automaty, gramatiky a PDA",
+  "lecture": 0,
+  "date": "2026-12-17",
+  "questions": [
+    {
+      "type": "input",
+      "reveal": true,
+      "text": "Př. 1: Pomocí tabulek pravdivostních hodnot dokaž ekvivalenci výrokové formule ¬(X ∨ Y) ≡ (¬X ∧ ¬Y).",
+      "solution": "Tabulka (1 = pravda, 0 = nepravda):\nX Y | X∨Y | ¬(X∨Y) | ¬X | ¬Y | ¬X∧¬Y\n0 0 |  0  |   1    | 1  | 1  |   1\n0 1 |  1  |   0    | 1  | 0  |   0\n1 0 |  1  |   0    | 0  | 1  |   0\n1 1 |  1  |   0    | 0  | 0  |   0\nSloupce ¬(X∨Y) a ¬X∧¬Y se shodují ve všech 4 řádcích, formule jsou tedy ekvivalentní (de Morganův zákon).",
+      "number": 1,
+      "id": "ct-1"
+    },
+    {
+      "type": "choice",
+      "text": "Jak se nazývá zákon ¬(X ∨ Y) ≡ (¬X ∧ ¬Y)?",
+      "options": {
+        "A": "de Morganův zákon",
+        "B": "zákon absorpce",
+        "C": "distributivní zákon",
+        "D": "zákon vyloučeného třetího"
+      },
+      "correct": [
+        "A"
+      ],
+      "explanation": "Negace disjunkce je konjunkce negací: ¬(X ∨ Y) ≡ ¬X ∧ ¬Y. Je to jeden z de Morganových zákonů (druhý je ¬(X ∧ Y) ≡ ¬X ∨ ¬Y).",
+      "number": 2,
+      "id": "ct-2"
+    },
+    {
+      "type": "input",
+      "text": "Pro které hodnoty (X, Y) je formule ¬(X ∨ Y) pravdivá? (zapiš ve tvaru X,Y; 1 = pravda, 0 = nepravda)",
+      "hint": "např. 1,1",
+      "answer": "0,0",
+      "accept": [
+        "0,0",
+        "0 0",
+        "00",
+        "(0,0)",
+        "(0, 0)",
+        "0, 0",
+        "x=0,y=0"
+      ],
+      "solution": "Disjunkce X ∨ Y je nepravdivá jen pro X = 0 a Y = 0, proto je její negace ¬(X ∨ Y) pravdivá právě pro (0, 0). Pro ostatní tři dvojice je 0.",
+      "number": 3,
+      "id": "ct-3"
+    },
+    {
+      "type": "input",
+      "reveal": true,
+      "text": "Př. 2: Vypočítej kartézský součin množin A = {a, b} a B = {c, d, e} a vyjádři jej tabulkou a grafem. Urči potenční množinu množiny B.",
+      "solution": "A × B = {(a, c), (a, d), (a, e), (b, c), (b, d), (b, e)}, tj. 2 · 3 = 6 uspořádaných dvojic.\nTabulka (× značí, že dvojice leží v A × B):\n   | c | d | e\n a | × | × | × \n b | × | × | × \nGraf (souřadnicový): body (a, c), (a, d), (a, e), (b, c), (b, d), (b, e) v mřížce, osa x = A, osa y = B; všech 6 bodů je vyplněných.\nP(B) = {∅, {c}, {d}, {e}, {c, d}, {c, e}, {d, e}, {c, d, e}}, tj. 2³ = 8 prvků.",
+      "number": 4,
+      "id": "ct-4"
+    },
+    {
+      "type": "input",
+      "text": "Kolik prvků má kartézský součin A × B pro A = {a, b} a B = {c, d, e}?",
+      "hint": "číslo",
+      "answer": "6",
+      "accept": [
+        "6",
+        "šest"
+      ],
+      "solution": "|A × B| = |A| · |B| = 2 · 3 = 6.",
+      "number": 5,
+      "id": "ct-5"
+    },
+    {
+      "type": "input",
+      "text": "Kolik prvků má potenční množina P(B) množiny B = {c, d, e}?",
+      "hint": "číslo",
+      "answer": "8",
+      "accept": [
+        "8",
+        "osm"
+      ],
+      "solution": "|P(B)| = 2^|B| = 2³ = 8: ∅, {c}, {d}, {e}, {c, d}, {c, e}, {d, e}, {c, d, e}.",
+      "number": 6,
+      "id": "ct-6"
+    },
+    {
+      "type": "input",
+      "text": "Př. 3: Jsou dány cifry 1, 2, 3, 4, 5. Kolik trojciferných čísel lze z nich sestavit, jestliže se cifry neopakují?",
+      "hint": "číslo",
+      "answer": "60",
+      "accept": [
+        "60",
+        "šedesát"
+      ],
+      "solution": "Variace bez opakování 3. třídy z 5 prvků (záleží na pořadí): 5 · 4 · 3 = 60 (= 5!/2!).",
+      "number": 7,
+      "id": "ct-7"
+    },
+    {
+      "type": "input",
+      "text": "Př. 4: Vyjádři číslo (A25)₁₆ v desítkové soustavě.",
+      "hint": "číslo",
+      "answer": "2597",
+      "accept": [
+        "2597",
+        "(2597)10",
+        "2597₁₀"
+      ],
+      "solution": "A = 10, tedy (A25)₁₆ = 10 · 16² + 2 · 16 + 5 = 2560 + 32 + 5 = 2597.",
+      "number": 8,
+      "id": "ct-8"
+    },
+    {
+      "type": "input",
+      "reveal": true,
+      "text": "Př. 5: Automat zadaný tabulkou vyjádři stavovým diagramem a stavovým stromem. Urči, jestli je rozpoznatelné slovo 0010100.\n\n      |  0 |  1\n →q₀ | q₁ | q₂\n  q₁ | q₃ | q₁\n  q₂ | q₂ | q₃\n ←q₃ | q₃ | q₁",
+      "solution": "Stavový diagram: q₀ –0→ q₁, q₀ –1→ q₂; q₁ –0→ q₃, q₁ –1→ q₁ (smyčka); q₂ –0→ q₂ (smyčka), q₂ –1→ q₃; q₃ –0→ q₃ (smyčka), q₃ –1→ q₁. Počáteční stav q₀ (šipka dovnitř), koncový stav q₃ (šipka ven).\nStavový strom (kořen q₀, uzel se dál nerozvíjí, pokud se stav na větvi už vyskytl):\nq₀\n├─0→ q₁\n│   ├─0→ q₃\n│   │   ├─0→ q₃ (opakuje se)\n│   │   └─1→ q₁ (opakuje se)\n│   └─1→ q₁ (opakuje se)\n└─1→ q₂\n    ├─0→ q₂ (opakuje se)\n    └─1→ q₃\n        ├─0→ q₃ (opakuje se)\n        └─1→ q₁ (opakuje se)\nSlovo 0010100: q₀ –0→ q₁ –0→ q₃ –1→ q₁ –0→ q₃ –1→ q₁ –0→ q₃ –0→ q₃. Skončí v koncovém stavu q₃ ∈ F, slovo je tedy rozpoznatelné (přijaté).",
+      "number": 9,
+      "id": "ct-9"
+    },
+    {
+      "type": "input",
+      "text": "Automat z Př. 5 (→q₀; q₀: 0→q₁, 1→q₂; q₁: 0→q₃, 1→q₁; q₂: 0→q₂, 1→q₃; ←q₃: 0→q₃, 1→q₁). V jakém stavu skončí po přečtení slova 0010100?",
+      "hint": "q₀, q₁, q₂ nebo q₃",
+      "answer": "q3",
+      "accept": [
+        "q3",
+        "q₃",
+        "Q3",
+        "3"
+      ],
+      "solution": "q₀ –0→ q₁ –0→ q₃ –1→ q₁ –0→ q₃ –1→ q₁ –0→ q₃ –0→ q₃. Konečný stav je q₃.",
+      "number": 10,
+      "id": "ct-10"
+    },
+    {
+      "type": "choice",
+      "text": "Automat z Př. 5 přečte slovo 0010100 a skončí ve stavu q₃, který je koncový. Co z toho plyne?",
+      "options": {
+        "A": "slovo je rozpoznatelné (patří do jazyka L(A))",
+        "B": "slovo není rozpoznatelné, protože skončilo ve stavu s přechodem zpět do q₁",
+        "C": "slovo je rozpoznatelné jen tehdy, když automat projde všemi stavy",
+        "D": "slovo není rozpoznatelné, protože automat nezůstal v počátečním stavu"
+      },
+      "correct": [
+        "A"
+      ],
+      "explanation": "Automat rozpoznává slovo, když po jeho přečtení skončí v některém koncovém stavu (q₃ ∈ F). Cesta ostatními stavy ani poloha počátečního stavu na tom nic nemění.",
+      "number": 11,
+      "id": "ct-11"
+    },
+    {
+      "type": "input",
+      "text": "Kolik různých stavů je v automatu z Př. 5 dosažitelných z počátečního stavu q₀ (včetně q₀)?",
+      "hint": "číslo",
+      "answer": "4",
+      "accept": [
+        "4",
+        "čtyři"
+      ],
+      "solution": "Z q₀ se dostaneme do q₁ (0) a q₂ (1), z q₁ do q₃ (0), takže jsou dosažitelné všechny 4 stavy q₀, q₁, q₂, q₃. Zpět do q₀ se ale přejít nedá.",
+      "number": 12,
+      "id": "ct-12"
+    },
+    {
+      "type": "input",
+      "reveal": true,
+      "text": "Př. 6: K automatu sestroj regulární gramatiku a rozpoznej a vygeneruj slovo 010010.\n\n      |  0 |  1\n →q₀ | q₁ | q₂\n  q₁ | q₃ | q₁\n  q₂ | q₂ | q₄\n ←q₃ | q₃ | q₁\n ←q₄ | q₂ | q₄",
+      "solution": "Neterminály Q₀ … Q₄ odpovídají stavům q₀ … q₄, startovní symbol je Q₀. Z přechodu δ(q, a) = p vzniká pravidlo Q → aP, a je-li p koncový (q₃ nebo q₄), přibude ještě Q → a.\nG: Q₀ → 0Q₁ | 1Q₂\n   Q₁ → 0Q₃ | 0 | 1Q₁\n   Q₂ → 0Q₂ | 1Q₄ | 1\n   Q₃ → 0Q₃ | 0 | 1Q₁\n   Q₄ → 0Q₂ | 1Q₄ | 1\nRozpoznání: q₀ –0→ q₁ –1→ q₁ –0→ q₃ –0→ q₃ –1→ q₁ –0→ q₃. Skončí v koncovém stavu q₃, slovo 010010 je rozpoznatelné.\nGenerování (derivace): Q₀ ⇒ 0Q₁ ⇒ 01Q₁ ⇒ 010Q₃ ⇒ 0100Q₃ ⇒ 01001Q₁ ⇒ 010010 (posledním pravidlem Q₁ → 0).",
+      "number": 13,
+      "id": "ct-13"
+    },
+    {
+      "type": "input",
+      "text": "Automat z Př. 6 (→q₀; q₀: 0→q₁, 1→q₂; q₁: 0→q₃, 1→q₁; q₂: 0→q₂, 1→q₄; ←q₃: 0→q₃, 1→q₁; ←q₄: 0→q₂, 1→q₄). V jakém stavu skončí po přečtení slova 010010?",
+      "hint": "q₀ až q₄",
+      "answer": "q3",
+      "accept": [
+        "q3",
+        "q₃",
+        "Q3",
+        "3"
+      ],
+      "solution": "q₀ –0→ q₁ –1→ q₁ –0→ q₃ –0→ q₃ –1→ q₁ –0→ q₃. Konečný stav q₃ je koncový, slovo je rozpoznatelné.",
+      "number": 14,
+      "id": "ct-14"
+    },
+    {
+      "type": "choice",
+      "text": "Které pravidlo regulární gramatiky (stavy q₀, q₂ ↔ neterminály Q₀, Q₂) vznikne z přechodu δ(q₀, 1) = q₂ ?",
+      "options": {
+        "A": "Q₀ → 1Q₂",
+        "B": "Q₂ → 1Q₀",
+        "C": "Q₀ → Q₂1",
+        "D": "Q₂ → 1"
+      },
+      "correct": [
+        "A"
+      ],
+      "explanation": "Přechod δ(q, a) = p dává pravidlo Q → aP: neterminál výchozího stavu se přepíše na přečtený symbol a neterminál cílového stavu. Pravidlo Q₀ → 1 by vzniklo jen tehdy, kdyby q₂ byl koncový, a to není.",
+      "number": 15,
+      "id": "ct-15"
+    },
+    {
+      "type": "input",
+      "reveal": true,
+      "text": "Př. 7: Ke gramatice sestroj zásobníkový automat a vygeneruj a rozpoznej slovo aabcb.\n\nS → aBb\nB → aCc | a\nC → bBa | b",
+      "solution": "Podle Věty 4.5.1 (Chytil) vznikne 1-stavový NPDA, který přijímá prázdným zásobníkem: M = ({q}, {a, b, c}, {S, B, C, a, b, c}, δ, q, S, ∅).\nδ:\n• δ(q, ε, S) = {(q, aBb)}\n• δ(q, ε, B) = {(q, aCc), (q, a)}\n• δ(q, ε, C) = {(q, bBa), (q, b)}\n• δ(q, x, x) = {(q, ε)} pro x ∈ {a, b, c}\nGenerování (nejlevější derivace): S ⇒ aBb ⇒ aaCcb ⇒ aabcb (pravidla S → aBb, B → aCc, C → b).\nRozpoznání (vrchol zásobníku vlevo):\n(q, aabcb, S) ⊢ (q, aabcb, aBb) ⊢ (q, abcb, Bb) ⊢ (q, abcb, aCcb) ⊢ (q, bcb, Ccb) ⊢ (q, bcb, bcb) ⊢ (q, cb, cb) ⊢ (q, b, b) ⊢ (q, ε, ε) ⇒ aabcb ∈ N(M).",
+      "number": 16,
+      "id": "ct-16"
+    },
+    {
+      "type": "input",
+      "text": "Kolik kroků má nejlevější derivace slova aabcb v gramatice S → aBb, B → aCc | a, C → bBa | b ?",
+      "hint": "číslo",
+      "answer": "3",
+      "accept": [
+        "3",
+        "tři"
+      ],
+      "solution": "S ⇒ aBb (S → aBb) ⇒ aaCcb (B → aCc) ⇒ aabcb (C → b): 3 kroky.",
+      "number": 17,
+      "id": "ct-17"
+    },
+    {
+      "type": "input",
+      "text": "Zásobníkový automat sestrojený z gramatiky Větou 4.5.1 se slovo aabcb snaží přijmout prázdným zásobníkem. Co je v zásobníku (vrchol vlevo) hned po prvním kroku (q, aabcb, S) ⊢ … ?",
+      "hint": "obsah zásobníku",
+      "answer": "aBb",
+      "accept": [
+        "aBb",
+        "(q, aabcb, aBb)"
+      ],
+      "solution": "První krok je e-krok podle δ(q, ε, S) = {(q, aBb)}: S se na vrcholu nahradí pravou stranou pravidla S → aBb, zásobník je aBb a vstup zůstává aabcb.",
+      "case_sensitive": true,
+      "number": 18,
+      "id": "ct-18"
+    },
+    {
+      "type": "input",
+      "text": "Kolik stavů má zásobníkový automat sestrojený ke gramatice Větou 4.5.1?",
+      "hint": "číslo",
+      "answer": "1",
+      "accept": [
+        "1",
+        "jeden",
+        "jediný"
+      ],
+      "solution": "Konstrukce používá jediný stav q: celá informace o odvozování je uložená v zásobníku (neterminály a terminály gramatiky).",
+      "number": 19,
+      "id": "ct-19"
+    }
+  ]
+}
