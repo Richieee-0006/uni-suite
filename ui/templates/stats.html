@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{%- block extra_head %}
+  <link rel="stylesheet" href="/static/css/stats.css?v={{ asset_v or '1' }}">
+{%- endblock %}
+
+{%- block content %}
+        <div class="page-header">
+          <div class="page-heading">
+            <div class="page-title-row">
+              <h1>Statistiky učení</h1>
+            </div>
+            <p class="page-subtitle">Aktivita za posledních {{ heatmap.weeks | length }} týdnů, úspěšnost podle témat a odhad, kolik si budeš pamatovat v den zkoušky (model FSRS).</p>
+          </div>
+        </div>
+
+        <section class="card stats-card" aria-labelledby="stats-activity-title">
+          <h2 id="stats-activity-title">Aktivita</h2>
+          <dl class="stats-summary">
+            <div>
+              <dt>Série</dt>
+              <dd>{{ daily.streak }} {{ 'den' if daily.streak == 1 else ('dny' if daily.streak in (2, 3, 4) else 'dní') }}</dd>
+            </div>
+            <div>
+              <dt>Aktivní dny</dt>
+              <dd>{{ heatmap.active_days }}</dd>
+            </div>
+            <div>
+              <dt>Odpovědí</dt>
+              <dd>{{ heatmap.answered }}</dd>
+            </div>
+            <div>
+              <dt>Úspěšnost</dt>
+              <dd>{{ heatmap.accuracy_pct }} %</dd>
+            </div>
+          </dl>
+
+          <div class="heatmap-wrap">
+            <ol class="heatmap-days" aria-hidden="true">
+{%- for label in weekday_labels %}
+              <li>{{ label if loop.index0 in (0, 2, 4, 6) else '' }}</li>
+{%- endfor %}
+            </ol>
+            <ol class="heatmap" aria-label="Počet odpovědí za den, od nejstaršího týdne po aktuální">
+{%- for week in heatmap.weeks %}
+{%- for cell in week %}
+              <li class="hm-cell hm-l{{ cell.level }}{{ ' hm-future' if cell.future else '' }}" title="{{ cell.day }}: {{ cell.answered }} odpovědí, {{ cell.correct }} správně"><span class="visually-hidden">{{ cell.day }}: {{ cell.answered }}</span></li>
+{%- endfor %}
+{%- endfor %}
+            </ol>
+          </div>
+          <p class="stats-legend" aria-hidden="true">
+            <span>méně</span>
+            <span class="hm-cell hm-l0"></span>
+            <span class="hm-cell hm-l1"></span>
+            <span class="hm-cell hm-l2"></span>
+            <span class="hm-cell hm-l3"></span>
+            <span class="hm-cell hm-l4"></span>
+            <span>více</span>
+          </p>
+        </section>
+
+        <section class="card stats-card" aria-labelledby="stats-forecast-title">
+          <h2 id="stats-forecast-title">Připravenost na zkoušku</h2>
+          <form method="get" action="/statistiky" class="stats-exam-form">
+            <label for="stats-exam-date">Datum zkoušky</label>
+            <input type="date" id="stats-exam-date" name="exam" value="{{ exam_date }}" min="{{ min_date }}" required>
+            <button type="submit" class="btn btn-secondary btn-sm">Přepočítat</button>
+          </form>
+          <p class="page-subtitle">„Očekávané pokrytí“ počítá nenaučené otázky jako nulu, takže ukazuje, jakou část celé banky bys v ten den zvládl(a). „Zapamatování“ se týká jen otázek, které už jsi viděl(a).</p>
+
+{%- if not forecasts %}
+          <p class="stats-empty">Zatím žádné předměty s otázkami.</p>
+{%- endif %}
+{%- for f in forecasts %}
+          <article class="stats-subject" aria-labelledby="stats-subject-{{ f.slug }}">
+            <h3 id="stats-subject-{{ f.slug }}"><span class="code-pill">{{ f.code }}</span> {{ f.title }}</h3>
+            <dl class="stats-summary">
+              <div>
+                <dt>Očekávané pokrytí ({{ f.days_to_exam }} dní)</dt>
+                <dd>{{ f.expected_pct }} %</dd>
+              </div>
+              <div>
+                <dt>Zapamatování dnes → u zkoušky</dt>
+                <dd>{{ f.retention_now_pct }} % → {{ f.retention_exam_pct }} %</dd>
+              </div>
+              <div>
+                <dt>Viděno z banky</dt>
+                <dd>{{ f.seen }} / {{ f.total_questions }} ({{ f.coverage_pct }} %)</dd>
+              </div>
+              <div>
+                <dt>K zopakování do zkoušky</dt>
+                <dd>{{ f.due_before_exam }}</dd>
+              </div>
+            </dl>
+
+{%- if f.weakest and f.seen > 0 %}
+            <p class="stats-weak">Nejslabší témata: {% for t in f.weakest %}<strong>{{ t.title }}</strong> ({{ t.expected_pct }} %){{ ', ' if not loop.last else '' }}{% endfor %}.
+              <a href="/predmet/{{ f.slug }}?mode=fsrs_review">Opakovat teď →</a></p>
+{%- endif %}
+
+            <table class="stats-table">
+              <caption class="visually-hidden">Témata předmětu {{ f.code }}: úspěšnost a očekávané pokrytí</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Téma</th>
+                  <th scope="col">Viděno</th>
+                  <th scope="col">Úspěšnost</th>
+                  <th scope="col">Pokrytí u zkoušky</th>
+                </tr>
+              </thead>
+              <tbody>
+{%- for t in f.topics %}
+                <tr>
+                  <th scope="row"><a href="/predmet/{{ f.slug }}?mode=practice&amp;topic={{ t.id | urlencode }}">{{ t.title }}</a></th>
+                  <td class="num">{{ t.seen }} / {{ t.question_count }}</td>
+                  <td class="num">{{ t.accuracy_pct if t.attempts else '–' }}{{ ' %' if t.attempts else '' }}</td>
+                  <td><progress class="stat-bar" max="100" value="{{ t.expected_pct }}" aria-label="{{ t.expected_pct }} %">{{ t.expected_pct }} %</progress> <span class="num">{{ t.expected_pct }} %</span></td>
+                </tr>
+{%- endfor %}
+              </tbody>
+            </table>
+          </article>
+{%- endfor %}
+        </section>
+
+{%- if scores %}
+        <section class="card stats-card" aria-labelledby="stats-scores-title">
+          <h2 id="stats-scores-title">Poslední testy</h2>
+          <table class="stats-table">
+            <thead>
+              <tr>
+                <th scope="col">Datum</th>
+                <th scope="col">Předmět</th>
+                <th scope="col">Režim</th>
+                <th scope="col">Skóre</th>
+                <th scope="col">Čas</th>
+              </tr>
+            </thead>
+            <tbody>
+{%- for s in scores %}
+              <tr>
+                <td>{{ s.created_at[:10] }}</td>
+                <td>{{ s.subject_slug | upper }}</td>
+                <td>{{ 'Ostrý test' if s.mode == 'exam' else ('Náhlá smrt' if s.mode == 'sudden_death' else s.mode) }}</td>
+                <td class="num">{{ s.score }} / {{ s.total }} ({{ ((100 * s.score / s.total) | round | int) if s.total else 0 }} %)</td>
+                <td class="num">{{ '%d:%02d' | format(s.duration_sec // 60, s.duration_sec % 60) }}</td>
+              </tr>
+{%- endfor %}
+            </tbody>
+          </table>
+        </section>
+{%- endif %}
+{%- endblock %}

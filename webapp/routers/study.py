@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 from typing import Any
 
@@ -71,6 +72,26 @@ _SECRET_QUESTION_KEYS = frozenset(
         "target_automaton",
     }
 )
+
+
+_QID_RE = re.compile(r"^[A-Za-z0-9_.:\-]{1,64}$")
+MAX_SHARED_IDS = 100
+
+
+def parse_question_ids(raw: str) -> list[str]:
+    """Parse a comma separated list of bank question IDs (deduplicated, bounded)."""
+    ids: list[str] = []
+    for part in raw.split(","):
+        part = part.strip()
+        if not part:
+            continue
+        if not _QID_RE.fullmatch(part):
+            raise HTTPException(status_code=400, detail="Neplatné ID otázky")
+        if part not in ids:
+            ids.append(part)
+        if len(ids) > MAX_SHARED_IDS:
+            raise HTTPException(status_code=400, detail="Příliš mnoho otázek")
+    return ids
 
 
 def _subjects_root() -> Path:
@@ -361,9 +382,11 @@ async def api_subject_questions(
     limit: int = Query(0, ge=0, le=100),
     seed: int | None = Query(None),
     generator_id: str = Query(""),
+    ids: str = Query("", max_length=8000),
 ) -> dict[str, Any]:
     """Fetch study questions with server-side answer and exam-mode hint stripping."""
     clean_mode = mode.strip().lower()
+    shared_ids = parse_question_ids(ids)
     if clean_mode not in ALLOWED_MODES:
         raise HTTPException(status_code=400, detail=f"Neplatný studijní režim: {mode}")
 
@@ -417,7 +440,10 @@ async def api_subject_questions(
     topic_filter = topic.strip()
     type_filter = type.strip().lower()
 
-    if clean_mode == "fsrs_review":
+    if shared_ids:
+        # Explicit, shareable set: keeps the requested order, ignores unknown IDs.
+        pool = [by_id[qid] for qid in shared_ids if qid in by_id]
+    elif clean_mode == "fsrs_review":
         selected: list[dict[str, Any]] = []
         if uid is not None:
             for row in fsrs.get_due_fsrs_items(uid, subject_slug=clean_slug):
@@ -481,10 +507,12 @@ async def api_subject_questions(
     if type_filter and type_filter != "all":
         pool = [q for q in pool if _type_matches(str(q.get("type") or ""), type_filter)]
 
-    if clean_mode in {"exam", "sudden_death"}:
+    if clean_mode in {"exam", "sudden_death"} and not shared_ids:
         pool = _deterministic_shuffle(pool, effective_seed)
 
     effective_limit = limit
+    if effective_limit <= 0 and shared_ids:
+        effective_limit = len(pool)
     if effective_limit <= 0:
         if clean_mode == "exam":
             effective_limit = int(subject["exam_config"].get("count", 15))

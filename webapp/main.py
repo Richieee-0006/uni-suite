@@ -18,6 +18,7 @@ from webapp.sessions import SESSION_COOKIE_NAME, TRIAL_COOKIE_NAME
 from webapp.routers import (
     admin,
     auth,
+    extras,
     feedback,
     internal,
     portal,
@@ -139,6 +140,7 @@ def create_app() -> FastAPI:
     application.include_router(auth.router)
     application.include_router(preferences.router)
     application.include_router(study.router)
+    application.include_router(extras.router)
     application.include_router(sandbox.router)
     application.include_router(feedback.router)
     application.include_router(admin.router)

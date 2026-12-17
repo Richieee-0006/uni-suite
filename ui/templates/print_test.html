@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{{ page_title }}</title>
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/static/css/print.css?v={{ asset_v or '1' }}">
+</head>
+<body>
+{%- set _ids = items | map(attribute='id') | select | join(',') %}
+  <header class="print-toolbar no-print">
+    <a href="/predmet/{{ subject.slug }}" class="print-link">← Zpět na předmět</a>
+    <span class="print-toolbar-spacer"></span>
+{%- if _ids %}
+{%- if show_solutions %}
+    <a href="/predmet/{{ subject.slug }}/tisk?ids={{ _ids | urlencode }}" class="print-link">Skrýt klíč řešení</a>
+{%- else %}
+    <a href="/predmet/{{ subject.slug }}/tisk?ids={{ _ids | urlencode }}&amp;solutions=1" class="print-link">Zobrazit klíč řešení</a>
+{%- endif %}
+{%- endif %}
+    <button type="button" class="print-button" data-print>Tisknout</button>
+  </header>
+
+  <main class="sheet">
+    <h1>{{ subject.code }} — Cvičný test</h1>
+    <p class="sheet-meta">{{ subject.title }} · {{ items | length }} otázek · doporučený čas {{ exam_minutes }} min</p>
+    <p class="sheet-fields">Jméno: <span class="fill"></span> Datum: <span class="fill fill-short"></span></p>
+
+    <ol class="questions">
+{%- for q in items %}
+      <li class="question" value="{{ q.number }}">
+        <div class="question-text" data-rich>{{ q.text }}</div>
+{%- if q.options %}
+        <ul class="options">
+{%- for o in q.options %}
+          <li><span class="box" aria-hidden="true"></span><span class="opt-key">{{ o.key }})</span> <span data-rich>{{ o.text }}</span></li>
+{%- endfor %}
+        </ul>
+{%- if q.multi %}
+        <p class="hint">Více správných odpovědí.</p>
+{%- endif %}
+{%- else %}
+        <div class="answer-lines" aria-hidden="true">
+{%- for _ in q.lines %}
+          <span class="line"></span>
+{%- endfor %}
+        </div>
+{%- endif %}
+      </li>
+{%- endfor %}
+    </ol>
+
+{%- if show_solutions %}
+    <section class="key" aria-labelledby="key-title">
+      <h2 id="key-title">Klíč řešení</h2>
+      <ol class="key-list">
+{%- for q in items %}
+        <li value="{{ q.number }}">
+{%- if q.answer %}
+          <p class="key-answer"><strong data-rich>{{ q.answer }}</strong></p>
+{%- endif %}
+{%- if q.explanation %}
+          <p class="key-explanation" data-rich>{{ q.explanation }}</p>
+{%- endif %}
+{%- if not q.answer and not q.explanation %}
+          <p class="key-explanation">Bez klíče.</p>
+{%- endif %}
+        </li>
+{%- endfor %}
+      </ol>
+    </section>
+{%- endif %}
+  </main>
+
+  <script src="/static/vendor/katex/katex.min.js" defer></script>
+  <script src="/static/js/engine/katex_render.js?v={{ asset_v or '1' }}" defer></script>
+  <script src="/static/js/print.js?v={{ asset_v or '1' }}" defer></script>
+</body>
+</html>
