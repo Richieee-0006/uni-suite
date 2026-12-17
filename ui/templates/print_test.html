@@ -20,6 +20,7 @@
 {%- else %}
     <a href="/predmet/{{ subject.slug }}/tisk?ids={{ _ids | urlencode }}&amp;solutions=1" class="print-link">Zobrazit klíč řešení</a>
 {%- endif %}
+    <a href="/predmet/{{ subject.slug }}/export.json?ids={{ _ids | urlencode }}" class="print-link" download>Stáhnout JSON</a>
 {%- endif %}
     <button type="button" class="print-button" data-print>Tisknout</button>
   </header>
