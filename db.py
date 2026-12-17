@@ -370,6 +370,42 @@ def get_user_subject_progress(
     return [dict(row) for row in rows]
 
 
+def get_activity_days(
+    user_id: int,
+    *,
+    days: int = 84,
+    db_path: Path | None = None,
+) -> dict[str, tuple[int, int]]:
+    """Return {YYYY-MM-DD: (answered, correct)} for the last ``days`` days."""
+    since = (
+        datetime.now(timezone.utc).date() - timedelta(days=max(1, days) - 1)
+    ).isoformat()
+    with get_connection(db_path) as conn:
+        rows = conn.execute(
+            "SELECT day, answered, correct FROM daily_progress "
+            "WHERE user_id = ? AND day >= ? ORDER BY day",
+            (user_id, since),
+        ).fetchall()
+    return {str(r["day"]): (int(r["answered"]), int(r["correct"])) for r in rows}
+
+
+def get_recent_scores(
+    user_id: int,
+    *,
+    limit: int = 10,
+    db_path: Path | None = None,
+) -> list[dict[str, Any]]:
+    """Return the newest saved exam / sudden-death scores of a user."""
+    with get_connection(db_path) as conn:
+        rows = conn.execute(
+            "SELECT subject_slug, mode, score, total, duration_sec, created_at "
+            "FROM user_scores WHERE user_id = ? "
+            "ORDER BY created_at DESC, id DESC LIMIT ?",
+            (user_id, max(1, min(int(limit), 50))),
+        ).fetchall()
+    return [dict(r) for r in rows]
+
+
 def _compute_streak(active_days: set[str], today_date: date) -> int:
     streak = 0
     cursor = today_date

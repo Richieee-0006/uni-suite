@@ -38,6 +38,8 @@
       timerId: null,
       remainingSec: 0,
       studyPhasePending: false,
+      seed: null,
+      sharedIds: [],
     };
 
     function getSelectedTopic() {
@@ -90,6 +92,68 @@
       target.classList.remove("bin-cell-1", "bin-cell-0");
       target.classList.add(correct ? "bin-cell-1" : "bin-cell-0");
       target.textContent = correct ? "1" : "0";
+    }
+
+    const PERSONAL_MODES = new Set(["fsrs_review", "error_log", "quick_drill"]);
+
+    /** Bank question IDs of the running set; empty when it cannot be shared (generated/cross-subject). */
+    function sharableIds() {
+      if (!session.slug) return [];
+      const ids = [];
+      for (const q of session.questions) {
+        if (!q || q.generator || !q.id) return [];
+        if (q.subject_slug && q.subject_slug !== session.slug) return [];
+        ids.push(String(q.id));
+      }
+      return ids;
+    }
+
+    function buildShareUrl() {
+      const ids = sharableIds();
+      if (ids.length === 0) return "";
+      const qs = new URLSearchParams({
+        mode: PERSONAL_MODES.has(session.mode) ? "practice" : session.mode,
+        ids: ids.join(","),
+      });
+      if (session.seed !== null && session.seed !== undefined) {
+        qs.set("seed", String(session.seed));
+      }
+      return `${window.location.origin}/predmet/${encodeURIComponent(session.slug)}?${qs.toString()}`;
+    }
+
+    function createShareButton() {
+      const url = buildShareUrl();
+      if (!url) return null;
+      const btn = dom.el(
+        "button",
+        { type: "button", className: "btn btn-ghost btn-sm" },
+        "Sdílet odkaz",
+      );
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(url);
+          btn.textContent = "Odkaz zkopírován";
+          dom.announce("Odkaz zkopírován do schránky");
+        } catch {
+          window.prompt("Zkopíruj odkaz na tuto sadu:", url);
+        }
+      });
+      return btn;
+    }
+
+    function createPrintLink() {
+      const ids = sharableIds();
+      if (ids.length === 0) return null;
+      return dom.el(
+        "a",
+        {
+          className: "btn btn-ghost btn-sm",
+          href: `/predmet/${encodeURIComponent(session.slug)}/tisk?ids=${encodeURIComponent(ids.join(","))}`,
+          target: "_blank",
+          rel: "noopener",
+        },
+        "Tisk",
+      );
     }
 
     function closeWorkspace() {
@@ -156,8 +220,54 @@
         "Spustit znovu",
       );
       retryBtn.addEventListener("click", () => {
-        startMode(session.mode, { topic: session.topic, type: session.typeFilter });
+        startMode(session.mode, {
+          topic: session.topic,
+          type: session.typeFilter,
+          ids: session.sharedIds,
+          seed: session.sharedIds.length > 0 ? session.seed : undefined,
+        });
       });
+
+      const wrong = session.results.filter((r) => !r.correct && r.id);
+      const retryWrongBtn =
+        wrong.length > 0 && sharableIds().length > 0
+          ? dom.el(
+              "button",
+              { type: "button", className: "btn btn-secondary" },
+              `Zopakovat chyby (${wrong.length})`,
+            )
+          : null;
+      if (retryWrongBtn) {
+        retryWrongBtn.addEventListener("click", () => {
+          startMode("practice", { ids: wrong.map((r) => String(r.id)) });
+        });
+      }
+
+      let reviewEl = null;
+      if (wrong.length > 0) {
+        const list = dom.el("ol", { className: "eng-review-list" });
+        for (const r of wrong) {
+          const textEl = dom.el("div", { className: "eng-question-text" });
+          const ansEl = dom.el("p", { className: "eng-feedback-meta" }, `Správně: ${r.correctDisplay}`);
+          const expEl = dom.el("div", { className: "eng-question-text" });
+          if (katex && typeof katex.renderRichText === "function") {
+            katex.renderRichText(textEl, r.text);
+            if (r.explanation) katex.renderRichText(expEl, r.explanation);
+          } else {
+            textEl.textContent = r.text;
+            expEl.textContent = r.explanation;
+          }
+          list.appendChild(
+            dom.el("li", {}, textEl, ansEl, r.explanation ? expEl : null),
+          );
+        }
+        reviewEl = dom.el(
+          "details",
+          { className: "eng-review" },
+          dom.el("summary", {}, `Přehled chyb (${wrong.length})`),
+          list,
+        );
+      }
 
       const matrixRow = dom.el("div", { className: "binary-matrix binary-matrix-wrap" });
       for (const r of session.results) {
@@ -203,7 +313,16 @@
             ),
           ),
           matrixRow,
-          dom.el("div", { className: "eng-action-primary" }, retryBtn, backBtn),
+          reviewEl,
+          dom.el(
+            "div",
+            { className: "eng-action-primary" },
+            retryBtn,
+            retryWrongBtn,
+            createShareButton(),
+            createPrintLink(),
+            backBtn,
+          ),
         ),
       );
       dom.announce(`Relace dokončena: ${correctCount} z ${total} správně (${pct} procent)`);
@@ -404,7 +523,13 @@
           );
           session.verifiedCurrent = true;
           const ok = Boolean(resp && resp.correct);
-          session.results.push({ id: question.id, correct: ok });
+          session.results.push({
+            id: question.id,
+            correct: ok,
+            text: String(question.text || ""),
+            correctDisplay: String((resp && resp.correct_display) || ""),
+            explanation: String((resp && resp.explanation) || ""),
+          });
           renderer.showResult(resp);
           updateBinaryMatrix(ok);
 
@@ -513,7 +638,14 @@
             "div",
             { className: "eng-header" },
             headerMeta,
-            dom.el("div", { className: "eng-header-actions" }, timerEl, exitBtn),
+            dom.el(
+              "div",
+              { className: "eng-header-actions" },
+              timerEl,
+              createShareButton(),
+              createPrintLink(),
+              exitBtn,
+            ),
           ),
           dom.el("div", { className: "eng-progress-row" }, progressEl),
           dom.el(
@@ -544,6 +676,7 @@
         options.type !== undefined ? options.type : getSelectedTypeFilter();
 
       session.mode = cleanMode;
+      session.sharedIds = Array.isArray(options.ids) ? options.ids : [];
       session.topic = topic;
       session.typeFilter = typeFilter;
       session.index = 0;
@@ -557,8 +690,15 @@
         url = `/api/drill/quick?limit=${encodeURIComponent(String(options.limit || 10))}`;
       } else {
         const qs = new URLSearchParams({ mode: cleanMode });
-        if (topic && cleanMode !== "exam" && cleanMode !== "fsrs_review" && cleanMode !== "error_log") {
+        const sharedIds = Array.isArray(options.ids) ? options.ids : [];
+        if (topic && cleanMode !== "fsrs_review" && cleanMode !== "error_log" && sharedIds.length === 0) {
           qs.set("topic", topic);
+        }
+        if (sharedIds.length > 0) {
+          qs.set("ids", sharedIds.join(","));
+        }
+        if (options.seed !== undefined && options.seed !== null && options.seed !== "") {
+          qs.set("seed", String(options.seed));
         }
         if (typeFilter && typeFilter !== "all") {
           qs.set("type", typeFilter);
@@ -578,6 +718,7 @@
         const data = await dom.apiFetch(url);
         const questions = Array.isArray(data && data.questions) ? data.questions : [];
         session.questions = questions;
+        session.seed = data && Number.isFinite(Number(data.seed)) ? Number(data.seed) : null;
         session.active = true;
 
         if (questions.length === 0) {
@@ -702,7 +843,15 @@
       }
     }
     if (urlMode && workspace && session.slug) {
-      startMode(urlMode, { topic: urlTopic || undefined });
+      const urlIds = (params.get("ids") || "")
+        .split(",")
+        .map((x) => x.trim())
+        .filter(Boolean);
+      startMode(urlMode, {
+        topic: urlTopic || undefined,
+        ids: urlIds,
+        seed: params.get("seed") || undefined,
+      });
     }
 
     return {

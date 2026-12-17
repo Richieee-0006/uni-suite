@@ -531,6 +531,25 @@
     gap: var(--sp-3);
   }
 
+  .eng-review {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-surface-2);
+  }
+
+  .eng-review > summary {
+    padding: var(--sp-3);
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  .eng-review-list {
+    display: grid;
+    gap: var(--sp-4);
+    margin: 0;
+    padding: var(--sp-2) var(--sp-4) var(--sp-4) var(--sp-8);
+  }
+
   .eng-stat-box {
     display: flex;
     flex-direction: column;

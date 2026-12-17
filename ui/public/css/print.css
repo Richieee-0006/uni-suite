@@ -1,0 +1,181 @@
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f3f4f6;
+  color: #111;
+  font-family: "Times New Roman", "Liberation Serif", Georgia, serif;
+  font-size: 12pt;
+  line-height: 1.4;
+}
+
+.print-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  background: #fff;
+  border-block-end: 1px solid #d1d5db;
+  font-family: system-ui, sans-serif;
+  font-size: 0.9rem;
+}
+
+.print-toolbar-spacer {
+  flex: 1;
+}
+
+.print-link {
+  color: #0b5cad;
+}
+
+.print-button {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: #0b5cad;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sheet {
+  inline-size: min(100% - 2rem, 21cm);
+  margin: 1.25rem auto 3rem;
+  padding: 2cm;
+  background: #fff;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 15%);
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font-size: 18pt;
+  text-align: center;
+}
+
+h2 {
+  font-size: 15pt;
+}
+
+.sheet-meta {
+  margin: 0 0 1rem;
+  text-align: center;
+  color: #444;
+  font-size: 10pt;
+}
+
+.sheet-fields {
+  display: flex;
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+}
+
+.fill {
+  flex: 1;
+  border-block-end: 1px solid #111;
+}
+
+.fill-short {
+  flex: 0 0 5cm;
+}
+
+.questions {
+  margin: 0;
+  padding-inline-start: 1.5rem;
+}
+
+.question {
+  margin-block-end: 1rem;
+  break-inside: avoid;
+}
+
+.question-text,
+.key-explanation {
+  white-space: pre-wrap;
+}
+
+.options {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.options li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-block-end: 0.2rem;
+}
+
+.box {
+  flex: none;
+  inline-size: 0.8em;
+  block-size: 0.8em;
+  border: 1px solid #111;
+  border-radius: 2px;
+}
+
+.opt-key {
+  font-weight: 700;
+}
+
+.hint {
+  margin: 0.25rem 0 0;
+  color: #555;
+  font-size: 10pt;
+  font-style: italic;
+}
+
+.answer-lines {
+  margin-block-start: 0.5rem;
+}
+
+.line {
+  display: block;
+  block-size: 1.6rem;
+  border-block-end: 1px solid #999;
+}
+
+.key {
+  margin-block-start: 2rem;
+  break-before: page;
+}
+
+.key-list {
+  padding-inline-start: 1.5rem;
+}
+
+.key-list li {
+  margin-block-end: 0.6rem;
+  break-inside: avoid;
+}
+
+.key-list p {
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .no-print {
+    display: none;
+  }
+
+  .sheet {
+    inline-size: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  @page {
+    margin: 1.8cm;
+  }
+}
